@@ -17,11 +17,69 @@
 
 .hero {
   position: relative;
+  overflow: clip;
   /* svh, not vh: on mobile Safari vh is the UNCOLLAPSED viewport, so the
      closing strip sits under the address bar until the user scrolls. */
   min-block-size: calc(100svh - 46px);
   grid-template-rows: auto 1fr auto;
   border-block-end: 1px solid var(--rule);
+}
+
+/* --- the ground ---------------------------------------------------------- */
+
+/* An absolutely positioned child resolves `inset: 0` against its containing
+   block's PADDING box, which here is the whole sheet including its edge
+   gutter — so this is already full-bleed and needs no margin cancellation. */
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* Held far enough back to be TEXTURE, not subject. Grayscaled so a UI
+   screenshot cannot introduce a second accent colour behind the type, and
+   weaker in dark mode where a light-UI screenshot reads much hotter against
+   near-black than it does against paper. */
+.mediaImg {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  filter: grayscale(1) contrast(1.08);
+  opacity: 0.16;
+}
+
+:global([data-theme="dark"]) .mediaImg {
+  opacity: 0.1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme])) .mediaImg {
+    opacity: 0.1;
+  }
+}
+
+/* Fades the image into the page ground so the section has no visible bottom
+   seam. Built from --paper, so it inverts with the theme for free. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--paper) 44%, transparent) 0%,
+    color-mix(in srgb, var(--paper) 68%, transparent) 48%,
+    var(--paper) 100%
+  );
+}
+
+/* The type sits above the ground. Without this the grid children paint in DOM
+   order underneath the absolutely positioned media. */
+.headline,
+.strip {
+  position: relative;
+  z-index: 1;
 }
 
 /* --- row 1: the headline ------------------------------------------------- */

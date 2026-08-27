@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { Sheet } from "@/components/frame/Sheet";
 import type { Dict } from "@/dictionaries/types";
 import { anchor } from "@/lib/anchor";
@@ -69,6 +71,26 @@ export function Hero({ dict, locale }: { dict: Dict; locale: Locale }) {
       aria-labelledby="hero-headline"
       className={styles.hero}
     >
+      {/* THE GROUND. The reference sets its hero on a photograph at opacity .3
+          under a scrim; this is the same device using the one real image the
+          project owns. Held at .16 (.10 on dark) and grayscaled, it is texture
+          rather than subject — you should register that the type is sitting on
+          something, not that it is sitting on a screenshot.
+
+          It is the SAME file the Work section renders, so it costs no extra
+          request. aria-hidden and alt="" because it carries no information. */}
+      <div aria-hidden="true" className={styles.media}>
+        <Image
+          src="/portfolio/rakeez-hr.png"
+          alt=""
+          width={1400}
+          height={900}
+          priority
+          className={styles.mediaImg}
+        />
+        <span className={styles.scrim} />
+      </div>
+
       {/* THE HEADLINE, hanging from the top with all the slack below it. */}
       <h1 id="hero-headline" className={cn("display", styles.headline)}>
         {lines.map((line, i) => (
