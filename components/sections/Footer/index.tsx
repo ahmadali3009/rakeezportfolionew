@@ -302,7 +302,7 @@ export function Footer({ dict, locale }: { dict: Dict; locale: Locale }) {
 
             {/* Under output:'export' this document is one page and no privacy or
                 terms route exists, so these are printed statements rather than
-                links to nowhere — an <a href="#"> here would be an affordance
+                links to nowhere: an empty-fragment anchor would be an affordance
                 that resolves to nothing. Reported with the section. */}
             <p className={s.slug}>
               <span>{t.privacyPolicy}</span>

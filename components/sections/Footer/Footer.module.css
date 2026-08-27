@@ -215,9 +215,9 @@ html:lang(ar) .wordmark {
   gap: 10px 24px;
 }
 
-/* The section's only amber, and it is --band-amber, never --mark: on the dark
-   theme the band is the LIGHT stock and --mark (#f0a93b) would fall under 3:1
-   against it. As text it is 9.13:1 on the dark band and 5.25:1 on the light. */
+/* The section's only accent, and it is --band-amber, never --mark: on the dark
+   theme the band is the LIGHT stock, where the brand yellow measures 1.47:1 and
+   would vanish. --band-amber is 11.96:1 on the dark band, 5.09:1 on the light. */
 .registerTitle {
   margin: 0;
   font-size: var(--text-1);
@@ -372,7 +372,7 @@ html:lang(ar) .wordmark {
 .trim {
   display: block;
   font-family: var(--f-display);
-  /* 16 glyphs of Fraunces at 13% of the measure sets one line inside the sheet
+  /* 16 glyphs of Archivo at 13% of the measure sets one line inside the sheet
      at every width; the charter's 210px ceiling still caps it. */
   font-size: min(13cqi, 210px);
   font-weight: 400;
@@ -386,10 +386,10 @@ html:lang(ar) .wordmark {
   margin-block-end: -0.22em;
 }
 
-/* Amiri's baseline sits differently and `حلول ركيز` is nine glyphs against
+/* Plex Arabic's baseline sits differently and `حلول ركيز` is nine glyphs against
    sixteen, so both constants are re-authored rather than inherited: the type
    sets larger to fill the same measure and the crop is shallower, because
-   -0.22em of an Amiri em would cut through the letterforms rather than under
+   -0.22em of a Plex Arabic em would cut through the letterforms rather than under
    them. Verify visually — this is a tuned constant, not a derived one. */
 html:lang(ar) .trim {
   font-size: min(17cqi, 190px);

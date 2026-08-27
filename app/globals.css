@@ -244,28 +244,10 @@
     text-transform: none;
   }
 
-  /* Arabic has no case and no drop-cap tradition — a floated first glyph
-     detaches from its joining run. Disable, don't mirror. */
-  :lang(ar) .lede::first-letter {
-    initial-letter: normal;
-    float: none;
-    font-size: inherit;
-    line-height: inherit;
-    font-weight: inherit;
-  }
-
-  /* Arabic has no italic; Amiri's slanted form is Latin-only and must never be
-     applied to Arabic text. The emphasis becomes an amber rule instead — set in
-     absolute px, not em, or it renders as a ~19px slab at display size. */
-  :lang(ar) .set-ital {
-    font-style: normal;
-    box-shadow: none;
-    text-decoration: underline;
-    text-decoration-color: var(--mark);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.14em;
-    text-decoration-skip-ink: none;
-  }
+  /* The drop cap and the "set ital." mark were removed with the serif display.
+     Both were devices of a book-typography system: a two-line initial and a
+     true italic belong to a face that has them, and a grotesk set at 800
+     uppercase has neither. Their :lang(ar) corrections went with them. */
 }
 
 @theme inline {
@@ -562,21 +544,4 @@
     text-transform: uppercase;
   }
 
-  /* Two-line drop cap. `initial-letter` is disabled wholesale under :lang(ar)
-     — Arabic has no drop-cap tradition and a floated first glyph detaches from
-     its joining run. Budget: exactly two on the site (hero, about). */
-  .lede::first-letter {
-    initial-letter: 2;
-    font-family: var(--f-display);
-    color: var(--ink);
-    margin-inline-end: 0.09em;
-  }
-
-  /* The "set ital." proofreader's mark. Latin gets a true italic — which is
-     why Fraunces is loaded with style:['normal','italic']; with
-     font-synthesis:none an unrequested italic silently renders roman.
-     Arabic has no italic and takes an amber rule instead (see :lang(ar) above). */
-  .set-ital {
-    font-style: italic;
-  }
 }

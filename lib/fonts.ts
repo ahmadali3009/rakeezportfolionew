@@ -34,8 +34,8 @@ export const martian = Martian_Mono({
 });
 
 /* ---------------------------------------------------------------------------
- * Arabic. No Google Fonts Arabic family exposes wdth or opsz, and there is no
- * Arabic monospace at all — so in Arabic the hierarchy comes from size, weight
+ * Arabic. No Google Fonts Arabic family exposes a width or optical-size axis,
+ * and there is no Arabic monospace at all — so in Arabic the hierarchy comes from size, weight
  * and the ruled structure. Latin document codes stay in Martian Mono inside
  * <bdi dir="ltr">, which is why Martian ships on Arabic pages too.
  * ------------------------------------------------------------------------- */
@@ -57,7 +57,7 @@ export const plexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-plex-ar",
 });
 
-/** Body. Amiri is beautiful but weak at 15px on screen; Noto Naskh is the book face. */
+/** Body. Noto Naskh is the book face and holds up at 15px on screen. */
 export const naskh = Noto_Naskh_Arabic({
   subsets: ["arabic"],
   display: "swap",

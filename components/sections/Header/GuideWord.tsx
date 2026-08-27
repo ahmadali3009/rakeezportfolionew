@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Signature } from "@/components/frame/Signature";
+import { Eyebrow } from "@/components/frame/Eyebrow";
 import { LANDMARKS, type SectionId } from "@/data/sections";
 import styles from "./Header.module.css";
 
@@ -62,7 +62,7 @@ export function GuideWord({ names }: { names: Record<SectionId, string> }) {
           the whole thing to the reduced-motion query in globals.css, which
           swaps it for an instant change rather than removing the guide word. */}
       <span key={active} data-motion className={styles.guideFade}>
-        <Signature n={landmark.n} name={names[active]} />
+        <Eyebrow variant="inline" n={landmark.n} name={names[active]} />
       </span>
     </div>
   );

@@ -66,31 +66,6 @@
   margin-block-end: clamp(28px, 3vw, 44px);
 }
 
-/* --- the cut rule ------------------------------------------------------ */
-
-/* Spans the margin as well as the field, because a coupon is cut out of the
-   whole leaf and not out of the text block. */
-.cut {
-  grid-column: 1 / 14;
-  display: grid;
-  grid-template-columns: subgrid;
-  border-block-start: 1px dashed var(--rule);
-  margin-block-end: 34px;
-}
-
-/* Printed ON the cut line and breaking it, at c2 rather than c1 — indented
-   and sitting on a rule, it reads as a mark on the cut and not as an eyebrow
-   over the heading two rows below. The paper ground is what breaks the dashes. */
-.cutSig {
-  grid-column: 3 / 9;
-  justify-self: start;
-  margin-block-start: -6px;
-  margin-inline-start: -12px;
-  padding-inline: 12px;
-  background: var(--paper);
-  line-height: 1;
-}
-
 /* --- the coupon ------------------------------------------------------- */
 
 .coupon {
@@ -224,7 +199,7 @@
   padding-block-end: 0;
 }
 
-/* 32px is calibrated to Fraunces. Noto Naskh hangs its dots below the baseline
+/* 32px is calibrated to Archivo. Noto Naskh hangs its dots below the baseline
    and they collide with the printed rule, so the leading and both gradient
    stops rise together. */
 html:lang(ar) .message {
