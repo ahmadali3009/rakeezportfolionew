@@ -33,5 +33,22 @@ export const LANDMARKS = [
   { id: "footer", n: 13 },
 ] as const satisfies ReadonlyArray<Landmark>;
 
+/**
+ * id -> printed number, as a TOTAL record.
+ *
+ * This exists to make renumbering a one-file edit. Before it, five sections
+ * hardcoded their number in JSX (`n={2}`, `n={3}`, `n={5}`, `n={7}`, `n={10}`)
+ * and six more wrote `LANDMARKS.find(...)?.n ?? 8` — so removing or reordering
+ * a section printed a wrong number, or silently fell back to a stale literal,
+ * with nothing to fail on.
+ *
+ * Indexed access on a total `Record<SectionId, number>` is the fix: a section
+ * that leaves LANDMARKS becomes a COMPILE ERROR at every call site, and there
+ * is no fallback left to go stale. Never reintroduce a `??` default here.
+ */
+export const SIG = Object.fromEntries(
+  LANDMARKS.map((l) => [l.id, l.n]),
+) as Record<SectionId, number>;
+
 /** Two digits, always — a folio is a fixed-width code, not a number. */
 export const folio = (n: number) => String(n).padStart(2, "0");

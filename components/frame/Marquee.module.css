@@ -1,0 +1,92 @@
+/* ===========================================================================
+   THE MARQUEE BAND.
+
+   Pure CSS. No IntersectionObserver, no state, no "use client".
+
+   THE REST STATE IS THE START STATE. The track sits at translateX(0) showing a
+   complete, readable row, and the animation only ever moves it away from that.
+   With JavaScript dead, with hydration failed, with CSS animations unsupported,
+   or under prefers-reduced-motion, the band renders correctly and in full.
+
+   That is not incidental. Three modules in this codebase (About/Annals,
+   Team/Row, Portfolio/Plate) carry explicit warnings never to re-add an
+   `opacity: 0` gate, because a scroll reveal that never fired once hid whole
+   sections in production. A band with no gate cannot fail that way.
+   =========================================================================== */
+
+.wrap {
+  /* `clip`, not `hidden`: `hidden` creates a scroll container. */
+  overflow: clip;
+  border-block: 1px solid var(--rule);
+}
+
+.track {
+  display: flex;
+  /* Sized by content so translateX(-50%) is exactly one full run. */
+  inline-size: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.run {
+  display: flex;
+  align-items: center;
+  /* NO `gap` ANYWHERE ON THIS AXIS. A gap adds one trailing space after run 1
+     that run 2 does not have, so the two runs are not the same width, and
+     translateX(-50%) lands slightly off — a visible hitch once every 32s.
+     Spacing lives inside .item as padding instead. */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* The padding lives HERE, not on .item, so the run reads
+   [pad] content [pad] tick [pad] content [pad] tick …
+   With the padding on .item instead, the tick would sit flush against the end
+   of its own content and leave a double gap before the next one. */
+.body {
+  display: flex;
+  align-items: center;
+  padding-inline: clamp(24px, 4vw, 64px);
+}
+
+/* The tick between items. A drawn box, not a `/` or `·` — a neutral character
+   is direction-neutral and the bidi algorithm can move it to the wrong side of
+   the item it separates in a mixed Arabic/Latin run. */
+.tick {
+  inline-size: 1px;
+  block-size: 1.1em;
+  flex: none;
+  background: var(--mark);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Under RTL the content is already mirrored, so the same animation reads as
+   running the wrong way. One line fixes it; a second keyframe block is not
+   needed and would be one more thing to keep in sync. */
+:global(html[dir="rtl"]) .track {
+  animation-direction: reverse;
+}
+
+/* An opposed band, so two marquees on one page do not read as the same object.
+   Composes with the RTL flip above rather than fighting it. */
+.reverse {
+  animation-direction: reverse;
+}
+
+:global(html[dir="rtl"]) .reverse {
+  animation-direction: normal;
+}
