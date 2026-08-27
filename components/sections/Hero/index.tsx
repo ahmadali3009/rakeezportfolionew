@@ -1,39 +1,29 @@
-import { Rail } from "@/components/frame/Rail";
 import { Sheet } from "@/components/frame/Sheet";
-import { Signature } from "@/components/frame/Signature";
 import { Code } from "@/components/type/Code";
 import { LEGAL } from "@/data/site";
 import type { Dict } from "@/dictionaries/types";
+import { anchor } from "@/lib/anchor";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/locales";
 import styles from "./Hero.module.css";
 
 /* ---------------------------------------------------------------------------
- * § 02 HERO — the title page of the proof, and specifically the galley's ruled
- * bed with the printer's baseline grid still showing under the type.
+ * HERO — the title page.
  *
- * THE ONE BOLD MOVE: the three headline baselines bleed past the type, past the
- * sheet, and off BOTH viewport trims, while the type itself sits back at c1-c10
- * on an inner .sheet and never crosses a trim. This replaced the earlier idea of
- * an overrunning third display LINE, which could only ever have existed in
- * English — the Arabic third line is six glyphs and reaches no trim at any
- * clamp value. A rule is structural, so the move is identical in both locales.
- * That is the standard every bold move on this site is held to.
+ * NO EYEBROW NUMBER. Hero and footer are the only two sections without one:
+ * the numbered bars run 01-06 across the body of the document, and a title
+ * page is not part of that count any more than a book's cover is chapter one.
  *
- * WHAT STAYS QUIET: three hairlines, one vertical rail rule, and nothing else.
- * No image, no gradient, no illustration, no particles, no scroll-cue chevron,
- * no badge, no background object of any kind. Amber appears exactly twice above
- * the fold — the pilcrow before the imprint line and the secondary CTA rule.
+ * THE ONE BOLD MOVE: the company's own proposition set at up to 256px, filling
+ * the viewport, with nothing else competing. Everything else here is a hairline
+ * and a label. The reference site earns its authority the same way — the type
+ * is the design, and restraint everywhere else is what makes it read as
+ * confidence rather than decoration.
  *
- * hero.title is NOT set at display size. It prints once, small, above the first
- * rule: the wordmark is already in the header's rail track 46px higher up, and
- * printing it again at 138px would spend the whole page on a name.
- *
- * MOTION: RULING, once, on load — 1 of the 4 moments the whole document spends,
- * and the reason technologies immediately below is at absolute zero. It is pure
- * CSS in Hero.module.css so that it needs no client boundary, and every animated
- * element carries data-motion, which is the single hook globals.css uses to
- * disable all of it under prefers-reduced-motion.
+ * MOTION: the three lines rise once, on load, staggered 90ms. Pure CSS, no
+ * client boundary, no observer. The base state of .line is opacity 1 and only
+ * the @keyframes starts at 0, so a line that never animates still renders —
+ * the inverse of the scroll-reveal pattern that once hid whole sections here.
  * ------------------------------------------------------------------------- */
 
 /**
@@ -48,10 +38,10 @@ const HEADLINE_BREAK: Record<Locale, readonly number[]> = {
 };
 
 /**
- * The imprint. These are a printer's marks on a title page — a place of
- * printing and a year — not copy, so they are locale-independent Latin codes
- * and live beside the component exactly as the footer's CR and VAT do. Each one
- * goes through Code, so an Arabic page cannot reorder them.
+ * The imprint. A printer's marks on a title page — a place of printing and a
+ * year — not copy, so they are locale-independent Latin codes and live beside
+ * the component exactly as the footer's CR and VAT do. Each goes through Code,
+ * so an Arabic page cannot reorder them.
  */
 const IMPRINT = {
   city: "RIYADH",
@@ -80,16 +70,7 @@ function breakHeadline(subtitle: string, counts: readonly number[]) {
 }
 
 export function Hero({ dict, locale }: { dict: Dict; locale: Locale }) {
-  const isAr = locale === "ar";
   const lines = breakHeadline(dict.hero.subtitle, HEADLINE_BREAK[locale]);
-  const last = lines.length - 1;
-
-  /* Fraunces' optical-size, SOFT and WONK axes are Latin-only. Amiri carries
-     none of them and font-synthesis:none is global, so asking for them on an
-     Arabic page is at best ignored and at worst a silent fallback face. */
-  const displayAxes = isAr
-    ? undefined
-    : { fontVariationSettings: '"opsz" 144, "wght" 300, "SOFT" 0, "WONK" 1' };
 
   return (
     <Sheet
@@ -98,132 +79,64 @@ export function Hero({ dict, locale }: { dict: Dict; locale: Locale }) {
       aria-labelledby="hero-headline"
       className={styles.hero}
     >
-      {/* THE IMPRINT LINE — hero.title, printed once and small, above rule 1.
-          It is translated copy, so it is set in font-label (which remaps to IBM
-          Plex Sans Arabic) and never in the Latin mono stack.
+      {/* THE IMPRINT BAR. Translated name at the reading edge, Latin document
+          codes at the fore-edge. The name is set in .apparatus (which remaps to
+          IBM Plex Sans Arabic); the codes are <Code>, isolated LTR. Mixing
+          those two up is the most common defect in this codebase's history. */}
+      <div className={styles.imprint}>
+        <span className="apparatus text-2 text-ink">{dict.hero.title}</span>
 
-          The --ink-4 colour is set in the module, NOT as `text-ink-4` here.
-          tailwind-merge classifies `text-1` and `text-ink-4` into the SAME
-          conflict group (the scale step "1" is not a t-shirt size, so it falls
-          through to text-colour) and silently drops the size — the imprint
-          would print at inherited body size, which is the eyebrow Rule 0 bans. */}
-      <p
-        className={cn(
-          "apparatus font-label text-1",
-          "[grid-row:2] [grid-column:c1/c10]",
-          styles.imprint,
-        )}
-      >
-        {/* The pilcrow is a direction-NEUTRAL glyph: in a mixed run the bidi
-            algorithm can move it to the far side of the words it introduces.
-            Its own span with an explicit dir pins it to the reading edge. */}
-        <span
-          aria-hidden="true"
-          dir={isAr ? "rtl" : "ltr"}
-          className={styles.pilcrow}
-        >
-          &para;
+        <span className={cn(styles.codes, "text-2")}>
+          <Code>{IMPRINT.city}</Code>
+          <span aria-hidden="true" className={styles.sep} />
+          <Code>{IMPRINT.country}</Code>
+          <span aria-hidden="true" className={styles.sep} />
+          <Code>{IMPRINT.established}</Code>
+          <span aria-hidden="true" className={styles.sep} />
+          <Code>CR&nbsp;{LEGAL.cr}</Code>
         </span>
-        {dict.hero.title}
-      </p>
+      </div>
 
-      {/* THE HEADLINE. hero.subtitle is the h1, broken into three line-blocks.
-          Each block bleeds to 100vw and carries the hairline; the type inside
-          sits back on an inner .sheet at c1-c10. */}
-      <h1
-        id="hero-headline"
-        className={cn("[grid-row:3/6] [grid-column:rail/edge]", styles.headline)}
-        style={displayAxes}
-      >
+      {/* THE HEADLINE. hero.subtitle, uppercased by .display and broken into
+          three line-blocks at authored points. */}
+      <h1 id="hero-headline" className={cn("display", styles.headline)}>
         {lines.map((line, i) => (
           <span
             key={i}
-            className={cn("bleed", styles.line)}
+            className={styles.line}
             style={{ "--i": i } as React.CSSProperties}
           >
-            <span className={styles.rule} data-motion aria-hidden="true" />
-            <span className="sheet">
-              {/* c1-c10 at the galley. Below it the twelve tracks are ~7px
-                  wide and c1-c10 cannot hold the opening line at the 44px
-                  floor of --t-display, so the type takes the full measure —
-                  still inside the sheet, so it still never crosses a trim. */}
-              <span
-                className={cn(
-                  "[grid-column:c1/edge] galley:[grid-column:c1/c10]",
-                  styles.type,
-                )}
-                data-motion
-              >
-                {i === last ? <em className="set-ital">{line}</em> : line}
-              </span>
-            </span>
+            {line}
           </span>
         ))}
       </h1>
 
-      {/* THE LEDE — drop cap 1 of exactly 2 on the whole site (the other is
-          about's description). globals.css disables it under :lang(ar), where a
-          floated first glyph would detach from its joining run. */}
-      <p
-        className={cn(
-          /* --ink-2 is in the module: `text-5` and `text-ink-2` collide in
-             tailwind-merge and the size loses, taking the drop cap's cap-height
-             with it. See the note on the imprint above. */
-          "lede font-body text-5 leading-[var(--lh-body)]",
-          "[grid-row:7] [grid-column:c1/edge] galley:[grid-column:c1/c6]",
-          styles.lede,
-        )}
-        style={
-          isAr ? undefined : { fontVariationSettings: '"opsz" 22, "wght" 350' }
-        }
-      >
-        {dict.hero.description}
-      </p>
+      {/* THE CLOSING STRIP, pinned to the bottom of the viewport: the
+          proposition on the reading side, the two ways forward on the other,
+          divided by one hairline. */}
+      <div className={styles.strip}>
+        <p className={cn("text-4 leading-[var(--lh-body)]", styles.lede)}>
+          {dict.hero.description}
+        </p>
 
-      {/* Below galley the CTAs cannot share row 7 with a full-measure lede, so
-          they take their own row; above galley they sit on the lede's block
-          row at c7-c10, baseline-aligned to it. */}
-      <div
-        className={cn(
-          "[grid-row:8] [grid-column:c1/edge] mt-[30px]",
-          "galley:[grid-row:7] galley:[grid-column:c7/c10] galley:mt-0",
-          styles.ctas,
-        )}
-      >
-        <a
-          href="#contact"
-          className={cn("apparatus font-label text-2", styles.primary)}
-        >
-          {dict.hero.cta.primary}
-        </a>
-        {/* Ink AND mark: the underline is --mark, but the label is full --ink.
-            --mark is 2.55:1 and may never carry an affordance on its own. */}
-        <a
-          href="#portfolio"
-          className={cn("apparatus font-label text-2", styles.secondary)}
-        >
-          {dict.hero.cta.secondary}
-        </a>
+        <div className={styles.actions}>
+          <a href={anchor("contact")} className={cn("apparatus text-2", styles.primary)}>
+            {dict.hero.cta.primary}
+            <span aria-hidden="true" className={styles.arrow}>
+              &rarr;
+            </span>
+          </a>
+
+          {/* The underline draws from the reading edge on hover AND on focus —
+              a hover-only affordance is invisible to a keyboard. */}
+          <a
+            href={anchor("portfolio")}
+            className={cn("hover-line apparatus text-2", styles.secondary)}
+          >
+            {dict.hero.cta.secondary}
+          </a>
+        </div>
       </div>
-
-      {/* THE MARGIN — the imprint hangs from rule 1 (see the row map in the
-          module) and § 02 sits at the rail FOOT. Below galley the same DOM
-          re-flows above the section as one horizontal strip. */}
-      <Rail
-        className={cn("galley:[grid-row:4/8]", styles.rail)}
-        items={[
-          <span key="place">
-            <Code>{IMPRINT.city}</Code>
-            {/* A drawn 1px rule, never a middle dot: a dot is direction-neutral
-                and jumps sides in a mixed Arabic/Latin run. */}
-            <span className={styles.railSep} aria-hidden="true" />
-            <Code>{IMPRINT.country}</Code>
-          </span>,
-          <Code key="est">{IMPRINT.established}</Code>,
-          <Code key="cr">CR&nbsp;{LEGAL.cr}</Code>,
-          <Signature key="sig" n={2} name={dict.sections.hero} />,
-        ]}
-      />
     </Sheet>
   );
 }

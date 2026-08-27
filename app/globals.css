@@ -166,6 +166,12 @@
     --ls-display: -0.04em;
     --lh-display: 0.86;
     --lh-body: 1.62;
+
+    /* ONE easing curve for the entire site. Expo-out: leaves fast, settles
+       slowly. Using a second curve anywhere is what makes motion read as
+       assembled from parts rather than designed — scripts/audit.mjs errors on
+       any other cubic-bezier. */
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   :root:lang(ar) {
@@ -387,6 +393,48 @@
 
   .clip-x {
     overflow-x: clip;
+  }
+
+  /* --- the underline that draws itself -------------------------------- */
+
+  /* Every secondary link on the site. A 1px rule grows from the reading edge
+     on hover and focus.
+
+     Drawn with a pseudo-element and `inline-size`, NOT with the shorter
+     background-size trick: `background-position: 0 100%` is a physical
+     position with no logical equivalent, so it would grow from the left on an
+     Arabic page — from the END of the word rather than its start.
+     `inset-inline-start` flips natively and needs no direction branch. */
+  .hover-line {
+    position: relative;
+  }
+
+  .hover-line::after {
+    content: "";
+    position: absolute;
+    inset-block-end: -3px;
+    inset-inline-start: 0;
+    inline-size: 0;
+    block-size: 1px;
+    background: currentColor;
+    transition: inline-size 400ms var(--ease);
+  }
+
+  .hover-line:hover::after,
+  .hover-line:focus-visible::after {
+    inline-size: 100%;
+  }
+
+  /* The focus ring already marks the element; a second growing rule under it
+     is noise, and the ring is the accessible signal. */
+  .hover-line:focus-visible {
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hover-line::after {
+      transition: none;
+    }
   }
 
   /* --- the margin ---------------------------------------------------- */
