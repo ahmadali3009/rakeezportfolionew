@@ -2,12 +2,13 @@ import type { Dict } from "@/dictionaries/types";
 import type { Locale } from "@/lib/locales";
 
 import { Sheet } from "@/components/frame/Sheet";
-import { Signature } from "@/components/frame/Signature";
+import { Eyebrow } from "@/components/frame/Eyebrow";
 import { Code } from "@/components/type/Code";
 import { NAV } from "@/data/nav";
-import { LANDMARKS, type SectionId } from "@/data/sections";
+import { SIG, type SectionId } from "@/data/sections";
 import { SERVICES } from "@/data/services";
 import { LEGAL, SOCIALS } from "@/data/site";
+import { anchor } from "@/lib/anchor";
 import { interpolate } from "@/lib/interpolate";
 
 import s from "./Footer.module.css";
@@ -49,7 +50,7 @@ import s from "./Footer.module.css";
 
 const SECTION_ID = "footer" satisfies SectionId;
 
-const SECTION_N = LANDMARKS.find((l) => l.id === SECTION_ID)?.n ?? 13;
+const SECTION_N = SIG[SECTION_ID];
 
 /**
  * The five nav destinations. Only `home` is not called the same thing in both
@@ -106,16 +107,20 @@ function Tick({ className }: { className: string }) {
 }
 
 /**
- * Fraunces carries the wordmark on its optical-size axis at both scales, which
- * is what makes the trimmed wordmark read as the same piece of type as the one
- * in the running head rather than as a bigger copy of it. The values are the
- * running head's own.
+ * The wordmark's width axis, matching the running head's so the trimmed
+ * wordmark reads as the same piece of type rather than a bigger copy of it.
  *
- * Amiri is a static family with no opsz and no wght axis, and font-synthesis is
- * `none` globally — an axis request a face does not carry degrades silently, so
- * under :lang(ar) the settings are omitted outright rather than softened.
+ * This used to read `"opsz" 144, "wght" 300` for Fraunces. Archivo has no opsz
+ * axis so that half was inert, but `"wght" 300` was not — and
+ * font-variation-settings outranks any font-weight utility, so it would have
+ * set the colophon's wordmark to 300 against the display weight of 800 used
+ * everywhere else, with nothing to error on.
+ *
+ * Plex Arabic is static and carries no wdth axis, and font-synthesis is `none`
+ * globally — an axis a face does not carry degrades silently — so under
+ * :lang(ar) the settings are omitted outright rather than softened.
  */
-const WORDMARK_AXES = '"opsz" 144, "wght" 300';
+const WORDMARK_AXES = '"wdth" 94';
 
 export function Footer({ dict, locale }: { dict: Dict; locale: Locale }) {
   const t = dict.footer;
@@ -181,7 +186,7 @@ export function Footer({ dict, locale }: { dict: Dict; locale: Locale }) {
               <ul aria-labelledby="footer-links" className={s.list}>
                 {NAV.map(({ id }) => (
                   <li className={s.row} key={id}>
-                    <a className={s.link} href={`#${NAV_TARGET[id]}`}>
+                    <a className={s.link} href={anchor(NAV_TARGET[id])}>
                       {dict.nav[id]}
                     </a>
                   </li>
@@ -201,7 +206,7 @@ export function Footer({ dict, locale }: { dict: Dict; locale: Locale }) {
               <ul aria-labelledby="footer-services" className={s.list}>
                 {SERVICES.map((service) => (
                   <li className={s.row} key={service.id}>
-                    <a className={s.link} href="#services">
+                    <a className={s.link} href={anchor("services")}>
                       {dict.services[service.id].title}
                     </a>
                   </li>
@@ -252,17 +257,17 @@ export function Footer({ dict, locale }: { dict: Dict; locale: Locale }) {
               </h2>
               {/* § 13, printed inside the register. Every earlier position is
                   spoken for — rail foot, cell foot, rail head, inline in running
-                  text, fore-edge, on the short rule, section foot, empty column,
-                  gutter, cut rule — and none of them is this one. It sits on the
-                  title's own baseline, never above a heading.
+                  The footer carries no numbered BAR — the bars run 01-06 across
+                  the body of the document and a colophon is not part of that
+                  count, any more than the title page is. It still carries the
+                  mark itself, in the inline variant, inside the register.
 
                   The size is set on this wrapper so the Arabic legibility floor
-                  can raise it from the same place it raises every other 9.5px
-                  string here; the module hands that size to <Signature>, which
-                  carries a `text-1` utility of its own. */}
+                  can raise it from the same place it raises every other small
+                  string here. */}
               <span className={s.sigWrap}>
-                <Signature
-                  className="text-band-3"
+                <Eyebrow
+                  variant="inline"
                   n={SECTION_N}
                   name={dict.sections[SECTION_ID]}
                 />

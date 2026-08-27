@@ -1,230 +1,106 @@
 /* ===========================================================================
-   § 09  FAQ — a printed transcript.
+   05 QUESTIONS — the transcript.
 
-   The question hung in the narrow measure like a speaker's line, the answer in
-   the wide measure, the whole exchange open on the page. A printed Q&A does not
-   fold: there is no <details>, no accordion, no chevron, no `+`, no numbering
-   and no interaction of any kind in this file.
+   A two-column transcript, NOT a row list and NOT an accordion. Question on
+   the reading side, answer opposite, sharing a row.
 
-   IT SITS BETWEEN TWO IMAGE SECTIONS (portfolio, team) and between two moving
-   ones, so its entire job is to be the document's densest and stillest page.
-   Nothing here may acquire a hover response, a tint, a box or a radius.
+   This distinction is load-bearing. docs/CHARTER.md flags services / faq /
+   pricing as three sections that will start to rhyme the moment they converge
+   on a shared ruled-row component, and names it as a thing to watch for. So:
+   services is a hoverable full-width row with a code and an arrow, pricing is
+   three unequal columns, and this is a paired transcript with no interaction
+   at all. Same hairlines, three different objects.
 
-   A NOTE ON GRID LINES. The sheet names all thirteen lines — [rail] [c1]…[c12]
-   [edge] — but a CSS-Modules transformer scopes custom idents, and Lightning
-   CSS rewrites `grid-column: c1 / edge` inside this file to a hashed pair that
-   matches nothing in the sheet. Interior placements are therefore written as
-   line NUMBERS, which are start-relative and flip under `dir="rtl"` exactly as
-   the names do — nothing here compensates for direction:
+   NO ACCORDION. Thirteen answers that are each two sentences long are cheaper
+   to read than to operate, and collapsing them would hide the section's actual
+   substance behind thirteen clicks.
 
-       line 1 = rail   line 2 = c1   line k+1 = c<k>   line 14 = edge
-
-   So the rail is `1 / 2` and c1–c12 is `2 / 14`. `.rail` itself still places by
-   name, because it lives in globals.css where nothing is scoped.
+   NOTE: no grid line NAME in this file — CSS Modules hash custom idents.
+   1 = rail, 2 = c1, k+1 = c<k>, 14 = edge.
    =========================================================================== */
 
 .section {
-  padding-block: 92px 100px;
-  /* the header is a 46px sticky strip; an in-page anchor must clear it */
   scroll-margin-block-start: 46px;
+  padding-block-end: clamp(56px, 7vw, 96px);
 }
 
-/* --- the margin: three lines of apparatus and nothing else ---------------
-
-   Maximum austerity, and the absence is the point: services' rail five
-   sections upstream carries twenty-one lines of prose notes, so this one
-   carries a signature, a title and a count and no prose at all.
-
-   Above the galley breakpoint the block is STICKY. `align-self: start` is what
-   makes that work: a stretched grid item is exactly as tall as its grid area
-   and therefore has nowhere to travel, while a start-aligned one is its own
-   content height inside a full-height area. `min-block-size` is not decoration
-   — the Arabic label runs to two lines and, without a floor, the block changes
-   height as the reader scrolls and the sticky offset visibly jumps.
-
-   Below the breakpoint globals.css re-places `.rail` as a horizontal strip and
-   none of this applies: every rule below is scoped to the galley query.
-   ----------------------------------------------------------------------- */
-
-@media (width >= 61.25rem) {
-  .margin {
-    grid-column: 1 / 2;
-    grid-row: 1;
-    align-self: start;
-    position: sticky;
-    inset-block-start: 90px;
-    min-block-size: 132px;
-    display: grid;
-    align-content: start;
-    gap: 14px;
-  }
+.bar {
+  grid-column: 1 / 14;
 }
 
-/* Amber as TEXT, so it is --amber (4.75 : 1 light, 9.53 : 1 dark) and never
-   --mark, which globals.css documents at 2.55 : 1 and forbids for type. This
-   file is unlayered, so it outranks the utility inside <Signature>. */
-.sig {
-  color: var(--amber);
+.head {
+  grid-column: 2 / 9;
+  padding-block: clamp(40px, 5vw, 76px) clamp(24px, 3vw, 40px);
+  padding-inline-end: var(--gap);
 }
 
-/* The section's heading. It is set at apparatus scale and lives in the margin
-   rather than over the field — there is no heading block above this section at
-   all — but it is still a real <h2>, so the document outline holds and
-   `aria-labelledby` has something true to point at.
-
-   `.apparatus` already supplies the face, the tracking and the casing, and
-   zeroes both under :lang(ar); re-declaring either here would outrank that
-   correction and re-apply Latin casing to Arabic. */
 .title {
-  margin: 0;
-  font-size: var(--text-2);
-  font-weight: 400;
-  line-height: 1.45;
-  color: var(--ink-3);
+  font-size: var(--text-8);
+  text-wrap: balance;
 }
 
-/* The count. A figure, not a word — see the note in index.tsx. */
+/* A derived count, not a decoration: it is the only place the reader learns
+   how long the section is before committing to it. */
 .count {
-  font-size: var(--text-1);
+  margin-block-start: 14px;
   color: var(--ink-4);
 }
 
-/* --- the transcript ----------------------------------------------------- */
-
 .transcript {
   grid-column: 2 / 14;
-  grid-row: 2;
-  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  column-gap: clamp(20px, 3vw, 52px);
+  border-block-start: 1px solid var(--ink);
 }
 
-/* THE TWO MEASURES. 4fr against 7fr: the question is hung in a narrow column
-   the way a speaker's line is set in a printed transcript, and the answer runs
-   at reading measure beside it. `minmax(0, …)` on both, or one long unbroken
-   token in either cell would push its track past its share. */
-@media (width >= 61.25rem) {
-  .transcript {
-    grid-row: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    column-gap: 40px;
-  }
-}
-
-/* One <div> per exchange — HTML allows a div to group a dt/dd pair inside a
-   <dl>, and it is what lets the hairline run unbroken under BOTH cells. Putting
-   the border on the dt and the dd separately would leave a 40px hole in every
-   rule where the column gap falls. */
 .exchange {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
   border-block-end: 1px solid var(--rule);
-  padding-block: 24px;
+  padding-block: clamp(18px, 2vw, 26px);
 }
-
-@media (width >= 61.25rem) {
-  .exchange {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    /* TOP-ALIGNED, never stretched: an Arabic question runs roughly 40% taller
-       than its English counterpart, and equal-height rows would print thirteen
-       different amounts of dead space down the middle of the page. */
-    align-items: start;
-  }
-}
-
-/* --- the question ------------------------------------------------------- */
 
 .q {
-  position: relative;
-  margin: 0;
-  max-inline-size: 26ch;
-  font-family: var(--f-display);
-  font-size: var(--text-5);
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: -0.006em;
+  grid-column: 1;
+  max-inline-size: 30ch;
   color: var(--ink);
-  text-wrap: pretty;
 }
-
-/* Amiri has no opsz/SOFT/WONK axis, sets smaller than Fraunces at the same
-   size, and stacks dots below the line and marks above it — so it takes real
-   leading and no tracking. The SIZE STAYS at text-5: the Arabic questions
-   already run 40% taller, and a bump would make this the loudest block on the
-   page, which is the opposite of what the section is for. */
-html:lang(ar) .q {
-  line-height: var(--lh-body);
-  letter-spacing: 0;
-}
-
-/* THE HANGING SPEAKER MARK. It is drawn from `content` rather than typed into
-   the component because it is a typographic mark, not copy: `Q` is a Latin
-   letter and has no business inside an Arabic transcript, where the convention
-   is the corresponding Arabic initial. `inset-inline-start` hangs it into the
-   correct gutter in both directions with no conditional and no translateX.
-
-   The span carries `aria-hidden`, so neither form is announced — the <dl> is
-   already the semantic of record and pairs each question with its answer with
-   no ARIA to get wrong. */
-.speaker {
-  font-family: var(--f-label);
-  font-size: var(--text-1);
-  line-height: 1;
-  color: var(--amber);
-}
-
-.speaker::before {
-  content: "Q";
-}
-
-html:lang(ar) .speaker::before {
-  content: "\0633";
-}
-
-@media (width >= 61.25rem) {
-  .speaker {
-    position: absolute;
-    inset-inline-start: -28px;
-    inset-block-start: 0.42em;
-  }
-}
-
-/* Below galley the sheet has no margin, so there is no gutter to hang in and
-   -28px would put the mark outside the trim. It sets in line instead, ahead of
-   the question, where it still reads as a speaker's cue. */
-@media (width < 61.25rem) {
-  .speaker {
-    display: inline-block;
-    margin-inline-end: 0.7em;
-    vertical-align: 0.2em;
-  }
-}
-
-/* --- the answer --------------------------------------------------------- */
 
 .a {
-  /* the UA sheet's 40px indent must not survive */
+  grid-column: 2;
+  /* A <dd> carries a UA margin-inline-start that would double the column gap. */
   margin-inline-start: 0;
-  margin-block: 0;
-  max-inline-size: 58ch;
-  font-family: var(--f-body);
-  font-size: var(--text-4);
-  line-height: 1.62;
-  color: var(--ink-2);
+  max-inline-size: 62ch;
+  color: var(--ink-3);
 }
 
-html:lang(ar) .a {
-  line-height: var(--lh-body);
-}
-
-/* Stacked, the two cells stop being two measures and the dialogue would flatten
-   into one undifferentiated column of prose. A 2px --mark rule on the answer's
-   inline-start edge keeps the exchange legible as an exchange — a decorative
-   STROKE, which is the only thing --mark is allowed to be, and it is never the
-   sole carrier of anything: these are already a <dt> and a <dd>. */
 @media (width < 61.25rem) {
+  .head {
+    grid-column: 2 / 14;
+    padding-inline-end: 0;
+  }
+
+  .transcript {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .q,
   .a {
-    margin-block-start: 12px;
+    grid-column: 1;
+  }
+
+  /* Stacked, the pairing has to be re-established by something other than
+     alignment, so the answer hangs off an accent rule. */
+  .a {
+    margin-block-start: 10px;
     border-inline-start: 2px solid var(--mark);
     padding-inline-start: 14px;
   }
+}
+
+:global(html:lang(ar)) .a {
+  font-size: var(--text-4);
 }

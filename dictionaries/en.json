@@ -16,7 +16,6 @@
     }
   },
   "services": {
-    "title": "Our Services",
     "subtitle": "Digital Solutions",
     "description": "We offer end-to-end digital services to help your business thrive in the modern world",
     "ctaText": "Ready to transform your business? Let's discuss your project",
@@ -68,44 +67,17 @@
       "cloudMigration": "Cloud Migration",
       "hosting": "Cloud Hosting & Management",
       "devops": "DevOps & CI/CD"
-    },
-    "webDev": {
-      "title": "Website Development",
-      "description": "Modern, responsive websites built with cutting-edge technologies. From landing pages to complex web applications."
-    },
-    "customSoftware": {
-      "title": "Custom Software Development",
-      "description": "Tailored software solutions designed to streamline your business processes and boost productivity."
-    },
-    "mobileApps": {
-      "title": "Mobile Applications",
-      "description": "Native and cross-platform mobile apps that deliver exceptional user experiences on iOS and Android."
-    },
-    "uiux": {
-      "title": "UI/UX Design",
-      "description": "Beautiful, intuitive interfaces designed with your users in mind. We create experiences that convert."
-    },
-    "ecommerce": {
-      "title": "E-Commerce Solutions",
-      "description": "Complete online store solutions with payment integration, inventory management, and analytics."
-    },
-    "consulting": {
-      "title": "Technical Consulting",
-      "description": "Expert guidance on technology strategy, architecture decisions, and digital transformation."
     }
   },
   "technologies": {
     "titlePrefix": "Technologies We",
-    "titleHighlight": "Master",
-    "subtitle": "Cutting-edge tools and technologies we use to build robust, scalable solutions"
+    "titleHighlight": "Master"
   },
   "clientsSection": {
     "titlePrefix": "Trusted by",
-    "titleHighlight": "Industry Leaders",
-    "subtitle": "Partnering with innovative companies to deliver exceptional results"
+    "titleHighlight": "Industry Leaders"
   },
   "about": {
-    "title": "About Rakeez Solutions",
     "subtitle": "Building Digital Excellence Since Day One",
     "description": "We are a team of passionate developers, designers, and digital strategists committed to delivering exceptional results. Our mission is to help businesses thrive in the digital age through innovative technology solutions.",
     "mission": "Our Mission",
@@ -121,7 +93,6 @@
       "satisfaction": "Client Satisfaction"
     },
     "journeyTitle": "Our Journey",
-    "expertiseTitle": "Our Expertise",
     "timeline": {
       "2020": {
         "title": "Foundation",
@@ -142,7 +113,6 @@
     }
   },
   "features": {
-    "badge": "Why Choose Us",
     "title": "Built for Excellence",
     "subtitle": "We combine innovation with reliability to deliver solutions that exceed expectations",
     "fastDelivery": {
@@ -177,26 +147,16 @@
     }
   },
   "portfolio": {
-    "badge": "Portfolio",
     "title": "Our Work",
     "subtitle": "Discover our latest projects and success stories",
     "viewProject": "View Project",
     "viewAll": "View All Projects",
-    "viewCaseStudy": "View Case Study",
-    "filters": {
-      "all": "All Projects",
-      "webDev": "Web Development",
-      "mobile": "Mobile Apps",
-      "software": "Software Solutions",
-      "uiux": "UI/UX Design"
-    },
     "categories": {
       "webDev": "Web Development",
       "mobile": "Mobile App",
       "software": "Software Solution",
       "uiux": "UI/UX Design"
     },
-    "loadMore": "Load More Projects",
     "projects": {
       "rakeezHr": {
         "title": "Rakeez HR",
@@ -224,33 +184,7 @@
       }
     }
   },
-  "testimonials": {
-    "badge": "Testimonials",
-    "title": "What Our Clients Say",
-    "subtitle": "Don't just take our word for it - hear from our satisfied clients",
-    "testimonial1": {
-      "quote": "Rakeez Solutions transformed our digital presence. Their expertise and dedication resulted in a platform that exceeded our expectations.",
-      "name": "Ahmed Al-Rashid",
-      "position": "CEO"
-    },
-    "testimonial2": {
-      "quote": "Working with Rakeez was a game-changer for our startup. They delivered a scalable solution that grew with our business.",
-      "name": "Sarah Johnson",
-      "position": "Founder"
-    },
-    "testimonial3": {
-      "quote": "The team's technical expertise and creative approach helped us achieve our digital transformation goals ahead of schedule.",
-      "name": "Mohammed Al-Qahtani",
-      "position": "CTO"
-    },
-    "testimonial4": {
-      "quote": "Outstanding service and support. Rakeez Solutions delivered a robust e-commerce platform that increased our revenue by 200%.",
-      "name": "Lisa Chen",
-      "position": "Director of Operations"
-    }
-  },
   "contact": {
-    "badge": "Contact Us",
     "title": "Get In Touch",
     "subtitle": "Let's Build Something Great Together",
     "mapPlaceholder": "Map Location",
@@ -289,7 +223,6 @@
     "viewDetails": "View Details"
   },
   "footer": {
-    "company": "Rakeez Solutions",
     "tagline": "Your Partner in Digital Excellence",
     "quickLinks": "Quick Links",
     "services": "Services",
@@ -314,14 +247,6 @@
     "close": "Close",
     "open": "Open",
     "menu": "Menu"
-  },
-  "lamp": {
-    "title": "Rakeez Solutions",
-    "subtitle": "The right way to build websites and stores",
-    "tagline": "Empowering businesses with technology"
-  },
-  "DemoLamp": {
-    "itSolutions": "All Your IT Solutions, Under One Roof."
   },
   "faq": {
     "title": "Frequently Asked Questions",
@@ -429,40 +354,12 @@
       ]
     }
   },
-  "team": {
-    "title": "Meet Our Professionals",
-    "description": "A team of creative minds and technical experts working together to build modern web solutions.",
-    "abuhassan": {
-      "name": "Mr. Ezz El-Din Abu Radwan",
-      "designation": "IT Sales Representative"
-    },
-    "talaal": {
-      "name": "Talal Al-Mutairi",
-      "designation": "Company President"
-    },
-    "ahmed": {
-      "name": "Ahmed Ali",
-      "designation": "Software Engineer"
-    },
-    "ameen": {
-      "name": "Amine Bouzidi",
-      "designation": "Digital Marketing Manager"
-    },
-    "awab": {
-      "name": "Awab Shoukat",
-      "designation": "Software Engineer"
-    }
-  },
   "sections": {
     "hero": "Home",
-    "technologies": "Technologies",
     "services": "Services",
-    "clients": "Clients",
     "about": "About",
-    "features": "Features",
     "portfolio": "Work",
     "faq": "Questions",
-    "team": "Team",
     "pricing": "Pricing",
     "contact": "Contact",
     "footer": "Legal"

@@ -25,10 +25,45 @@
    So rail–edge is `1 / 14`, c1–c7 is `2 / 9`, and c9–c12 is `10 / 14`.
    =========================================================================== */
 
+/* ===========================================================================
+   THE ACCENT SECTION.
+
+   This is the one place on the site where the brand yellow is spent, and it is
+   spent as a GROUND covering a whole section rather than as ink anywhere.
+   #fcc817 measures 1.47:1 against light paper — it can never be text there —
+   but near-black on #fcc817 is 11.87:1, which makes this the highest-contrast
+   surface on the page in BOTH themes. The constraint and the design agree.
+
+   The palette below re-grounds the whole subtree by redefining the semantic
+   tokens rather than overriding colours per element. Every existing utility
+   and every class in this module — text-ink, border-rule, bg-field, the focus
+   ring, Coupon's ruled blanks — then resolves correctly against yellow with no
+   further edits. Each value is a measured pass on #fcc817:
+   =========================================================================== */
+
 .section {
-  padding-block: 88px 104px;
+  --paper: #fcc817;
+  --ink: #141310; /* 11.87:1 */
+  --ink-2: #423711; /*  7.51:1 */
+  --ink-3: #504212; /*  6.30:1 */
+  --ink-4: #5e4d12; /*  5.27:1 — was a 62% mix at 4.41:1, under the floor */
+  --rule: #b69215;
+  --field: #e9ba16;
+  /* Accent text has nowhere to go on an accent ground: it becomes the ink. */
+  --amber: #141310;
+  --focus: #141310; /* 11.87:1, far above the 3:1 ring floor */
+
+  background: var(--paper);
+  color: var(--ink);
+
+  padding-block: clamp(48px, 6vw, 88px) clamp(56px, 7vw, 104px);
   /* the header is a 46px sticky strip; an in-page anchor must clear it */
   scroll-margin-block-start: 46px;
+}
+
+.bar {
+  grid-column: 1 / 14;
+  margin-block-end: clamp(28px, 3vw, 44px);
 }
 
 /* --- the cut rule ------------------------------------------------------ */
@@ -63,23 +98,15 @@
   min-inline-size: 0;
 }
 
+/* The closing statement, and the largest type on the page after the hero.
+   The section it opens is the last thing before the footer, so unlike every
+   other section head this one is set at full display scale rather than at the
+   smaller --text-8 the numbered sections use. The caller supplies `.display`;
+   only the size and balance belong here. */
 .title {
   margin: 0;
-  font-family: var(--f-display);
-  /* text-6, not text-8: this is a form, not a chapter opener. */
-  font-size: var(--text-6);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.014em;
-  color: var(--ink);
+  font-size: var(--text-8);
   text-wrap: balance;
-}
-
-/* Amiri carries no opsz/SOFT/WONK axis, sets smaller than Fraunces at the same
-   size, and needs real leading; tracking on a joining script severs the joins. */
-html:lang(ar) .title {
-  line-height: 1.3;
-  letter-spacing: 0;
 }
 
 .subtitle {

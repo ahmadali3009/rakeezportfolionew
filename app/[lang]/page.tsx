@@ -1,17 +1,15 @@
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/lib/locales";
 import { getDictionary } from "@/lib/dictionary";
+import { anchor } from "@/lib/anchor";
 
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
-import { Technologies } from "@/components/sections/Technologies";
-import { Services } from "@/components/sections/Services";
-import { Clients } from "@/components/sections/Clients";
+import { TechBand, ClientBand } from "@/components/sections/Bands";
 import { About } from "@/components/sections/About";
-import { Features } from "@/components/sections/Features";
+import { Services } from "@/components/sections/Services";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { Faq } from "@/components/sections/Faq";
-import { Team } from "@/components/sections/Team";
 import { Pricing } from "@/components/sections/Pricing";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
@@ -23,8 +21,16 @@ import { ReplyCard } from "@/components/chrome/ReplyCard";
  * The order here IS the charter's order (docs/CHARTER.md) — its whole
  * anti-sibling contract is a rule about ADJACENT sections, so reordering these
  * silently breaks the thing the charter exists to guarantee. Each section owns
- * its own landmark, its own geometry and its own signature; this file only
- * decides sequence.
+ * its own landmark and its own geometry; this file only decides sequence.
+ *
+ * SIX BODY SECTIONS, down from eleven. The reference this design follows works
+ * partly because it is short: the same rhythm applied eleven times stops
+ * reading as discipline and starts reading as a filing cabinet. `technologies`
+ * and `clients` became the two bands below, `features` merged into `about`,
+ * and `team` was removed at the client's request.
+ *
+ * The bands are deliberately placed between the three LONGEST sections, where
+ * a reader most needs the page to change register.
  * ------------------------------------------------------------------------- */
 
 export default async function Page({ params }: PageProps<"/[lang]">) {
@@ -39,8 +45,8 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       {/* First tab stop. The header is sticky, so without this a keyboard user
           walks the whole nav before reaching any content. */}
       <a
-        href="#hero"
-        className="apparatus sr-only text-1 focus:not-sr-only focus:absolute focus:z-[60] focus:m-3 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper"
+        href={anchor("hero")}
+        className="apparatus sr-only text-2 focus:not-sr-only focus:absolute focus:z-[60] focus:m-3 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper"
       >
         {dict.nav.home}
       </a>
@@ -49,15 +55,20 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
 
       <main>
         <Hero dict={dict} locale={locale} />
-        <Technologies dict={dict} locale={locale} />
-        <Services dict={dict} locale={locale} />
-        <Clients dict={dict} locale={locale} />
+
+        {/* The bands are not sections and carry no number. They separate the
+            three long sections around them and hold what `technologies` and
+            `clients` used to spend a screen each on. */}
+        <TechBand dict={dict} />
+
         <About dict={dict} locale={locale} />
-        <Features dict={dict} locale={locale} />
+        <Services dict={dict} locale={locale} />
+
+        <ClientBand dict={dict} />
+
         <Portfolio dict={dict} locale={locale} />
-        <Faq dict={dict} locale={locale} />
-        <Team dict={dict} locale={locale} />
         <Pricing dict={dict} locale={locale} />
+        <Faq dict={dict} locale={locale} />
         <Contact dict={dict} locale={locale} />
       </main>
 

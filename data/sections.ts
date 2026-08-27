@@ -18,19 +18,27 @@ export type SectionId = keyof Dict["sections"] & string;
 
 export type Landmark = { id: SectionId; n: number };
 
+/**
+ * Eight landmarks, down from twelve.
+ *
+ * `technologies` and `clients` became marquee bands (see sections/Bands.tsx);
+ * `features` merged into `about`; `team` was removed at the client's request.
+ * None of that content was lost — it stopped each demanding its own screen.
+ *
+ * THE NUMBERING IS THE PRINTED ONE. The six body sections carry visible bars
+ * 01-06. Hero is 00 and the footer is 07: front matter and colophon are not
+ * chapters, so neither prints a bar, but both still need an identity for the
+ * running head's guide word.
+ */
 export const LANDMARKS = [
-  { id: "hero", n: 2 },
-  { id: "technologies", n: 3 },
-  { id: "services", n: 4 },
-  { id: "clients", n: 5 },
-  { id: "about", n: 6 },
-  { id: "features", n: 7 },
-  { id: "portfolio", n: 8 },
-  { id: "faq", n: 9 },
-  { id: "team", n: 10 },
-  { id: "pricing", n: 11 },
-  { id: "contact", n: 12 },
-  { id: "footer", n: 13 },
+  { id: "hero", n: 0 },
+  { id: "about", n: 1 },
+  { id: "services", n: 2 },
+  { id: "portfolio", n: 3 },
+  { id: "pricing", n: 4 },
+  { id: "faq", n: 5 },
+  { id: "contact", n: 6 },
+  { id: "footer", n: 7 },
 ] as const satisfies ReadonlyArray<Landmark>;
 
 /**

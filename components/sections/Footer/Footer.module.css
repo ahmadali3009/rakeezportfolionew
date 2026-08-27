@@ -25,11 +25,28 @@
    guillotine: deck D's negative block-end margin pulls this box's bottom edge
    up through the wordmark's glyphs, and without the clip the trimmed quarter
    would simply hang out of the band. */
+/* The band re-grounds its whole subtree by REDEFINING the semantic tokens, not
+   by overriding colours per element. Shared components rendered inside it —
+   Eyebrow, Code, .hover-line, .apparatus — then resolve correctly against the
+   inverted ground with no knowledge that they are on it, and no `on-band`
+   variant of each one has to be written and kept in sync.
+
+   The --band-* values are already measured against this ground; this just
+   points the general names at them. */
 .band {
+  --paper: var(--band-bg);
+  --ink: var(--band-fg);
+  --ink-2: var(--band-fg);
+  --ink-3: var(--band-3);
+  --ink-4: var(--band-3);
+  --rule: var(--band-rule);
+  --amber: var(--band-amber);
+  --focus: var(--band-focus);
+
   overflow: hidden;
   padding-block: 72px 0;
-  background: var(--band-bg);
-  color: var(--band-fg);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 /* --- DECK A — the imprint ------------------------------------------------ */

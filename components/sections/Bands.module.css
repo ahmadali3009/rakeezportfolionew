@@ -1,0 +1,43 @@
+/* ===========================================================================
+   THE TWO MARQUEE BANDS.
+
+   These carry what used to be two whole sections. `technologies` was eight
+   logos and one line of copy; `clients` was seven marks and one sentence.
+   Neither was a section — each was a row of marks that had been given a screen
+   because everything else had one.
+
+   INKING IS grayscale-ONLY, never brightness(0) and never mask-image: several
+   of the supplied SVGs (docker, mongodb, postgresql, typescript) are white
+   knockouts, and a brightness filter erases them completely on light ground.
+   =========================================================================== */
+
+.mark {
+  filter: grayscale(1) contrast(0.92) opacity(0.78);
+  transition: filter 300ms var(--ease);
+}
+
+/* On the dark ground the same marks have to be lifted rather than dimmed. */
+:global([data-theme="dark"]) .mark {
+  filter: grayscale(1) invert(1) brightness(1.6) contrast(0.9) opacity(0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme])) .mark {
+    filter: grayscale(1) invert(1) brightness(1.6) contrast(0.9) opacity(0.8);
+  }
+}
+
+.logo {
+  inline-size: auto;
+  block-size: 30px;
+}
+
+.clientMark {
+  inline-size: auto;
+  block-size: 22px;
+}
+
+/* The word set beside the marks, so the band says what it is. */
+.legend {
+  color: var(--ink-4);
+}

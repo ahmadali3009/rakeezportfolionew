@@ -1,7 +1,7 @@
+import { Eyebrow } from "@/components/frame/Eyebrow";
 import { Sheet } from "@/components/frame/Sheet";
-import { Signature } from "@/components/frame/Signature";
 import { Code } from "@/components/type/Code";
-import { LANDMARKS, type SectionId } from "@/data/sections";
+import { SIG, type SectionId } from "@/data/sections";
 import { SITE, SOCIALS } from "@/data/site";
 import type { Dict } from "@/dictionaries/types";
 import { cn } from "@/lib/cn";
@@ -48,8 +48,9 @@ import s from "./Contact.module.css";
 
 const SECTION_ID = "contact" satisfies SectionId;
 
-/** The printed folio comes from the running order, never from a literal here. */
-const SECTION_N = LANDMARKS.find((l) => l.id === SECTION_ID)?.n ?? 12;
+/** The printed folio comes from the running order. SIG is a total record, so a
+ *  section leaving LANDMARKS is a compile error rather than a stale literal. */
+const SECTION_N = SIG[SECTION_ID];
 
 /** The docket's one link. A brand name, so it lives in data, not the dictionary. */
 const WHATSAPP = SOCIALS.find((social) => social.id === "whatsapp");
@@ -78,24 +79,17 @@ export function Contact({ dict, locale }: { dict: Dict; locale: Locale }) {
 
   return (
     <Sheet as="section" id={SECTION_ID} aria-labelledby={headingId} className={s.section}>
-      {/* THE CUT RULE. It spans rail→edge, because a coupon is cut out of the
-          whole leaf and not out of the text block. § 12 is printed ON it and
-          breaks it — indented to c2 and sitting on a rule, so it reads as a
-          mark on the cut rather than as an eyebrow over the heading below,
-          which is the one position the signature may never occupy. */}
-      <div className={s.cut}>
-        <Signature
-          n={SECTION_N}
-          name={dict.sections[SECTION_ID]}
-          className={s.cutSig}
-        />
-      </div>
+      <Eyebrow
+        className={s.bar}
+        n={SECTION_N}
+        name={dict.sections[SECTION_ID]}
+        note={dict.sectionNotes[SECTION_ID]}
+      />
 
       {/* ---- the coupon --------------------------------------------------- */}
       <div className={s.coupon}>
-        {/* text-6, not text-8: this is a form, not a chapter opener — and
-            contact.badge is dropped rather than set as a pill. */}
-        <h2 id={headingId} className={s.title}>
+        {/* contact.badge is dropped rather than set as a pill. */}
+        <h2 id={headingId} className={cn("display", s.title)}>
           {t.title}
         </h2>
 
