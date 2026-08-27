@@ -14,13 +14,23 @@
    the element instead.
    =========================================================================== */
 
-/* --- the wordmark, standing in the margin ------------------------------- */
+/* --- the wordmark, standing in the margin -------------------------------
+
+   This used to read `"opsz" 144, "wght" 300` for Fraunces. Archivo has NO opsz
+   axis, so that half was always inert — but `"wght" 300` was not, and
+   font-variation-settings outranks any font-weight utility. Left in place it
+   would have set the wordmark at 300 while every other display element on the
+   site sits at 800, with nothing to error on.
+
+   The wordmark is now just the display voice, so it carries no axes of its own
+   and takes `.display` on the element. Only the WIDTH axis is set here, and
+   only because Archivo genuinely carries it. */
 .wordmark {
-  font-variation-settings: "opsz" 144, "wght" 300;
+  font-variation-settings: "wdth" 94;
 }
 
-/* Amiri is a static family — no opsz, no wght axis. With font-synthesis:none a
-   requested axis it does not carry degrades silently, so drop both. */
+/* Plex Arabic is a static family with no wdth axis. With font-synthesis:none a
+   requested axis it does not carry degrades silently, so drop it. */
 :lang(ar) .wordmark {
   font-variation-settings: normal;
 }

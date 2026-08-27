@@ -5,60 +5,105 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ===========================================================================
-   GALLEY PROOF — ink on paper.
-   Five-step ink ladder, hairline rules, amber strictly as marking ink.
-   Every value below is a measured contrast pass; see the ratios in comments.
+   HAIRLINE GRID — two grounds, one accent.
+
+   The system has exactly TWO grounds: warm near-white #faf8f2 and warm
+   near-black #131210. The "band" is simply whichever ground the page is not
+   currently standing on, which is why band-bg in light equals paper in dark.
+
+   Every neutral sits at hue 40-46 so the whole page is one family with the
+   logo. Nothing here is a neutral grey.
+
+   Every value below is a MEASURED contrast pass — the ratios in the comments
+   were computed, not estimated, and three of them record a value that failed.
    =========================================================================== */
 
 @layer base {
+  /* --- the accent, which does not vary by theme ------------------------ */
+  :root {
+    /* The Rakeez logo yellow, hsl(46 97% 54%). It is 1.47:1 on --paper in
+       light mode, so it can NEVER be text there. It is a GROUND and a STROKE.
+       Accent text goes through --amber, which is theme-aware. */
+    --mark: #fcc817;
+
+    /* What sits ON --mark. Near-black in BOTH themes at 11.87:1 — the accent
+       section is the highest-contrast surface on the site.
+       Do not point this at --ink: --ink inverts, and in dark mode that would
+       put #efece7 on yellow at 1.47:1. That bug shipped in the first draft of
+       ::selection and was caught only by measuring. */
+    --mark-fg: #141310;
+  }
+
+  /* --- dark values, declared ONCE --------------------------------------
+     Two selectors need the dark palette (the explicit toggle and the system
+     media query). Writing the literals twice is how one token ends up correct
+     on toggle-dark and wrong on system-dark — a bug invisible unless you test
+     the third theme state. The aliases below carry no values. */
+  :root {
+    --d-paper: #131210;
+    --d-ink: #efece7; /* 15.89:1 */
+    --d-ink-2: #beb9ac; /*  9.56:1 */
+    --d-ink-3: #948f84; /*  5.81:1 */
+    --d-ink-4: #868074; /*  4.77:1 — the faintest legal body ink */
+
+    --d-rule: #37352f;
+    --d-field: #272520;
+
+    --d-amber: #fcc817; /* 11.96:1 — the brand yellow IS legal text on dark */
+    --d-focus: #fcc817;
+
+    --d-band-bg: #edeae0;
+    --d-band-fg: #141310; /* 15.43:1 */
+    --d-band-3: #5f5b52; /*  5.62:1 */
+    --d-band-rule: #cbc7ba;
+    --d-band-amber: #7a5e00; /*  5.09:1 — was #856600 at 4.48:1, failed */
+    --d-band-focus: #7a5e00;
+  }
+
   :root,
   [data-theme="light"] {
     color-scheme: light;
 
-    --paper: #fbfaf6;
-    --ink: #141410; /* 17.68:1 */
-    --ink-2: #4f4d44; /*  8.12:1 */
-    --ink-3: #6b6960; /*  5.27:1 */
-    --ink-4: #767368; /*  4.55:1 — was #97948A at 2.91:1, failed */
+    --paper: #faf8f2;
+    --ink: #141310; /* 17.49:1 */
+    --ink-2: #534f46; /*  7.68:1 */
+    --ink-3: #68645a; /*  5.56:1 */
+    --ink-4: #757166; /*  4.59:1 — was #79746A at 4.38:1, failed */
 
-    --rule: #dedacd;
-    --field: #e9e5d8;
+    --rule: #dfdacd;
+    --field: #eae6dc;
 
-    --amber: #a85d08; /*  4.75:1 — amber as TEXT */
-    --mark: #e28a12; /* decorative STROKES only: never text, never a ring */
-    --focus: #a85d08; /*  4.75:1 — was --mark at 2.55:1, failed 3:1 */
+    /* Amber as TEXT. Hue 46 has to drop to L26% before it clears 4.5:1 on
+       paper — anything brighter is the brand colour and fails. */
+    --amber: #856600; /*  5.07:1 */
+    --focus: #856600; /*  5.07:1 — --mark here would be 1.47:1, far under 3:1 */
 
-    --band-bg: #14150f;
-    --band-fg: #f7f5ee;
-    --band-3: #8e8b7e;
-    --band-rule: #34332b;
-    --band-amber: #f0a93b; /*  9.13:1 on the band */
-    --band-focus: #f0a93b;
+    --band-bg: #131210;
+    --band-fg: #efece7; /* 15.89:1 on the band */
+    --band-3: #948f84; /*  5.81:1 */
+    --band-rule: #37352f;
+    --band-amber: #fcc817; /* 11.96:1 — the band is where the brand yellow reads */
+    --band-focus: #fcc817;
   }
 
   [data-theme="dark"] {
     color-scheme: dark;
 
-    --paper: #100f0c;
-    --ink: #f2efe5; /* 16.66:1 */
-    --ink-2: #b8b4a6; /*  9.23:1 */
-    --ink-3: #8f8b7e; /*  5.62:1 */
-    --ink-4: #807d72; /*  4.65:1 — was #6E6B60 at 3.59:1, failed */
-
-    --rule: #2a2823;
-    --field: #232119;
-
-    --amber: #f0a93b; /*  9.53:1 */
-    --mark: #f0a93b;
-    --focus: #f0a93b;
-
-    /* The closing band inverts, so its tokens invert too — designed, not flipped. */
-    --band-bg: #edeae0;
-    --band-fg: #14150f;
-    --band-3: #63615a;
-    --band-rule: #c9c5b7;
-    --band-amber: #914f06; /*  5.25:1 — was #A85D08 at 4.12:1, failed */
-    --band-focus: #914f06;
+    --paper: var(--d-paper);
+    --ink: var(--d-ink);
+    --ink-2: var(--d-ink-2);
+    --ink-3: var(--d-ink-3);
+    --ink-4: var(--d-ink-4);
+    --rule: var(--d-rule);
+    --field: var(--d-field);
+    --amber: var(--d-amber);
+    --focus: var(--d-focus);
+    --band-bg: var(--d-band-bg);
+    --band-fg: var(--d-band-fg);
+    --band-3: var(--d-band-3);
+    --band-rule: var(--d-band-rule);
+    --band-amber: var(--d-band-amber);
+    --band-focus: var(--d-band-focus);
   }
 
   /* System mode is a real third state: no attribute set, so the media query
@@ -67,25 +112,21 @@
     :root:not([data-theme]) {
       color-scheme: dark;
 
-      --paper: #100f0c;
-      --ink: #f2efe5;
-      --ink-2: #b8b4a6;
-      --ink-3: #8f8b7e;
-      --ink-4: #807d72;
-
-      --rule: #2a2823;
-      --field: #232119;
-
-      --amber: #f0a93b;
-      --mark: #f0a93b;
-      --focus: #f0a93b;
-
-      --band-bg: #edeae0;
-      --band-fg: #14150f;
-      --band-3: #63615a;
-      --band-rule: #c9c5b7;
-      --band-amber: #914f06;
-      --band-focus: #914f06;
+      --paper: var(--d-paper);
+      --ink: var(--d-ink);
+      --ink-2: var(--d-ink-2);
+      --ink-3: var(--d-ink-3);
+      --ink-4: var(--d-ink-4);
+      --rule: var(--d-rule);
+      --field: var(--d-field);
+      --amber: var(--d-amber);
+      --focus: var(--d-focus);
+      --band-bg: var(--d-band-bg);
+      --band-fg: var(--d-band-fg);
+      --band-3: var(--d-band-3);
+      --band-rule: var(--d-band-rule);
+      --band-amber: var(--d-band-amber);
+      --band-focus: var(--d-band-focus);
     }
   }
 
@@ -100,35 +141,55 @@
 
   /* --- layout + type -------------------------------------------------- */
   :root {
-    --rail: 170px;
+    /* The trim. Content runs to it; nothing is centred in a fixed measure. */
+    --edge: clamp(18px, 3vw, 44px);
+
+    /* The margin track. Fluid, because a fixed 170px is 14% of a 1180px sheet
+       but only 9% of a 1920px viewport — at that point it stops reading as a
+       margin and starts reading as an indent. */
+    --rail: clamp(0px, 9vw, 220px);
     --gut: 92px;
     --gap: 24px;
     --rail-pad: 22px;
 
-    --f-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
-    --f-body: var(--font-fraunces), Georgia, serif;
+    /* One grotesk carries display AND body. The display voice is not a
+       different face, it is the same face at 800, uppercase, tracked in. */
+    --f-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+    --f-body: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
     --f-grot: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
     --f-mono: var(--font-martian), ui-monospace, SFMono-Regular, Menlo, monospace;
     --f-label: var(--f-mono);
 
-    /* Latin caps sit tight on the baseline rules. Arabic does not — see below. */
+    /* Latin display sets tight: letters nearly collide, lines nearly stack.
+       Both values invert under :lang(ar) — see below. */
     --t-display: var(--text-7);
-    --lh-display: 0.84;
+    --ls-display: -0.04em;
+    --lh-display: 0.86;
     --lh-body: 1.62;
   }
 
   :root:lang(ar) {
-    --f-display: var(--font-amiri), "Noto Naskh Arabic", serif;
-    --f-body: var(--font-naskh), Amiri, serif;
+    /* Display moves to the grotesk Arabic for the same tonal shift Latin gets.
+       Plex Arabic tops out at 700, so Arabic display is 700 where Latin is 800
+       — a deliberate delta, not an oversight. With font-synthesis:none an 800
+       request here would silently render as the fallback sans. */
+    --f-display: var(--font-plex-ar), "Noto Naskh Arabic", sans-serif;
+    --f-body: var(--font-naskh), sans-serif;
     --f-grot: var(--font-plex-ar), var(--font-archivo), sans-serif;
     /* No Arabic monospace exists on Google Fonts — translated apparatus labels
-       fall back to the grotesk; Latin codes stay in Martian Mono via <bdi>. */
+       fall back to the grotesk; Latin codes stay in Martian Mono via <bdi>.
+       --f-mono is deliberately NOT remapped here. */
     --f-label: var(--font-plex-ar), sans-serif;
 
     /* Arabic stacks vertically: dots below, hamza and marks above. At Latin
-       display sizes and 0.84 leading the lines collide. Both must relax. */
-    --t-display: clamp(34px, 7.4vw, 92px);
-    --lh-display: 1.34;
+       display sizes and 0.86 leading the lines collide.
+       NEGATIVE TRACKING IS WORSE THAN TIGHT LEADING HERE: Arabic letterforms
+       join, and pulling them together crushes the joins rather than severing
+       them the way positive tracking does. It must go to zero, not to a
+       smaller negative. */
+    --t-display: clamp(34px, 8vw, 104px);
+    --ls-display: 0;
+    --lh-display: 1.18;
     --lh-body: 1.78;
   }
 
@@ -158,9 +219,12 @@
     outline-color: var(--band-focus);
   }
 
+  /* --mark-fg, NOT --paper. --paper inverts with the theme, so in light mode
+     `color: var(--paper)` puts #faf8f2 on #fcc817 at 1.47:1 and selected text
+     vanishes. --mark-fg is near-black in both themes: 11.87:1 either way. */
   ::selection {
     background: var(--mark);
-    color: var(--paper);
+    color: var(--mark-fg);
   }
 }
 
@@ -210,12 +274,16 @@
   --color-field: var(--field);
   --color-amber: var(--amber);
   --color-mark: var(--mark);
+  --color-mark-fg: var(--mark-fg);
   --color-focus: var(--focus);
   --color-band-bg: var(--band-bg);
   --color-band-fg: var(--band-fg);
   --color-band-3: var(--band-3);
   --color-band-rule: var(--band-rule);
   --color-band-amber: var(--band-amber);
+  /* Was missing: --band-focus existed as a raw property with no utility, so
+     `outline-band-focus` silently emitted nothing. */
+  --color-band-focus: var(--band-focus);
 
   /* Redefined by :root:lang(ar), so these must resolve at the use site too. */
   --font-display: var(--f-display);
@@ -227,15 +295,21 @@
 
 @theme {
   /* The scale never varies by theme or locale, so plain @theme is correct
-     and produces a smaller stylesheet. */
+     and produces a smaller stylesheet.
+
+     EIGHT STEPS, AND EIGHT IS THE COUNT. lib/cn.ts registers text-1..text-8
+     with tailwind-merge as a font-size group; a ninth step would fall back
+     into tailwind-merge's COLOUR group, and `cn("text-9 text-ink")` would
+     silently drop the size. Retune these values freely — never add one
+     without editing lib/cn.ts in the same commit. */
   --text-1: 9.5px;
-  --text-2: 11px;
+  --text-2: 11.5px; /* the apparatus label — 0.72rem */
   --text-3: 13px;
   --text-4: 15px;
   --text-5: 18px;
-  --text-6: clamp(24px, 3.3vw, 38px);
-  --text-7: clamp(44px, 10.4vw, 138px);
-  --text-8: clamp(28px, 4.9vw, 62px);
+  --text-6: clamp(26px, 3.6vw, 48px); /* row headline */
+  --text-7: clamp(48px, 15vw, 256px); /* the hero, and only the hero */
+  --text-8: clamp(32px, 5.5vw, 72px); /* section headline — smaller than 7 */
 
   /* 980px — the point where the rail collapses. Gives a `galley:` variant. */
   --breakpoint-galley: 61.25rem;
@@ -253,8 +327,14 @@
 
 @layer components {
   .sheet {
-    inline-size: min(1180px, 92vw);
-    margin-inline: auto;
+    /* FULL-BLEED. There is no centred measure and no max-width: the twelve
+       columns span the viewport and the hairlines run into both trims.
+
+       The gutter MUST be padding, never margin. `.bleed` below resolves its
+       50% against this box — with padding that stays correct, with margin the
+       maths is off by the gutter on both sides. */
+    inline-size: 100%;
+    padding-inline: var(--edge);
     display: grid;
     column-gap: var(--gap);
     /* Every line is named individually. `[c1] repeat(12, …)` names ONLY the
@@ -286,19 +366,23 @@
     }
   }
 
-  /* Escape both trims. `margin-inline` is symmetric, so this is already
-     direction-agnostic; 50% resolves against the sheet, 50vw against the
-     viewport. Requires the overflow guard at the bottom of this block. */
+  /* Escape both trims — i.e. cancel the sheet's edge padding.
+
+     NOT 100vw. `html { scrollbar-gutter: stable }` reserves the scrollbar, so
+     100vw is WIDER than the layout viewport by the scrollbar width, and
+     `body { overflow-x: clip }` then quietly guillotines the end of every
+     full-bleed hairline and throws the marquee seam off by ~8-15px. On a
+     design whose entire structure is hairlines, that is visible.
+     Cancelling the known padding is exact and has no viewport unit in it. */
   .bleed {
-    inline-size: 100vw;
-    margin-inline: calc(50% - 50vw);
+    inline-size: auto;
+    margin-inline: calc(-1 * var(--edge));
   }
 
-  /* Escape ONE trim — the end edge only. Used exactly once in the document
-     (portfolio plate 4). The section that contains it must carry `.clip-x`
-     or the page gains a horizontal scrollbar. */
+  /* Escape ONE trim — the end edge only. The section that contains it must
+     carry `.clip-x` or the page gains a horizontal scrollbar. */
   .overrun-end {
-    margin-inline-end: calc(50% - 50vw);
+    margin-inline-end: calc(-1 * var(--edge));
   }
 
   .clip-x {
@@ -400,9 +484,33 @@
    =========================================================================== */
 
 @layer base {
+  /* THE DISPLAY VOICE. One class carries the whole identity: the same grotesk
+     as body, pushed to 800, uppercased, tracked NEGATIVE and leaded under 1.
+     Letters nearly collide and lines nearly stack; that tension is the design.
+
+     Both the tracking and the leading are tokens because both must invert
+     under :lang(ar) — see :root:lang(ar). Nothing here needs a locale branch. */
+  .display {
+    font-family: var(--f-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: var(--ls-display);
+    line-height: var(--lh-display);
+  }
+
+  /* Arabic has no case, and Plex Arabic's top weight is 700. Requesting 800
+     with font-synthesis:none renders the fallback sans, silently. */
+  :lang(ar) .display {
+    font-weight: 700;
+    text-transform: none;
+  }
+
   .apparatus {
     font-family: var(--f-label);
-    letter-spacing: 0.045em;
+    /* 0.12em, not 0.045em: the label is now the counterweight to the display's
+       negative tracking. Tight-and-huge against loose-and-tiny is the whole
+       typographic system, and a half-measure reads as neither. */
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 

@@ -1,31 +1,24 @@
 import {
-  Fraunces,
   Archivo,
   Martian_Mono,
-  Amiri,
   Noto_Naskh_Arabic,
   IBM_Plex_Sans_Arabic,
 } from "next/font/google";
 
 /**
- * Galley Proof carries hierarchy on the WIDTH and OPTICAL SIZE axes, not on weight.
- * `axes` lists only the non-wght axes — wght is always included, and passing
- * `weight` alongside would pin the font to a static instance and flatten the design.
+ * TWO FACES ON A LATIN PAGE, and that is the whole system: one grotesk doing
+ * display AND body, one mono doing every label, code and figure. The display
+ * voice is not a third face — it is Archivo at 800, uppercase, tracked in.
+ *
+ * `axes` lists only the non-wght axes. wght is always included for a variable
+ * family, and passing `weight` alongside would pin the font to a static
+ * instance — which, with the global `font-synthesis: none`, would render every
+ * 800 heading at 400 with no error anywhere. Verify against the emitted
+ * @font-face (`font-weight: 100 900`) rather than trusting this comment.
  *
  * Under `output: 'export'` these are downloaded at build and self-hosted; the
  * browser never contacts Google.
  */
-export const fraunces = Fraunces({
-  subsets: ["latin"],
-  axes: ["opsz", "SOFT", "WONK"],
-  // Italic is a separate file on Google Fonts and must be requested explicitly.
-  // Without it, `font-synthesis: none` renders the hero's italic line as roman
-  // and the emphasis disappears silently.
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-fraunces",
-});
-
 export const archivo = Archivo({
   subsets: ["latin"],
   axes: ["wdth"],
@@ -42,45 +35,41 @@ export const martian = Martian_Mono({
 
 /* ---------------------------------------------------------------------------
  * Arabic. No Google Fonts Arabic family exposes wdth or opsz, and there is no
- * Arabic monospace at all — so in Arabic the hierarchy comes from size, from the
- * Amiri/Noto-Naskh contrast, and from the ruled structure. Latin document codes
- * stay in Martian Mono inside <bdi dir="ltr">.
+ * Arabic monospace at all — so in Arabic the hierarchy comes from size, weight
+ * and the ruled structure. Latin document codes stay in Martian Mono inside
+ * <bdi dir="ltr">, which is why Martian ships on Arabic pages too.
  * ------------------------------------------------------------------------- */
 
-/** Display: a Būlāq naskh revival — the editorial counterpart to Fraunces. */
-export const amiri = Amiri({
+/**
+ * Display AND apparatus. The grotesk counterpart to Archivo — it carries the
+ * same tonal shift Latin gets from uppercase 800.
+ *
+ * 700 IS LOAD-BEARING AND IS THE CEILING. `.display` asks for 800 in Latin;
+ * `:lang(ar) .display` steps it down to 700 because Plex Arabic has no 800.
+ * Without "700" in this list, `font-synthesis: none` renders Arabic headings
+ * in the fallback sans — plausible-looking and wrong, the worst failure mode
+ * on this site.
+ */
+export const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
-  weight: ["400", "700"], // static family: weight is required here
+  weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-amiri",
+  variable: "--font-plex-ar",
 });
 
-/** Body: Amiri is beautiful but weak at 15px on screen; Noto Naskh is the book face. */
+/** Body. Amiri is beautiful but weak at 15px on screen; Noto Naskh is the book face. */
 export const naskh = Noto_Naskh_Arabic({
   subsets: ["arabic"],
   display: "swap",
   variable: "--font-naskh",
 });
 
-/** Grotesk substitute for figures and index titles. */
-export const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-plex-ar",
-});
-
-export const latinFontVars = [
-  fraunces.variable,
-  archivo.variable,
-  martian.variable,
-].join(" ");
+export const latinFontVars = [archivo.variable, martian.variable].join(" ");
 
 // Martian Mono is included in the Arabic set too: Latin document codes
-// (SVC · WEB, CR numbers, +966…) appear on Arabic pages as well.
+// (CR numbers, +966…, § 04) appear on Arabic pages as well.
 export const arabicFontVars = [
-  amiri.variable,
-  naskh.variable,
   plexArabic.variable,
+  naskh.variable,
   martian.variable,
 ].join(" ");
