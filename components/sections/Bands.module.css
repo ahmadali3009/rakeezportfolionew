@@ -6,38 +6,58 @@
    Neither was a section — each was a row of marks that had been given a screen
    because everything else had one.
 
+   THEY ARE TYPOGRAPHIC, NOT ICONOGRAPHIC. The first pass set both bands from
+   30px logos, which collapsed them to roughly the height of a toolbar and read
+   as a ticker rather than as a structural division between two long sections.
+   The technology band is now set in display type at 32-80px, which is what
+   gives it the presence to separate the hero from the first section.
+
+   The two bands are deliberately UNLIKE each other: one is words, one is
+   marks, and they scroll in opposite directions. Two identical bands on one
+   page would read as the same object printed twice.
+
    INKING IS grayscale-ONLY, never brightness(0) and never mask-image: several
    of the supplied SVGs (docker, mongodb, postgresql, typescript) are white
    knockouts, and a brightness filter erases them completely on light ground.
    =========================================================================== */
 
+/* --- band 1: the technology names, set large ---------------------------- */
+
+.word {
+  font-size: clamp(2rem, 6vw, 5rem);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* --- band 2: the client marks ------------------------------------------- */
+
 .mark {
-  filter: grayscale(1) contrast(0.92) opacity(0.78);
-  transition: filter 300ms var(--ease);
+  filter: grayscale(1) contrast(0.92) opacity(0.72);
 }
 
 /* On the dark ground the same marks have to be lifted rather than dimmed. */
 :global([data-theme="dark"]) .mark {
-  filter: grayscale(1) invert(1) brightness(1.6) contrast(0.9) opacity(0.8);
+  filter: grayscale(1) invert(1) brightness(1.6) contrast(0.9) opacity(0.78);
 }
 
 @media (prefers-color-scheme: dark) {
   :global(:root:not([data-theme])) .mark {
-    filter: grayscale(1) invert(1) brightness(1.6) contrast(0.9) opacity(0.8);
+    filter: grayscale(1) invert(1) brightness(1.6) contrast(0.9) opacity(0.78);
   }
-}
-
-.logo {
-  inline-size: auto;
-  block-size: 30px;
 }
 
 .clientMark {
   inline-size: auto;
-  block-size: 22px;
+  /* Set against the legend's cap height so the marks and the word that
+     introduces them sit on one optical line. */
+  block-size: clamp(26px, 3.4vw, 42px);
 }
 
-/* The word set beside the marks, so the band says what it is. */
+/* The phrase that says what the marks are. Set at the same display scale as
+   the marks are tall, so the band reads as one object rather than as a caption
+   followed by a logo strip. */
 .legend {
-  color: var(--ink-4);
+  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+  color: var(--amber);
+  white-space: nowrap;
 }

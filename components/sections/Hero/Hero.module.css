@@ -1,70 +1,49 @@
 /* ===========================================================================
    HERO — the title page.
 
-   No photograph, no gradient, no illustration, no scroll cue, no badge. The
-   only thing above the fold is the name of the company set very large, an
-   imprint line, and two links. If the type cannot carry it, nothing else here
-   will.
+   GEOMETRY: two rows and a spacer. The headline hangs from the top, all the
+   slack collects in the middle, and the closing strip pins to the fold. That
+   vertical split IS the section and no other section repeats it.
 
-   GEOMETRY: three rows on the sheet — imprint bar, headline, closing strip —
-   with the middle row taking all the slack so the strip pins to the bottom of
-   the viewport and the headline hangs from the top. That vertical split is the
-   section's whole structure and no other section repeats it.
+   WHAT IS DELIBERATELY ABSENT: there is no eyebrow bar, no imprint strip, no
+   badge, no scroll cue, no gradient and no illustration. The first pass put a
+   row of mono document codes above the headline; it pushed the type down,
+   competed with it, and had no counterpart in the reference. The codes live in
+   the footer, which is where a colophon belongs.
 
-   NOTE: no grid line NAME appears in this file. CSS Modules localise custom
-   idents, so `grid-column: c1 / c7` here would compile to hashed names the
-   frame's track list has never heard of. Line numbers instead:
+   NOTE: no grid line NAME in this file — CSS Modules hash custom idents.
    1 = rail, 2 = c1, k+1 = c<k>, 14 = edge.
    =========================================================================== */
 
 .hero {
+  position: relative;
   /* svh, not vh: on mobile Safari vh is the UNCOLLAPSED viewport, so the
      closing strip sits under the address bar until the user scrolls. */
   min-block-size: calc(100svh - 46px);
   grid-template-rows: auto 1fr auto;
-  align-content: stretch;
-}
-
-/* --- row 1: the imprint bar ---------------------------------------------- */
-
-.imprint {
-  grid-row: 1;
-  grid-column: 1 / 14;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 20px;
   border-block-end: 1px solid var(--rule);
-  padding-block: 14px;
-  color: var(--ink-4);
 }
 
-.codes {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* A drawn rule, never a middle dot. A dot is direction-neutral and the bidi
-   algorithm can move it to the wrong side of the code it separates. */
-.sep {
-  inline-size: 1px;
-  block-size: 9px;
-  flex: none;
-  background: var(--rule);
-}
-
-/* --- row 2: the headline ------------------------------------------------- */
+/* --- row 1: the headline ------------------------------------------------- */
 
 .headline {
-  grid-row: 2;
+  grid-row: 1;
   grid-column: 1 / 14;
   align-self: start;
-  padding-block-start: clamp(28px, 6vh, 92px);
+  padding-block-start: clamp(40px, 9vh, 132px);
+
+  /* Fitted to the copy, not inherited from --text-7.
+     "YOUR PARTNER IN" is fifteen characters; at Archivo 800 that is roughly
+     8.2em of measure, so ~12vw is what makes the line reach the trim on a
+     desktop viewport. The generic display step is tuned for a much shorter
+     string and would overflow here. */
+  font-size: clamp(2.75rem, 12vw, 11rem);
+}
+
+/* Arabic is four short words and stacks its marks vertically; it takes the
+   locale's own display step and its relaxed leading. */
+:global(html:lang(ar)) .headline {
   font-size: var(--t-display);
-  /* text-wrap:balance would undo the authored per-locale line breaks. */
-  text-wrap: nowrap;
 }
 
 .line {
@@ -73,19 +52,21 @@
      so if the animation never runs the line still renders. Never invert this
      by putting `opacity: 0` on the class itself. */
   opacity: 1;
-  animation: hero-rise 520ms var(--ease) both;
-  animation-delay: calc(var(--i) * 90ms);
+  animation: hero-rise 560ms var(--ease) both;
+  animation-delay: calc(var(--i) * 110ms);
 }
 
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(26px);
   }
 }
 
 /* --- row 3: the closing strip -------------------------------------------- */
 
+/* Six and six, divided by one hairline, with the strip's own rule spanning the
+   full trim above it. */
 .strip {
   grid-row: 3;
   grid-column: 1 / 14;
@@ -96,8 +77,8 @@
 
 .lede {
   grid-column: 2 / 8;
-  max-inline-size: 46ch;
-  padding-block: 26px;
+  max-inline-size: 44ch;
+  padding-block: clamp(20px, 2.4vw, 34px);
   padding-inline-end: var(--gap);
   color: var(--ink-2);
 }
@@ -107,8 +88,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 14px 28px;
-  padding-block: 26px;
+  padding-block: clamp(20px, 2.4vw, 34px);
   padding-inline-start: var(--gap);
   border-inline-start: 1px solid var(--rule);
 }
@@ -121,7 +103,7 @@
 
   .lede {
     padding-inline-end: 0;
-    padding-block-end: 20px;
+    padding-block-end: 18px;
   }
 
   .actions {
@@ -142,7 +124,7 @@
   gap: 0.7em;
   background: var(--ink);
   color: var(--paper);
-  padding: 16px 24px;
+  padding: 17px 26px;
   transition:
     background-color 200ms var(--ease),
     color 200ms var(--ease);
@@ -158,9 +140,9 @@
 }
 
 .primary:hover .arrow {
-  /* Logical would be ideal, but there is no logical translate. Under RTL the
-     arrow glyph itself is mirrored by bidi, so nudging it on +X moves it
-     toward the reading edge in BOTH directions. */
+  /* There is no logical translate. Under RTL the arrow glyph is mirrored by
+     bidi, so it has to travel the other way to still move toward the reading
+     edge — hence the pair. */
   transform: translateX(3px);
 }
 
@@ -177,9 +159,7 @@
   color: var(--ink);
 }
 
-/* Arabic sets larger to stay legible: Noto Naskh has a smaller effective
-   x-height than Archivo at the same px, and the lede is the smallest running
-   text above the fold. */
+/* Arabic sets smaller at the same px and needs real leading. */
 :global(html:lang(ar)) .lede {
   font-size: var(--text-5);
 }

@@ -18,6 +18,10 @@
   /* `clip`, not `hidden`: `hidden` creates a scroll container. */
   overflow: clip;
   border-block: 1px solid var(--rule);
+  /* The band is a BAND. Without real vertical padding it collapses to the
+     height of its tallest child and reads as a ticker strip rather than as a
+     structural division between two sections. */
+  padding-block: clamp(20px, 2.4vw, 34px);
 }
 
 .track {
@@ -57,10 +61,13 @@
 
 /* The tick between items. A drawn box, not a `/` or `·` — a neutral character
    is direction-neutral and the bidi algorithm can move it to the wrong side of
-   the item it separates in a mixed Arabic/Latin run. */
+   the item it separates in a mixed Arabic/Latin run.
+
+   Sized off the band's own type rather than a fixed px, so it stays in
+   proportion as the display text scales from 32px to 80px. */
 .tick {
-  inline-size: 1px;
-  block-size: 1.1em;
+  inline-size: 2px;
+  block-size: 0.62em;
   flex: none;
   background: var(--mark);
 }
