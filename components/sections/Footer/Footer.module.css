@@ -1,0 +1,406 @@
+/* ===========================================================================
+   § 13  FOOTER — the colophon and the statutory imprint.
+
+   NOTE FOR ANYONE EDITING THIS FILE: no grid line NAME may appear in it.
+   CSS Modules localise custom idents, so `grid-column: rail / edge` written
+   here would compile to hashed names the frame's globally-declared template has
+   never heard of, and the placement would silently fall back to auto. The sheet
+   declares thirteen tracks, so its lines are 1..14 and every deck below spans
+   `1 / 14` — rail to edge. Line numbers are start-relative and flip under
+   `dir="rtl"` exactly as the names do; nothing here compensates for direction,
+   and nothing may.
+
+   The only full-bleed placement that IS written by name lives in the markup as
+   a Tailwind arbitrary property, where no scoping happens.
+   =========================================================================== */
+
+.footer {
+  /* the running head is a 46px sticky strip; an in-page anchor must clear it */
+  scroll-margin-block-start: 46px;
+}
+
+/* --- the stock ---------------------------------------------------------- */
+
+/* Ground change 2 of 2, and the bookend to § 11. `overflow: hidden` is the
+   guillotine: deck D's negative block-end margin pulls this box's bottom edge
+   up through the wordmark's glyphs, and without the clip the trimmed quarter
+   would simply hang out of the band. */
+.band {
+  overflow: hidden;
+  padding-block: 72px 0;
+  background: var(--band-bg);
+  color: var(--band-fg);
+}
+
+/* --- DECK A — the imprint ------------------------------------------------ */
+
+/* Stacked at narrow measures with the dividers turned onto the block axis: a
+   170px margin cannot survive a phone and neither can four columns. */
+.deckA {
+  grid-column: 1 / 14;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block-end: 56px;
+}
+
+.col + .col {
+  margin-block-start: 26px;
+  border-block-start: 1px solid var(--band-rule);
+  padding-block-start: 26px;
+}
+
+@media (width >= 61.25rem) {
+  /* Column widths are the charter's: the imprint and the outlets take 3fr, the
+     two lists 2fr. Nothing spans the decks vertically — these four hairlines
+     are the section's entire vertical structure, and they are hairlines
+     precisely because pricing's are 2px caps. */
+  .deckA {
+    grid-template-columns: 3fr 2fr 2fr 3fr;
+  }
+
+  .col {
+    padding-inline: 26px;
+  }
+
+  .col:first-child {
+    padding-inline-start: 0;
+  }
+
+  .col:last-child {
+    padding-inline-end: 0;
+  }
+
+  .col + .col {
+    margin-block-start: 0;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--band-rule);
+    padding-block-start: 0;
+  }
+}
+
+/* The one element in the section above text-2 apart from the trim. Set at the
+   running head's own size and axes, because this is the same piece of type
+   printed a second time at the other end of the document. */
+.wordmark {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--text-6);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--band-fg);
+}
+
+html:lang(ar) .wordmark {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.tagline {
+  margin: 14px 0 0;
+  max-inline-size: 26ch;
+  font-family: var(--f-label);
+  font-size: var(--text-1);
+  line-height: 1.7;
+  color: var(--band-3);
+}
+
+.colHead {
+  margin: 0 0 14px;
+  font-size: var(--text-1);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--band-3);
+}
+
+/* --- the two ruled lists ------------------------------------------------- */
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  border-block-end: 1px solid var(--band-rule);
+}
+
+/* An ink change and nothing else: --band-3 to --band-fg, instantly. There is no
+   transition in this file. The colophon is silent, and a 120ms fade on twelve
+   list items is precisely the house-animation tell the document refuses. */
+.link {
+  display: block;
+  padding-block: 7px;
+  font-family: var(--f-label);
+  font-size: var(--text-2);
+  line-height: 1.5;
+  color: var(--band-3);
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--band-fg);
+}
+
+/* --- the outlets, set as word marks -------------------------------------- */
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.markLink {
+  color: var(--band-3);
+  text-decoration: none;
+}
+
+.markLink:hover,
+.markLink:focus-visible {
+  color: var(--band-fg);
+}
+
+/* The outlet names are Latin in both editions, so <Code> is correct here and
+   uppercase is a real transform rather than a no-op — this is the one place in
+   the section where casing may be applied without an Arabic correction. */
+.markCode {
+  font-size: var(--text-1);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+/* --- DECK B — the register ----------------------------------------------- */
+
+/* The heaviest rule in the section, and the only one that is not a hairline:
+   the register is the imprint's statutory half and is announced as such. */
+.deckB {
+  grid-column: 1 / 14;
+  border-block-start: 2px solid var(--band-rule);
+  padding-block: 30px 36px;
+}
+
+.registerHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+/* The section's only amber, and it is --band-amber, never --mark: on the dark
+   theme the band is the LIGHT stock and --mark (#f0a93b) would fall under 3:1
+   against it. As text it is 9.13:1 on the dark band and 5.25:1 on the light. */
+.registerTitle {
+  margin: 0;
+  font-size: var(--text-1);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--band-amber);
+}
+
+/* The signature's size is set on this WRAPPER, not passed to <Signature>, so
+   that the Arabic legibility floor at the foot of this file can raise it from
+   the one place every other 9.5px string in the section is raised.
+
+   lib/cn.ts now teaches tailwind-merge the numeric scale, so <Signature> keeps
+   its own `text-1` utility instead of losing it to `text-ink-4` — which means a
+   size inherited from this wrapper would be overridden by the utility and the
+   Arabic step-up would silently do nothing. The second rule hands the size back
+   to the wrapper. This file is unlayered, so it outranks the utilities layer. */
+.sigWrap {
+  font-size: var(--text-1);
+  line-height: 1.6;
+}
+
+.sigWrap > :global(.apparatus) {
+  font-size: inherit;
+}
+
+/* THE ARABIC APPARATUS CORRECTION. globals.css zeroes .apparatus' tracking and
+   casing under :lang(ar) in @layer base, but Signature.tsx re-states
+   `tracking-[0.045em] uppercase` as Tailwind UTILITIES, and the utilities layer
+   outranks base whatever the specificity. 0.045em inserted between the joined
+   letterforms of `السجلات` severs the joins. This file is unlayered, so it
+   outranks every layer, and the rule is scoped to this one signature. */
+:global(:lang(ar)) .sigWrap :global(.apparatus) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.legalName {
+  margin: 18px 0 0;
+  font-family: var(--f-label);
+  font-size: var(--text-2);
+  line-height: 1.6;
+  color: var(--band-fg);
+}
+
+/* Four cells laid out HORIZONTALLY — the axis that keeps this block from
+   reading as a second printing of contact's vertical docket one section above.
+   Two cells at narrow measures: the national address needs a real measure and
+   a four-up register on a phone would set two words per line. */
+.register {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 22px;
+  margin: 22px 0 0;
+}
+
+@media (width >= 61.25rem) {
+  .register {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Each dt/dd pair stacked inside its own box, so an Arabic label and a Latin
+   figure run are never neighbours in one inline row. */
+.cell {
+  min-inline-size: 0;
+}
+
+.dt {
+  font-family: var(--f-label);
+  font-size: var(--text-1);
+  line-height: 1.6;
+  color: var(--band-3);
+}
+
+.dd {
+  /* the UA sheet indents <dd> by 40px, on the physical left */
+  margin: 5px 0 0;
+  font-family: var(--f-label);
+  font-size: var(--text-2);
+  line-height: 1.65;
+  color: var(--band-fg);
+}
+
+/* Registration numbers are identifiers, not quantities: tabular figures with a
+   slashed zero so a reader can check them against the certificate. */
+.figure {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* --- DECK C — the slug --------------------------------------------------- */
+
+/* Dimensionally the running head's 46px strip, printed a second time: the
+   document opens and closes on the same line of type. */
+.deckC {
+  grid-column: 1 / 14;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  min-block-size: 46px;
+  border-block-start: 1px solid var(--band-rule);
+  padding-block: 14px;
+}
+
+.slug {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  margin: 0;
+  font-family: var(--f-label);
+  font-size: var(--text-1);
+  line-height: 1.7;
+  color: var(--band-3);
+}
+
+/* --- drawn separators ---------------------------------------------------- */
+
+/* Never a `·` or a `/`: both are direction-neutral and the bidi algorithm moves
+   them to the wrong side of a mixed Arabic/Latin run. A 1px box cannot move. */
+.tickAmber,
+.tickRule {
+  display: block;
+  flex: none;
+  inline-size: 1px;
+  block-size: 10px;
+}
+
+.tickAmber {
+  background: var(--band-amber);
+}
+
+.tickRule {
+  background: var(--band-rule);
+}
+
+/* --- DECK D — the trim --------------------------------------------------- */
+
+/* `cqi` rather than `vw`: the wordmark is measured against THE SHEET, which is
+   the width the reader perceives as the trim. A viewport-relative size would
+   run past the sheet's end edge at wide measures, and crossing a trim is spent
+   exactly once in this document — at portfolio's fourth plate, not here. */
+.deckD {
+  grid-column: 1 / 14;
+  container-type: inline-size;
+  padding-block-start: clamp(28px, 4vw, 52px);
+}
+
+.trim {
+  display: block;
+  font-family: var(--f-display);
+  /* 16 glyphs of Fraunces at 13% of the measure sets one line inside the sheet
+     at every width; the charter's 210px ceiling still caps it. */
+  font-size: min(13cqi, 210px);
+  font-weight: 400;
+  line-height: 0.78;
+  letter-spacing: -0.03em;
+  color: var(--band-fg);
+  white-space: nowrap;
+  /* THE GUILLOTINE. A negative block-end margin inside the band's clip, so the
+     bottom edge of the sheet cuts roughly the lower quarter of the glyph box
+     and the document ends mid-letterform. */
+  margin-block-end: -0.22em;
+}
+
+/* Amiri's baseline sits differently and `حلول ركيز` is nine glyphs against
+   sixteen, so both constants are re-authored rather than inherited: the type
+   sets larger to fill the same measure and the crop is shallower, because
+   -0.22em of an Amiri em would cut through the letterforms rather than under
+   them. Verify visually — this is a tuned constant, not a derived one. */
+html:lang(ar) .trim {
+  font-size: min(17cqi, 190px);
+  line-height: 1;
+  letter-spacing: 0;
+  margin-block-end: -0.12em;
+}
+
+/* --- the Arabic legibility floor ----------------------------------------- */
+
+/* text-1 is 9.5px. Under :lang(ar) --f-label resolves to IBM Plex Sans Arabic,
+   whose dot clusters close up below ~11px, and .apparatus has zeroed the
+   tracking that carried Martian Mono's weight — so every translated string set
+   at text-1 in this section takes the next step up. The Latin codes do not:
+   they stay in Martian Mono inside <bdi>, where 9.5px is legible and where a
+   size change would break the register's alignment. */
+html:lang(ar) .tagline,
+html:lang(ar) .colHead,
+html:lang(ar) .registerTitle,
+html:lang(ar) .sigWrap,
+html:lang(ar) .dt,
+html:lang(ar) .slug {
+  font-size: var(--text-2);
+}
+
+html:lang(ar) .tagline,
+html:lang(ar) .dd,
+html:lang(ar) .legalName,
+html:lang(ar) .link {
+  line-height: var(--lh-body);
+}

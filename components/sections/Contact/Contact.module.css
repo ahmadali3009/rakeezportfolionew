@@ -1,0 +1,504 @@
+/* ===========================================================================
+   § 12  CONTACT — the reply coupon bound into the back of a trade catalogue.
+
+   A dotted cut line, ruled blanks to write on, and a docket carrying the
+   address with a tipped-in map plate.
+
+   THE RULE ORIENTATION IS LOAD-BEARING. Pricing, immediately above, is three
+   FULL-HEIGHT VERTICAL dividers capped by two 2px rules on the inverted band.
+   This section is HORIZONTAL writing-lines with generous space above each of
+   them, on paper, opened by a DASHED cut rule — the only dashed line in the
+   whole document. A reader knows this is a different class of printed object
+   before a word of it is read, and that is the entire anti-sibling mechanism
+   across that boundary. Do not add a vertical divider inside the coupon.
+
+   A NOTE ON GRID LINES — the same one every module in this build carries.
+   The sheet names all thirteen lines (`rail`, `c1`..`c12`, `edge`), but a
+   CSS-Modules transformer scopes custom idents, so `grid-column: c9 / edge`
+   compiles to a hashed pair that matches nothing in the frame. Interior
+   placements are therefore written as line NUMBERS, which are start-relative
+   and flip under `dir="rtl"` exactly as the names do — nothing here
+   compensates for direction and nothing may:
+
+       line 1 = rail   line 2 = c1   line k+1 = c<k>   line 14 = edge
+
+   So rail–edge is `1 / 14`, c1–c7 is `2 / 9`, and c9–c12 is `10 / 14`.
+   =========================================================================== */
+
+.section {
+  padding-block: 88px 104px;
+  /* the header is a 46px sticky strip; an in-page anchor must clear it */
+  scroll-margin-block-start: 46px;
+}
+
+/* --- the cut rule ------------------------------------------------------ */
+
+/* Spans the margin as well as the field, because a coupon is cut out of the
+   whole leaf and not out of the text block. */
+.cut {
+  grid-column: 1 / 14;
+  display: grid;
+  grid-template-columns: subgrid;
+  border-block-start: 1px dashed var(--rule);
+  margin-block-end: 34px;
+}
+
+/* Printed ON the cut line and breaking it, at c2 rather than c1 — indented
+   and sitting on a rule, it reads as a mark on the cut and not as an eyebrow
+   over the heading two rows below. The paper ground is what breaks the dashes. */
+.cutSig {
+  grid-column: 3 / 9;
+  justify-self: start;
+  margin-block-start: -6px;
+  margin-inline-start: -12px;
+  padding-inline: 12px;
+  background: var(--paper);
+  line-height: 1;
+}
+
+/* --- the coupon ------------------------------------------------------- */
+
+.coupon {
+  grid-column: 2 / 14;
+  min-inline-size: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--f-display);
+  /* text-6, not text-8: this is a form, not a chapter opener. */
+  font-size: var(--text-6);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.014em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* Amiri carries no opsz/SOFT/WONK axis, sets smaller than Fraunces at the same
+   size, and needs real leading; tracking on a joining script severs the joins. */
+html:lang(ar) .title {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.subtitle {
+  margin: 12px 0 0;
+  max-inline-size: 44ch;
+  font-family: var(--f-body);
+  font-size: var(--text-4);
+  line-height: var(--lh-body);
+  color: var(--ink-3);
+}
+
+/* --- the ruled blanks -------------------------------------------------- */
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--gap);
+  /* generous space ABOVE each writing line — the other half of the fix that
+     stops this reading as pricing's schedule rotated ninety degrees */
+  row-gap: 36px;
+  margin-block-start: 46px;
+}
+
+@media (width < 34rem) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: block;
+  min-inline-size: 0;
+}
+
+/* A real <label> every time — never a placeholder doing a label's job. */
+.label {
+  display: block;
+  margin-block-end: 6px;
+  font-family: var(--f-label);
+  font-size: var(--text-1);
+  line-height: 1.5;
+  color: var(--ink-4);
+  transition: color 120ms linear;
+}
+
+/* The section's only motion, and it is interaction rather than scroll: the
+   blank's rule goes 1px --ink-4 → 2px --amber and the label goes ink-4 → ink,
+   120ms. Nothing here reveals on scroll — that restraint is what lets the
+   ruled-paper detail be noticed at all. */
+.field:focus-within .label {
+  color: var(--ink);
+}
+
+.control {
+  display: block;
+  inline-size: 100%;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-block-end: 1px solid var(--ink-4);
+  border-radius: 0;
+  padding-block: 8px 7px;
+  padding-inline: 0;
+  font-family: var(--f-body);
+  font-size: var(--text-4);
+  line-height: 1.45;
+  color: var(--ink);
+  transition:
+    border-block-end-color 120ms linear,
+    border-block-end-width 120ms linear;
+}
+
+/* The blank is empty on the page, so the writer needs to know where the caret
+   is even without a keyboard-modality ring. This sits ON TOP of the global
+   :focus-visible outline in globals.css — it never replaces it. The
+   padding compensation keeps the extra hairline from shifting the row. */
+.control:focus {
+  border-block-end-width: 2px;
+  border-block-end-color: var(--amber);
+  padding-block-end: 6px;
+  outline-offset: 3px;
+}
+
+/* Amber is a proofreader's mark here, never the state's only carrier: the
+   message beneath is amber TEXT (4.75:1) and the control also reports
+   aria-invalid, so nothing depends on a 2px stroke being perceived. */
+.field[data-invalid="true"] .control {
+  border-block-end-width: 2px;
+  border-block-end-color: var(--amber);
+  padding-block-end: 6px;
+}
+
+/* THE BOLD MOVE — a blank whose baselines are printed, so typing into it looks
+   like writing on a form. It costs one gradient and no JavaScript. The gradient
+   runs on the BLOCK axis, so it is direction-safe as written. */
+.message {
+  padding-block: 0;
+  line-height: 32px;
+  block-size: 160px;
+  min-block-size: 96px;
+  resize: vertical;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    var(--rule) 31px 32px
+  );
+}
+
+.message:focus,
+.field[data-invalid="true"] .message {
+  padding-block-end: 0;
+}
+
+/* 32px is calibrated to Fraunces. Noto Naskh hangs its dots below the baseline
+   and they collide with the printed rule, so the leading and both gradient
+   stops rise together. */
+html:lang(ar) .message {
+  line-height: 36px;
+  block-size: 180px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 35px,
+    var(--rule) 35px 36px
+  );
+}
+
+/* The email and phone controls carry dir="ltr" so the caret, the `@` and the
+   `+966` behave. `text-align: start` would then resolve against the ELEMENT's
+   own direction — which has just been set to ltr — and those two blanks would
+   hug the wrong edge inside an end-aligned Arabic coupon. `end` is
+   the correct keyword here and the one place on the site where it is not
+   interchangeable with `start`. */
+html:lang(ar) .ltrControl {
+  text-align: end;
+}
+
+.error {
+  display: block;
+  margin-block-start: 6px;
+  font-family: var(--f-label);
+  font-size: var(--text-1);
+  line-height: 1.5;
+  color: var(--amber);
+}
+
+/* --- the foot of the coupon ------------------------------------------- */
+
+.foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* Announced, never toasted. The reserved block-size stops the submit block
+   jumping down the page the instant a message appears. */
+.status {
+  min-block-size: 1.5em;
+  max-inline-size: 46ch;
+  font-family: var(--f-label);
+  font-size: var(--text-1);
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.statusDone {
+  color: var(--ink);
+}
+
+.statusFail {
+  color: var(--amber);
+}
+
+/* A square block of ink at the coupon's inline-start edge. Zero radius, no
+   gradient, no icon. */
+.submit {
+  align-self: flex-start;
+  display: inline-block;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 24px;
+  font-family: var(--f-label);
+  font-size: var(--text-2);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms linear;
+}
+
+.submit:hover {
+  background: var(--ink-2);
+}
+
+.submit:disabled {
+  cursor: default;
+  background: var(--ink-3);
+}
+
+/* --- the docket -------------------------------------------------------- */
+
+.docket {
+  grid-column: 2 / 14;
+  margin-block-start: 56px;
+  min-inline-size: 0;
+}
+
+@media (width >= 61.25rem) {
+  .coupon {
+    grid-column: 2 / 9;
+  }
+
+  .docket {
+    grid-column: 10 / 14;
+    margin-block-start: 0;
+    /* the single vertical hairline in the section, and it divides the two
+       columns rather than structuring content — see the header note */
+    border-inline-start: 1px solid var(--rule);
+    padding-inline-start: var(--gap);
+  }
+}
+
+.docketInner {
+  background: var(--field);
+  padding: 24px;
+}
+
+.register {
+  margin: 0;
+}
+
+.row {
+  border-block-end: 1px solid var(--rule);
+  padding-block: 12px;
+}
+
+.row:first-child {
+  padding-block-start: 0;
+}
+
+/* --ink-2, NOT --ink-4. The ink ladder's ratios in globals.css are measured
+   against --paper; this label sits on the docket's --field ground, where
+   --ink-4 falls to 3.77:1 (light) / 3.91:1 (dark) at text-1 = 9.5px and fails
+   the 4.5:1 floor in both themes. --ink-3 also fails light at 4.37:1, so
+   --ink-2 (6.73:1 / 7.76:1) is the lightest compliant step. The hierarchy the
+   charter asks for is still intact — the value beside it is --ink at 14.65:1,
+   serif, and 15px against this 9.5px tracked label. */
+.rowLabel {
+  font-family: var(--f-label);
+  font-size: var(--text-1);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* The value is SERIF at text-4, stacked vertically. The footer's register two
+   sections down is font-label tabular at text-1/2 laid out horizontally on the
+   inverted band — same category of content, opposite face, ground, scale and
+   axis, which is the whole reason the two blocks do not read as one object
+   printed twice. */
+.rowValue {
+  margin: 4px 0 0;
+  font-family: var(--f-body);
+  font-size: var(--text-4);
+  line-height: var(--lh-body);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.valueLink {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+  transition:
+    color 120ms linear,
+    text-decoration-thickness 120ms linear;
+}
+
+/* Ink change AND a heavier mark — amber is never the only affordance. */
+.valueLink:hover,
+.valueLink:focus-visible {
+  color: var(--amber);
+  text-decoration-thickness: 2px;
+}
+
+/* A link in the docket, not a floating green bubble. */
+.whatsapp {
+  display: inline-block;
+  margin-block-start: 18px;
+  font-family: var(--f-label);
+  font-size: var(--text-2);
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-decoration-line: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+  transition:
+    color 120ms linear,
+    text-decoration-thickness 120ms linear;
+}
+
+.whatsapp:hover,
+.whatsapp:focus-visible {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
+/* --- the tipped-in map plate ------------------------------------------ */
+
+/* <figure> carries a 40px inline UA margin; the shorthand zeroes it. */
+.plate {
+  margin: 24px 0 0;
+}
+
+.plateBox {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* Before it is asked for, the plate is an unexposed frame carrying a drawn
+   register mark. The third-party iframe costs roughly 900KB and sets cookies,
+   so it is never fetched on page load — a real <button> asks for it. */
+.plateButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  font-family: var(--f-label);
+  font-size: var(--text-2);
+  line-height: 1.4;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color 120ms linear;
+}
+
+.plateButton:hover {
+  color: var(--ink);
+}
+
+.regMark {
+  display: block;
+  color: var(--mark);
+}
+
+.mapFrame {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  /* Inked, like every other image on the site — and inked identically at rest
+     and on hover, because colour is never an interaction state here. */
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* Google's tiles are baked light. Inverting the hue-rotated grayscale is the
+   only way a map joins a dark ink ladder without a second tile provider. */
+[data-theme="dark"] .mapFrame {
+  filter: grayscale(1) invert(0.92) hue-rotate(180deg) brightness(0.9);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .mapFrame {
+    filter: grayscale(1) invert(0.92) hue-rotate(180deg) brightness(0.9);
+  }
+}
+
+/* Same correction as .rowLabel: the caption is also on the docket's --field
+   ground, where --ink-4 is 3.77:1 / 3.91:1 at 9.5px. */
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin-block-start: 10px;
+  font-family: var(--f-label);
+  font-size: var(--text-1);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* A drawn 1px stroke, never a `·` — a neutral glyph jumps to the wrong side of
+   a mixed Arabic/Latin run; a 1px box cannot move. */
+.tick {
+  inline-size: 1px;
+  block-size: 10px;
+  background: var(--rule);
+  flex: none;
+}
+
+/* Every response in this section is interaction feedback, so under a reduced
+   motion preference each becomes instant rather than disappearing. */
+@media (prefers-reduced-motion: reduce) {
+  .label,
+  .control,
+  .valueLink,
+  .whatsapp,
+  .submit,
+  .plateButton {
+    transition: none;
+  }
+}

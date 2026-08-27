@@ -1,0 +1,215 @@
+/* ---------------------------------------------------------------------------
+ * § 02 HERO — the galley's ruled bed.
+ *
+ * Everything in this file exists to hold ONE idea: three hairlines that cross
+ * both viewport trims with the type set back on the sheet, so the first screen
+ * of the site literally is a printer's bed with type lying on it.
+ *
+ * THE ROW MAP. The section is the .sheet grid with an explicit row template, so
+ * the rail can be placed against a row LINE rather than guessed at with an
+ * offset. Row lines, not tracks, are the load-bearing part:
+ *
+ *   1  the collapsed rail strip (globals.css re-places .rail here below galley;
+ *      above galley nothing occupies it and the track sizes to zero)
+ *   2  the imprint line — hero.title, printed once, small
+ *   3  headline line-block 1        line 4 = RULE 1  <- the rail hangs from here
+ *   4  headline line-block 2        line 5 = RULE 2
+ *   5  headline line-block 3        line 6 = RULE 3
+ *   6  the air — the only flexible track, so 100svh is spent HERE and not as
+ *      dead space under the fold
+ *   7  the lede and the CTAs, on one block row
+ *   8  (below galley only) the CTAs, which cannot share row 7 at full measure
+ *
+ * The h1 spans rows 3-6 and re-exposes them with `grid-template-rows: subgrid`,
+ * so its three line-blocks size the parent's tracks directly. That is what lets
+ * the rail's `grid-row: 4 / 8` mean "from rule 1 to the foot of the section"
+ * exactly, in both locales and at every clamp value, with no magic number.
+ *
+ * The rail and line-blocks 2 and 3 deliberately OVERLAP in rows 4 and 5. The
+ * line-blocks carry nothing but a hairline at their block-end and type set back
+ * at c1-c10, so the margin they cross is empty; the imprint sits in it and the
+ * two lower rules pass beneath the imprint, which is what a marginal note does
+ * on a ruled page.
+ *
+ * WHY THE GRID PLACEMENTS ARE NOT IN THIS FILE. The CSS-modules compiler scopes
+ * custom IDENTS, and the frame's named grid lines (`rail`, `c1`..`c12`, `edge`)
+ * are idents: written here they would be rewritten to hashed names that the
+ * globally-declared `.sheet` template does not contain, and every placement
+ * would silently fall back to auto. Placement therefore lives in the markup as
+ * Tailwind arbitrary properties; this file owns everything else.
+ *
+ * NO translateX anywhere, and no direction branch anywhere: the rules draw by
+ * animating `inline-size` from an `inset-inline-start` anchor, so the draw runs
+ * left-to-right in English and right-to-left in Arabic for free. `scaleX` would
+ * have needed a physical `transform-origin` and therefore a --dir multiplier.
+ * ------------------------------------------------------------------------- */
+
+.hero {
+  /* The header's ink rule IS the top of the title page — nothing above it. */
+  padding-block: 0 clamp(40px, 6vh, 84px);
+  min-block-size: calc(100svh - 46px);
+  grid-template-rows:
+    auto
+    auto
+    auto
+    auto
+    auto
+    minmax(clamp(24px, 5vh, 88px), 1fr)
+    auto;
+}
+
+/* --- the imprint line ---------------------------------------------------- */
+
+/* The ink step lives HERE, not as a `text-ink-4` utility on the element:
+   tailwind-merge groups `text-1` and `text-ink-4` together (the scale step "1"
+   is not a t-shirt size, so the size class falls through to the text-colour
+   group) and keeps only the last one. The size was being dropped silently and
+   the imprint printed at inherited body size. */
+.imprint {
+  color: var(--ink-4);
+  display: flex;
+  align-items: baseline;
+  gap: 0.7em;
+  margin-block: clamp(20px, 3.2vh, 40px) clamp(14px, 2.4vh, 30px);
+}
+
+/* Amber as TEXT — --amber is the 4.75:1 / 9.53:1 token, never --mark. One of
+   exactly two amber marks above the fold; the other is the secondary CTA rule. */
+.pilcrow {
+  color: var(--amber);
+}
+
+/* --- the headline -------------------------------------------------------- */
+
+.headline {
+  display: grid;
+  grid-template-rows: subgrid;
+  /* LOAD-BEARING. Each line-block is 100vw, so an `auto` implicit column would
+     size itself to that 100vw contribution — and `.bleed`'s `50%` resolves
+     against the column, which would then cancel the negative margin and turn a
+     both-trims bleed into an end-trim overrun. `minmax(0, 1fr)` pins the column
+     to the h1's own measure so 50% always means half the sheet. */
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--t-display);
+  line-height: var(--lh-display);
+  letter-spacing: -0.028em;
+  color: var(--ink);
+}
+
+/* Arabic letterforms join. Negative tracking severs the joins and Amiri is
+   already spaced for its own metrics, so the display tracking is zeroed here
+   the same way globals.css zeroes .apparatus tracking. */
+:global(:lang(ar)) .headline {
+  letter-spacing: 0;
+}
+
+/* The line-block itself carries the global `.bleed` in the markup; all this
+   adds is the positioning context for the rule and the space the type sits in
+   above it. */
+.line {
+  display: block;
+  position: relative;
+  padding-block: clamp(4px, 0.9vh, 14px) clamp(10px, 1.7vh, 24px);
+}
+
+.rule {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 1px;
+  background: var(--rule);
+  /* RULING, verb 1 of 2, spent here for the 1st of 4 times in the document. */
+  animation: hero-draw 260ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(60ms + var(--i) * 70ms);
+}
+
+.type {
+  display: block;
+  text-wrap: balance;
+  animation: hero-rise 420ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(110ms + var(--i) * 70ms);
+}
+
+/* The rest state IS the finished state and the keyframes run backwards out of
+   it, so the `animation: none !important` that globals.css applies to
+   [data-motion] under prefers-reduced-motion leaves the rules drawn and the
+   words present rather than stranding them at zero. */
+@keyframes hero-draw {
+  from {
+    inline-size: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* --- the foot: lede + CTAs ----------------------------------------------- */
+
+/* Same tailwind-merge collision as .imprint: `text-5` lost to `text-ink-2`,
+   which took the drop cap's cap-height down with it. Colour belongs here. */
+.lede {
+  color: var(--ink-2);
+  margin: 0;
+  max-inline-size: 58ch;
+}
+
+.ctas {
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 28px;
+  row-gap: 18px;
+}
+
+.primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 0;
+  padding-block: 14px;
+  padding-inline: 24px;
+  text-decoration: none;
+}
+
+/* Ink AND mark — never a mark alone. --mark is 2.55:1 and may not carry an
+   affordance by itself, so the label stays at full --ink. */
+.secondary {
+  color: var(--ink);
+  border-block-end: 1px solid var(--mark);
+  padding-block-end: 6px;
+  text-decoration: none;
+}
+
+/* --- the margin ---------------------------------------------------------- */
+
+/* A drawn separator, never a middle dot: a dot is direction-neutral and the
+   bidi algorithm moves it to the wrong side of a mixed Arabic/Latin run. */
+.railSep {
+  display: inline-block;
+  inline-size: 1px;
+  block-size: 9px;
+  background: var(--rule);
+  margin-inline: 0.55em;
+  vertical-align: 0.02em;
+}
+
+@media (width >= 61.25rem) {
+  .rail {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* § 02 at the RAIL FOOT — the hero's assigned signature position, and one
+     that neither the header (which carries none) nor technologies (cell foot)
+     can repeat. */
+  .rail > :last-child {
+    margin-block-start: auto;
+  }
+}

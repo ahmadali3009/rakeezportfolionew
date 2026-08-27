@@ -1,0 +1,109 @@
+/* ===========================================================================
+   § 06 ABOUT — back matter on one leaf.
+
+   WHAT IS *NOT* IN THIS FILE, AND WHY.
+
+   Every grid placement in this section is a Tailwind arbitrary utility in the
+   JSX (`[grid-column:c11/edge]`, `galley:[grid-row:5]`), not a rule in here.
+   That is load-bearing, not a style preference: a CSS Module treats a named
+   grid line as a local custom ident and HASHES it, so `grid-column: c1 / c9`
+   written in this file would compile to `grid-column: About_c1__hash / ...`
+   and stop resolving against the `[rail] [c1]..[c12] [edge]` lines that
+   globals.css declares on `.sheet`. Verified against the compiler, not assumed.
+   Tailwind emits into the global sheet, where the names survive intact.
+
+   So what is left here is only what a utility cannot say: two state cascades
+   for the one motion moment, two :lang(ar) metric corrections, one structural
+   :nth-child, and two inherited custom properties.
+   =========================================================================== */
+
+.section {
+  padding-block: clamp(78px, 9vw, 118px) 28px;
+  /* The header is a 46px sticky strip; an anchored jump must clear it. */
+  scroll-margin-block-start: 46px;
+
+  /* Read by the year's inline style. The fore-edge collapses below the galley
+     breakpoint and the year stops being a dateline in the margin and becomes
+     the first line of its entry, so its face and size change with it — one DOM
+     node either way, because a second copy would read the year twice aloud. */
+  --year-face: var(--f-grot);
+  --year-size: var(--text-3);
+}
+
+@media (width < 61.25rem) {
+  .section {
+    --year-face: var(--f-label);
+    --year-size: var(--text-2);
+  }
+}
+
+/* --- per-locale display metrics ----------------------------------------
+   Fraunces sets tight on the baseline. Amiri stacks dots below and hamza
+   above and collides at the same leading, so both are authored rather than
+   one being inherited from the other. */
+
+.statementTitle {
+  line-height: 1.06;
+  letter-spacing: -0.018em;
+}
+
+:lang(ar) .statementTitle {
+  line-height: 1.34;
+  /* Arabic letterforms join; negative tracking severs the joins. */
+  letter-spacing: 0;
+}
+
+.figureValue {
+  display: block;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+
+:lang(ar) .figureValue {
+  line-height: 1.04;
+  letter-spacing: 0;
+}
+
+/* --- the one motion moment: RULING, scoped to the annals ----------------
+   `.armed` is added only after the client mounts, so a render with no JS shows
+   the dateline rule and all four years rather than four blank cells. The draw
+   is on the BLOCK axis — the only axis that does not flip — so it reads
+   identically in both locales with no direction branch anywhere. */
+
+.annalRule {
+  /* Block-axis only. `top` is the block-start edge in a horizontal writing
+     mode and is identical under RTL — nothing here compensates for direction,
+     and `transform-origin: block-start` is not a real value. */
+  transform-origin: top;
+}
+
+/* The armed state is applied AFTER mount, so it must not animate: with the
+   transition on the base rule, arming an already-visible group would draw the
+   hairline backwards to zero and only then draw it in. The transition lives on
+   the resolved state instead, which is the only transition the reader sees.
+   `.shown` is authored after `.armed` deliberately — the two selectors carry
+   equal specificity and both classes sit on the same wrapper, so source order
+   is what resolves them. */
+.armed .annalRule {
+  transform: scaleY(0);
+  transition: none;
+}
+
+/* THE YEARS ARE NEVER HIDDEN. Do not re-add an opacity gate here.
+ *
+ * They previously sat under `.armed { opacity: 0 }` waiting for an
+ * IntersectionObserver to add `.shown`. Measured in a browser by direct
+ * navigation — no iframe — the observer never reported after the section was
+ * scrolled into view, and all four year blocks (2020 / 2021 / 2023 / 2025)
+ * stayed at opacity 0 permanently. The chronology is the section's structure;
+ * losing it loses the meaning.
+ *
+ * The rule draw below is retained: it is decoration, and its failure mode is
+ * "already drawn", which is exactly what a no-JS reader sees. Decoration may
+ * depend on an observer; content may not. Same correction as team and
+ * portfolio, which had the identical defect. */
+
+.shown .annalRule {
+  transform: scaleY(1);
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}

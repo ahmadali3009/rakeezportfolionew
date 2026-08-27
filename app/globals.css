@@ -1,26 +1,426 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Dark mode is driven by an attribute, not the OS, so the toggle can win.
+   Tailwind's built-in `dark` variant is a prefers-color-scheme media query. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ===========================================================================
+   GALLEY PROOF — ink on paper.
+   Five-step ink ladder, hairline rules, amber strictly as marking ink.
+   Every value below is a measured contrast pass; see the ratios in comments.
+   =========================================================================== */
 
-@media (prefers-color-scheme: dark) {
+@layer base {
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+
+    --paper: #fbfaf6;
+    --ink: #141410; /* 17.68:1 */
+    --ink-2: #4f4d44; /*  8.12:1 */
+    --ink-3: #6b6960; /*  5.27:1 */
+    --ink-4: #767368; /*  4.55:1 — was #97948A at 2.91:1, failed */
+
+    --rule: #dedacd;
+    --field: #e9e5d8;
+
+    --amber: #a85d08; /*  4.75:1 — amber as TEXT */
+    --mark: #e28a12; /* decorative STROKES only: never text, never a ring */
+    --focus: #a85d08; /*  4.75:1 — was --mark at 2.55:1, failed 3:1 */
+
+    --band-bg: #14150f;
+    --band-fg: #f7f5ee;
+    --band-3: #8e8b7e;
+    --band-rule: #34332b;
+    --band-amber: #f0a93b; /*  9.13:1 on the band */
+    --band-focus: #f0a93b;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --paper: #100f0c;
+    --ink: #f2efe5; /* 16.66:1 */
+    --ink-2: #b8b4a6; /*  9.23:1 */
+    --ink-3: #8f8b7e; /*  5.62:1 */
+    --ink-4: #807d72; /*  4.65:1 — was #6E6B60 at 3.59:1, failed */
+
+    --rule: #2a2823;
+    --field: #232119;
+
+    --amber: #f0a93b; /*  9.53:1 */
+    --mark: #f0a93b;
+    --focus: #f0a93b;
+
+    /* The closing band inverts, so its tokens invert too — designed, not flipped. */
+    --band-bg: #edeae0;
+    --band-fg: #14150f;
+    --band-3: #63615a;
+    --band-rule: #c9c5b7;
+    --band-amber: #914f06; /*  5.25:1 — was #A85D08 at 4.12:1, failed */
+    --band-focus: #914f06;
+  }
+
+  /* System mode is a real third state: no attribute set, so the media query
+     governs. An explicit choice outranks it because [data-theme] is excluded here. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+
+      --paper: #100f0c;
+      --ink: #f2efe5;
+      --ink-2: #b8b4a6;
+      --ink-3: #8f8b7e;
+      --ink-4: #807d72;
+
+      --rule: #2a2823;
+      --field: #232119;
+
+      --amber: #f0a93b;
+      --mark: #f0a93b;
+      --focus: #f0a93b;
+
+      --band-bg: #edeae0;
+      --band-fg: #14150f;
+      --band-3: #63615a;
+      --band-rule: #c9c5b7;
+      --band-amber: #914f06;
+      --band-focus: #914f06;
+    }
+  }
+
+  /* The hairline rules ARE the structure of this design — if the user asks for
+     more contrast, the rules must survive. */
+  @media (prefers-contrast: more) {
+    :root {
+      --rule: var(--ink-3);
+      --field: var(--ink-4);
+    }
+  }
+
+  /* --- layout + type -------------------------------------------------- */
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --rail: 170px;
+    --gut: 92px;
+    --gap: 24px;
+    --rail-pad: 22px;
+
+    --f-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+    --f-body: var(--font-fraunces), Georgia, serif;
+    --f-grot: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+    --f-mono: var(--font-martian), ui-monospace, SFMono-Regular, Menlo, monospace;
+    --f-label: var(--f-mono);
+
+    /* Latin caps sit tight on the baseline rules. Arabic does not — see below. */
+    --t-display: var(--text-7);
+    --lh-display: 0.84;
+    --lh-body: 1.62;
+  }
+
+  :root:lang(ar) {
+    --f-display: var(--font-amiri), "Noto Naskh Arabic", serif;
+    --f-body: var(--font-naskh), Amiri, serif;
+    --f-grot: var(--font-plex-ar), var(--font-archivo), sans-serif;
+    /* No Arabic monospace exists on Google Fonts — translated apparatus labels
+       fall back to the grotesk; Latin codes stay in Martian Mono via <bdi>. */
+    --f-label: var(--font-plex-ar), sans-serif;
+
+    /* Arabic stacks vertically: dots below, hamza and marks above. At Latin
+       display sizes and 0.84 leading the lines collide. Both must relax. */
+    --t-display: clamp(34px, 7.4vw, 92px);
+    --lh-display: 1.34;
+    --lh-body: 1.78;
+  }
+
+  /* --- base ------------------------------------------------------------ */
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-optical-sizing: auto;
+    /* Load-bearing: an unloaded weight/style renders as a silent fallback
+       rather than a synthesised fake. Verified against live computed styles. */
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  /* Inside the inverted closing band the ring must switch, or it disappears. */
+  .on-band :focus-visible {
+    outline-color: var(--band-focus);
+  }
+
+  ::selection {
+    background: var(--mark);
+    color: var(--paper);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  /* --- Arabic typographic corrections ---------------------------------- */
+
+  /* Arabic letterforms join; tracking inserts gaps that sever the joins.
+     Uppercase is also a no-op in a script with no case. */
+  :lang(ar) .apparatus {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* Arabic has no case and no drop-cap tradition — a floated first glyph
+     detaches from its joining run. Disable, don't mirror. */
+  :lang(ar) .lede::first-letter {
+    initial-letter: normal;
+    float: none;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: inherit;
+  }
+
+  /* Arabic has no italic; Amiri's slanted form is Latin-only and must never be
+     applied to Arabic text. The emphasis becomes an amber rule instead — set in
+     absolute px, not em, or it renders as a ~19px slab at display size. */
+  :lang(ar) .set-ital {
+    font-style: normal;
+    box-shadow: none;
+    text-decoration: underline;
+    text-decoration-color: var(--mark);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.14em;
+    text-decoration-skip-ink: none;
+  }
+}
+
+@theme inline {
+  /* inline: these point at custom properties that are redefined per [data-theme].
+     Plain @theme would hoist a resolved value and freeze the light palette. */
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-rule: var(--rule);
+  --color-field: var(--field);
+  --color-amber: var(--amber);
+  --color-mark: var(--mark);
+  --color-focus: var(--focus);
+  --color-band-bg: var(--band-bg);
+  --color-band-fg: var(--band-fg);
+  --color-band-3: var(--band-3);
+  --color-band-rule: var(--band-rule);
+  --color-band-amber: var(--band-amber);
+
+  /* Redefined by :root:lang(ar), so these must resolve at the use site too. */
+  --font-display: var(--f-display);
+  --font-body: var(--f-body);
+  --font-grot: var(--f-grot);
+  --font-mono: var(--f-mono);
+  --font-label: var(--f-label);
+}
+
+@theme {
+  /* The scale never varies by theme or locale, so plain @theme is correct
+     and produces a smaller stylesheet. */
+  --text-1: 9.5px;
+  --text-2: 11px;
+  --text-3: 13px;
+  --text-4: 15px;
+  --text-5: 18px;
+  --text-6: clamp(24px, 3.3vw, 38px);
+  --text-7: clamp(44px, 10.4vw, 138px);
+  --text-8: clamp(28px, 4.9vw, 62px);
+
+  /* 980px — the point where the rail collapses. Gives a `galley:` variant. */
+  --breakpoint-galley: 61.25rem;
+}
+
+/* ===========================================================================
+   THE FRAME — written once; every section is grid placements against it.
+
+   The sheet is a 12-column text field with the 170px --rail as a thirteenth
+   track standing outside it, exactly as a printed page carries a margin. Named
+   lines (`rail`, `c1`..`c12`, `edge`) mean a section entry can say `c9 / edge`
+   and be unambiguous in both directions — named lines flip natively under RTL,
+   so nothing here compensates for direction and nothing may.
+   =========================================================================== */
+
+@layer components {
+  .sheet {
+    inline-size: min(1180px, 92vw);
+    margin-inline: auto;
+    display: grid;
+    column-gap: var(--gap);
+    /* Every line is named individually. `[c1] repeat(12, …)` names ONLY the
+       line before the first track — c2..c12 would be unmatched idents, and an
+       unmatched name does not error, it silently resolves elsewhere. Since the
+       charter places sections with `c9 / edge` and similar, all thirteen names
+       have to exist. */
+    grid-template-columns:
+      [rail] var(--rail)
+      [c1] minmax(0, 1fr) [c2] minmax(0, 1fr) [c3] minmax(0, 1fr)
+      [c4] minmax(0, 1fr) [c5] minmax(0, 1fr) [c6] minmax(0, 1fr)
+      [c7] minmax(0, 1fr) [c8] minmax(0, 1fr) [c9] minmax(0, 1fr)
+      [c10] minmax(0, 1fr) [c11] minmax(0, 1fr) [c12] minmax(0, 1fr)
+      [edge];
+  }
+
+  /* Below the galley breakpoint the margin cannot survive: 170px is a third of
+     a phone. The track collapses to zero and .rail re-flows above the section
+     as a horizontal strip — see below. */
+  @media (width < 61.25rem) {
+    .sheet {
+      grid-template-columns:
+        [rail] 0
+        [c1] minmax(0, 1fr) [c2] minmax(0, 1fr) [c3] minmax(0, 1fr)
+        [c4] minmax(0, 1fr) [c5] minmax(0, 1fr) [c6] minmax(0, 1fr)
+        [c7] minmax(0, 1fr) [c8] minmax(0, 1fr) [c9] minmax(0, 1fr)
+        [c10] minmax(0, 1fr) [c11] minmax(0, 1fr) [c12] minmax(0, 1fr)
+        [edge];
+    }
+  }
+
+  /* Escape both trims. `margin-inline` is symmetric, so this is already
+     direction-agnostic; 50% resolves against the sheet, 50vw against the
+     viewport. Requires the overflow guard at the bottom of this block. */
+  .bleed {
+    inline-size: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+
+  /* Escape ONE trim — the end edge only. Used exactly once in the document
+     (portfolio plate 4). The section that contains it must carry `.clip-x`
+     or the page gains a horizontal scrollbar. */
+  .overrun-end {
+    margin-inline-end: calc(50% - 50vw);
+  }
+
+  .clip-x {
+    overflow-x: clip;
+  }
+
+  /* --- the margin ---------------------------------------------------- */
+
+  .rail {
+    grid-column: rail;
+    border-inline-end: 1px solid var(--rule);
+    padding-inline-end: var(--rail-pad);
+    font-family: var(--f-label);
+    font-size: var(--text-1);
+    line-height: 1.7;
+    color: var(--ink-4);
+  }
+
+  /* Collapsed: the same DOM, re-placed. Rendering a second copy for small
+     screens would duplicate the apparatus for screen readers. */
+  @media (width < 61.25rem) {
+    .rail {
+      grid-column: c1 / edge;
+      grid-row: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      border-inline-end: 0;
+      border-block-end: 1px solid var(--rule);
+      padding-inline-end: 0;
+      padding-block-end: 10px;
+      margin-block-end: 18px;
+    }
+  }
+
+  /* The separator between collapsed rail items is a drawn rule, not a `·`.
+     A middle dot is direction-neutral and jumps to the wrong side of a mixed
+     Arabic/Latin run; a 1px box cannot. */
+  .rail-sep {
+    display: none;
+  }
+
+  @media (width < 61.25rem) {
+    .rail-sep {
+      display: block;
+      inline-size: 1px;
+      block-size: 9px;
+      background: var(--rule);
+      flex: none;
+    }
+  }
+}
+
+@layer base {
+  /* Reserving the gutter stops full-bleed sections shifting the page as
+     content grows past one screen. `clip` rather than `hidden`: `hidden` on
+     body creates a scroll container and silently kills `position: sticky` on
+     the header. */
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  /* Every scroll-linked reveal in this build is opt-in via this attribute, so
+     one query disables all of them. Motion is spent four times in the whole
+     document; none of it may be load-bearing. */
+  @media (prefers-reduced-motion: reduce) {
+    [data-motion] {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+/* ===========================================================================
+   MARKER CLASS BASES.
+
+   `.apparatus`, `.lede` and `.set-ital` previously existed only as hooks for
+   the :lang(ar) corrections above — every caller re-implemented the Latin side
+   with utilities, which across thirteen sections guarantees drift.
+
+   THESE MUST STAY IN `@layer base`. Cascade layers outrank specificity: a
+   `.apparatus` rule in `@layer components` beats `:lang(ar) .apparatus` in
+   `@layer base` no matter how specific the latter is, which would silently
+   re-apply Latin tracking and uppercase to Arabic — the exact bug the Arabic
+   block exists to prevent. Inside `base`, specificity decides and the
+   `:lang(ar)` rules win as intended.
+
+   Tailwind utilities sit in a later layer than `base`, so a caller can still
+   override any of this per use site. The one thing a caller must NOT do is put
+   `font-mono` on `.apparatus`: --f-mono is not remapped for Arabic, and
+   translated apparatus would render in a Latin-only face.
+   =========================================================================== */
+
+@layer base {
+  .apparatus {
+    font-family: var(--f-label);
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+  }
+
+  /* Two-line drop cap. `initial-letter` is disabled wholesale under :lang(ar)
+     — Arabic has no drop-cap tradition and a floated first glyph detaches from
+     its joining run. Budget: exactly two on the site (hero, about). */
+  .lede::first-letter {
+    initial-letter: 2;
+    font-family: var(--f-display);
+    color: var(--ink);
+    margin-inline-end: 0.09em;
+  }
+
+  /* The "set ital." proofreader's mark. Latin gets a true italic — which is
+     why Fraunces is loaded with style:['normal','italic']; with
+     font-synthesis:none an unrequested italic silently renders roman.
+     Arabic has no italic and takes an amber rule instead (see :lang(ar) above). */
+  .set-ital {
+    font-style: italic;
+  }
 }

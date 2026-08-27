@@ -1,0 +1,28 @@
+/* -----------------------------------------------------------------------
+   ARABIC APPARATUS CORRECTION — a local shim for a frame-layer defect.
+
+   globals.css declares the Latin `.apparatus` defaults (letter-spacing .045em,
+   text-transform: uppercase) inside `@layer components`, while the Arabic
+   correction `:lang(ar) .apparatus { letter-spacing: 0; text-transform: none }`
+   sits in `@layer base`. Tailwind v4's `@import "tailwindcss"` establishes the
+   order `theme, base, components, utilities`, so LAYER ORDER decides this, not
+   specificity — and `components` wins. Verified in the emitted stylesheet:
+   `:lang(ar) .apparatus` is emitted at byte 7731 inside `@layer base{…}`
+   (1795-8438) and `.apparatus` at 9455 inside `@layer components{…}`
+   (8438-9675). The Arabic reset is therefore dead on the whole site today.
+
+   Consequences here specifically: 0.045em tracking inserts gaps into Naskh /
+   Plex Arabic joining runs — the exact failure globals.css was written to
+   prevent — and `text-transform: uppercase` rewrites the Latin token inside
+   `features.agile.title` ("منهجية Agile") as "AGILE".
+
+   This file is UNLAYERED, and unlayered declarations outrank every cascade
+   layer including `utilities`, so it holds until the frame is fixed centrally
+   (move the `.apparatus` base out of `@layer components` into `@layer base`,
+   after the `:lang(ar)` block). When that lands this rule sets identical
+   values and becomes a harmless no-op.
+   ----------------------------------------------------------------------- */
+:lang(ar) .footnotes :global(.apparatus) {
+  letter-spacing: 0;
+  text-transform: none;
+}

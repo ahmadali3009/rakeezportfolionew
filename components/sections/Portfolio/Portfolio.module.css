@@ -1,0 +1,523 @@
+/* ===========================================================================
+   § 08  PORTFOLIO — a gathering of plates tipped into a book at different
+   sizes, preceded by a printed index-tab set rather than a row of pills.
+
+   A NOTE ON GRID LINES, as in Services.module.css. A CSS-Modules transformer
+   scopes custom IDENTS, so `grid-column: rail / edge` written HERE compiles to
+   a hashed pair that the globally-declared .sheet template does not contain and
+   every placement silently falls back to auto. Interior placements are written
+   as line NUMBERS, which are start-relative and flip under dir="rtl" exactly as
+   the names do — nothing in this file compensates for direction, and nothing
+   may:
+
+       line 1 = rail    line 2 = c1    line k+1 = c<k>    line 14 = edge
+
+   So the charter's six placements are:
+       P1 c1/c8   =  2 / 9     P2 c9/edge = 10 / 14
+       P3 rail/c6 =  1 / 7     P4 c7/edge = the overrun row, see below
+       P5 c2/c7   =  3 / 8     P6 c8/c12  =  9 / 13
+
+   THE OVERRUN (P4) — the document's only one, and this section's bold move.
+   `.overrun-end` in globals.css is `margin-inline-end: calc(50% - 50vw)`, and
+   that 50% is a PERCENTAGE MARGIN ON A GRID ITEM, which resolves against the
+   item's own grid area rather than against the sheet. Hero.module.css hit the
+   same thing and pins its bleed column to the sheet measure for exactly this
+   reason. Placing P4 at c7/edge and adding the class would subtract half a
+   half-sheet instead of half the trim, and the plate would shoot far past the
+   viewport edge.
+
+   So P4's FIGURE spans the whole sheet (1 / 14) — which makes its grid area
+   exactly the sheet's measure, so `.overrun-end`'s 50% resolves the way the
+   frame intends — and its content is pushed back to the c7 line by a padding
+   that resolves against that same measure. The offset of the c7 line inside the
+   sheet is, with thirteen tracks and twelve gaps,
+
+       rail + gap + 6 * (col + gap),  col = (sheet - rail - 12 * gap) / 12
+     = sheet/2 + rail/2 + gap
+
+   which is `calc(50% + var(--rail) / 2 + var(--gap))` and holds at every sheet
+   width, in both directions, with no magic number and no translateX.
+   =========================================================================== */
+
+.section {
+  /* Features, immediately above, is deliberately tight to its own top; this
+     section opens with air, because a gathering of plates is a physical insert
+     into the book rather than a continuation of the page. */
+  padding-block: 104px 92px;
+  /* the header is a 46px sticky strip; an in-page anchor must clear it */
+  scroll-margin-block-start: 46px;
+}
+
+/* --- the head ------------------------------------------------------------ */
+
+.head {
+  grid-column: 2 / 14;
+}
+
+@media (width >= 61.25rem) {
+  .head {
+    /* c1–c5 */
+    grid-column: 2 / 7;
+  }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--text-8);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* Amiri carries no opsz/SOFT/WONK axis, sets smaller than Fraunces at the same
+   size and needs real leading; negative tracking severs its joining runs. */
+html:lang(ar) .title {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.subtitle {
+  margin: 16px 0 0;
+  max-inline-size: 38ch;
+  font-family: var(--f-body);
+  font-size: var(--text-3);
+  line-height: var(--lh-body);
+  color: var(--ink-3);
+}
+
+/* Naskh at 13px — dots below the baseline, marks above — is under the
+   legibility floor; the same correction features makes for its footnote body. */
+html:lang(ar) .subtitle {
+  font-size: var(--text-4);
+}
+
+/* --- the index-tab set --------------------------------------------------- */
+
+/* A printed tab set: one ruled strip, hairline divisions, no fill, no radius,
+   no count badge and nothing that could be mistaken for a pill. */
+.tabs {
+  grid-column: 2 / 14;
+  margin-block-start: 46px;
+  display: flex;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--rule);
+}
+
+.tab {
+  position: relative;
+  padding-inline: 18px;
+  padding-block: 11px 10px;
+  border: 0;
+  background: none;
+  font-size: var(--text-2);
+  color: var(--ink-4);
+  cursor: pointer;
+  transition: color 120ms linear;
+}
+
+/* The division between two tabs. `border-inline-start` on the LATER tab faces
+   its predecessor in both directions — under RTL the second tab sits to the
+   left of the first, and its inline-start edge is the shared one. */
+.tab + .tab {
+  border-inline-start: 1px solid var(--rule);
+}
+
+.tab:hover {
+  color: var(--ink-2);
+}
+
+/* THE ACTIVE TAB. The ink change is mandatory and comes first: --mark is
+   2.55:1 and globals.css forbids it as the sole carrier of a state. The 2px
+   mark is drawn on the strip's own bottom rule, under this tab only. */
+.tab[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.tab[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 0;
+  block-size: 2px;
+  background: var(--mark);
+}
+
+/* --- the gathering ------------------------------------------------------- */
+
+.plates {
+  grid-column: 1 / 14;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  row-gap: 84px;
+  margin-block-start: 76px;
+}
+
+/* The filter response, and the only thing in this section that is not the
+   scroll impression: a 180ms cross-fade of the re-placed grid. `first` is the
+   page's own arrival, which must NOT fade — the plates carry that moment, and
+   spending a second one on load would put two reveals on the same content. */
+.plates[data-pass="changed"] {
+  animation: plates-in 180ms linear both;
+}
+
+@keyframes plates-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* THE FIGURE'S UA MARGIN, KILLED — BUT NOT ON THE INLINE-END AXIS OF THE
+   OVERRUN PLATE. This is the one place in the file where the layer mechanism
+   noted for the galley reset below cuts the other way. `.overrun-end` lives in
+   `@layer components`; this file is unlayered, and an unlayered NORMAL
+   declaration outranks every layer regardless of specificity or source order.
+   So a flat `margin: 0` here would silently beat `margin-inline-end:
+   calc(50% - 50vw)` and the document's ONE overrun would never happen — the
+   class would still be in the markup, the plate would simply stop at the trim
+   and the section would lose its bold move with nothing to show for it.
+
+   Excluding the overrun plate from the inline-end half of the reset leaves
+   globals' value to apply unopposed, so the measurement stays in the frame and
+   is not restated here. The block axis and the inline-start edge are reset for
+   every plate, including that one. */
+.plate {
+  margin-block: 0;
+  margin-inline-start: 0;
+}
+
+.plate:not(:global(.overrun-end)) {
+  margin-inline-end: 0;
+}
+
+/* The six slots. No two share a width, a ratio or a baseline. */
+.p1 {
+  grid-column: 2 / 9;
+  --ratio: 16 / 10;
+}
+
+.p2 {
+  grid-column: 10 / 14;
+  --ratio: 4 / 5;
+  /* block-axis offsets only — a translateX would not flip and there is none
+     anywhere on this site */
+  margin-block-start: 120px;
+}
+
+.p3 {
+  /* crosses into the margin — the only plate that does */
+  grid-column: 1 / 7;
+  --ratio: 3 / 2;
+}
+
+.p4 {
+  grid-column: 1 / 14;
+  --ratio: 21 / 9;
+  /* the c7 line, expressed against the sheet — see the note at the top */
+  padding-inline-start: calc(50% + var(--rail) / 2 + var(--gap));
+}
+
+.p5 {
+  grid-column: 3 / 8;
+  --ratio: 1 / 1;
+  margin-block-start: 60px;
+}
+
+.p6 {
+  grid-column: 9 / 13;
+  --ratio: 4 / 3;
+}
+
+/* --- the plate itself ---------------------------------------------------- */
+
+.frame {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  /* the plate frame is a hairline and nothing else: no radius, no shadow, no
+     overlay gradient, no scrim, no hover zoom, no centred icon */
+  border: 1px solid var(--rule);
+  background: var(--field);
+}
+
+/* IMPRESSION — the document's fourth and last motion moment, and the only
+   thing in this section that is not an interaction. A plate lands one pull at a
+   time as the reader scrolls; there is no group stagger, because a press does
+   not print six sheets at once.
+
+   THE PLATE IS NEVER PRE-HIDDEN. Do not re-add `[data-plate="pending"] {
+   opacity: 0 }`. That rule was here, and measured in a browser by direct
+   navigation — no iframe — the observer never reported once a plate had been
+   scrolled to, so ALL SIX plates stayed at opacity 0 permanently: the entire
+   portfolio, images included, rendered as six empty hairline boxes. The intent
+   ("pending is only set below the fold") was right; the failure mode is that
+   nothing ever cleared it.
+
+   The landing animation is kept, because a CSS animation runs to completion on
+   its own once started — it cannot strand content the way a two-class opacity
+   gate can. A plate that is already on screen when `shown` arrives now plays
+   the pull from opacity 0, which IS the intended impression. A plate whose
+   observer never fires is simply already printed, which is what a reader with
+   no script sees. Decoration may depend on an observer; content may not.
+   Same correction as about and team, which had the identical defect. */
+.frame[data-plate="shown"] {
+  animation: plate-in 560ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* clip-path has no logical form — `inset()` is physical on all four edges — so
+   the wipe is authored once per direction rather than compensated for with a
+   multiplier. This is a locale branch, not a direction hack: the plate is
+   pulled from the reader's own start edge in both. */
+html:lang(ar) .frame[data-plate="shown"] {
+  animation-name: plate-in-rtl;
+}
+
+@keyframes plate-in-rtl {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+.img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  /* Monochrome at rest AND at every other time — colour is never an
+     interaction state on this site. Never brightness(0), never mask-image. */
+  filter: grayscale(1) contrast(1.04);
+}
+
+/* Dark is designed, not inverted: a screenshot at full luminance glares against
+   #100f0c, so the plate joins the dark ink ladder as the portraits do. */
+[data-theme="dark"] .img {
+  filter: grayscale(1) contrast(1.02) brightness(0.88);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .img {
+    filter: grayscale(1) contrast(1.02) brightness(0.88);
+  }
+}
+
+/* --- the caption --------------------------------------------------------- */
+
+/* Hangs at the plate's inline-start edge, 12px below, top-aligned in its own
+   column: line 2 is absent on all six records today, and an absent line must
+   not shift anything — so no reserved space and no placeholder dash. */
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  margin-block-start: 12px;
+  max-inline-size: 44ch;
+}
+
+.capLink {
+  font-family: var(--f-display);
+  font-size: var(--text-5);
+  line-height: 1.25;
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-skip-ink: none;
+  transition: text-decoration-thickness 120ms linear;
+}
+
+.capLink:hover,
+.capLink:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+html:lang(ar) .capLink {
+  line-height: 1.55;
+}
+
+.capClient {
+  margin-block-start: 6px;
+  font-family: var(--f-label);
+  font-size: var(--text-2);
+  color: var(--ink-4);
+}
+
+.capDesc {
+  margin: 10px 0 0;
+  font-family: var(--f-body);
+  font-size: var(--text-3);
+  line-height: var(--lh-body);
+  color: var(--ink-2);
+}
+
+/* Arabic descriptions run roughly 15% longer and Naskh needs the extra step;
+   the caption is given no fixed block-size anywhere, so it simply grows. */
+html:lang(ar) .capDesc {
+  font-size: var(--text-4);
+}
+
+/* The technology run. Latin tokens inside an Arabic caption, so each is a
+   <Code> (bdi dir=ltr), and the separators are drawn 1px boxes — a middle dot
+   is direction-neutral and jumps to the wrong side of a mixed run. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-1);
+  color: var(--ink-4);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.tagSep {
+  inline-size: 1px;
+  block-size: 10px;
+  background: var(--rule);
+  flex: none;
+}
+
+/* --- the foot ------------------------------------------------------------ */
+
+.foot {
+  grid-column: 2 / 14;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  margin-block-start: 82px;
+}
+
+.viewAll {
+  /* c1–c4 of the field */
+  grid-column: 1 / 5;
+  justify-self: start;
+  font-size: var(--text-2);
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+  transition: text-decoration-thickness 120ms linear;
+}
+
+.viewAll:hover,
+.viewAll:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+/* § 08 at the SECTION FOOT — features prints its signature on the short rule
+   and faq prints its own at the rail head, so the position moves either side
+   and the mark never sits above a heading. */
+.footSig {
+  grid-column: 5 / 9;
+}
+
+/* --- below the galley breakpoint ----------------------------------------- */
+
+@media (width < 61.25rem) {
+  .section {
+    padding-block: 72px 64px;
+  }
+
+  .plates {
+    row-gap: 48px;
+    margin-block-start: 56px;
+  }
+
+  /* Every plate becomes c1/edge in dictionary order and the overrun is dropped
+     — a trim to cross needs a margin to cross it from, and below galley there
+     is none. This file is unlayered, so it outranks `.overrun-end`, which sits
+     in @layer components. */
+  .p1,
+  .p2,
+  .p3,
+  .p4,
+  .p5,
+  .p6 {
+    grid-column: 2 / 14;
+    margin-block-start: 0;
+    margin-inline-end: 0;
+    padding-inline-start: 0;
+  }
+
+  .foot {
+    margin-block-start: 56px;
+  }
+
+  .viewAll,
+  .footSig {
+    grid-column: 1 / -1;
+  }
+
+  .footSig {
+    margin-block-start: 16px;
+  }
+}
+
+/* Interaction feedback becomes instant rather than disappearing; the global
+   [data-motion] guard cannot reach a transition on an unmarked element. */
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .capLink,
+  .viewAll {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * PLATE WITHOUT AN IMAGE
+ *
+ * Five of the six pieces have no honest image (see data/projects.ts): two sit
+ * behind authentication and three have no public surface. Rather than a grey
+ * box or a stock stand-in, the plate falls back to the document's other way of
+ * listing things — a ruled entry, the Services language — so an absent image
+ * reads as restraint rather than as a hole.
+ *
+ * The rule carries the amber marking ink at its start, which is the only place
+ * the reader is told "this one is described, not shown".
+ * ------------------------------------------------------------------------- */
+.ruled {
+  block-size: 1px;
+  background: var(--rule);
+  position: relative;
+}
+
+.ruled::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 34px;
+  block-size: 1px;
+  background: var(--mark);
+}
+
+/* The kind of work, set under the real project name. */
+.capKind {
+  display: block;
+  margin-block-start: 4px;
+  font-family: var(--f-label);
+  font-size: var(--text-1);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}

@@ -1,0 +1,62 @@
+/* ---------------------------------------------------------------------------
+   LOGO INKING.
+
+   The eight marks are monochrome at rest AND at every other time — colour is
+   never an interaction state on this site, so there is no :hover rule here and
+   there must never be one.
+
+   `brightness(0)` and `mask-image` are both forbidden: docker.svg, mongodb.svg,
+   postgresql.svg and typescript.svg carry fill="white"/"#FFF" KNOCKOUTS as
+   structural detail (the TS letters, the whale's containers, the elephant's
+   eye). Driving everything to black fills those holes in and the mark renders
+   as a solid blob. grayscale + contrast + opacity keeps the knockouts.
+
+   DARK MODE MUST INVERT. Grayscale alone is not enough on a #100F0C ground:
+   nodejs, mongodb and aws are dark marks to begin with, so darkening them
+   further made them invisible — verified in a browser. `invert(1)` after
+   `grayscale(1)` is safe for the knockouts in a way brightness(0) and
+   mask-image are not: it preserves the luminance DIFFERENCE, so a white
+   knockout inverts to near-black and still reads as a hole against the dark
+   paper, while the dark mark inverts to light and becomes legible.
+
+   Three theme states, not two: globals.css treats "system" as a real third
+   state and writes no [data-theme] attribute for it, so Tailwind's `dark:`
+   variant (which is scoped to [data-theme="dark"]) would miss a system-dark
+   reader entirely. Hence the explicit media block below.
+   --------------------------------------------------------------------------- */
+
+.mark {
+  filter: grayscale(1) contrast(0.92) opacity(0.78);
+}
+
+:global([data-theme="dark"]) .mark {
+  filter: grayscale(1) invert(1) contrast(0.90) opacity(0.85);
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme])) .mark {
+    filter: grayscale(1) invert(1) contrast(0.90) opacity(0.85);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   THE CELL-FOOT SIGNATURE — Arabic correction.
+
+   `.apparatus` is declared in globals' @layer components; the correction that
+   zeroes its tracking and uppercase for Arabic is declared in @layer base.
+   Cascade layers outrank specificity, so `:lang(ar) .apparatus` LOSES to
+   `.apparatus` despite being more specific — and Signature.tsx then re-states
+   `tracking-[0.045em] uppercase` as Tailwind utilities, which sit in a later
+   layer still. In Arabic that inserts 0.045em between the joined letterforms
+   of `التقنيات`, which severs the joins, plus a no-op text-transform.
+
+   This rule is UNLAYERED, so it outranks every layer regardless of order, and
+   it is scoped to this section's own signature. globals.css is shared and is
+   not editable from here; Hero, Services, Header and Clients each carry the
+   same local correction and the defect itself is reported upward.
+   --------------------------------------------------------------------------- */
+
+:global(:lang(ar)) .sig {
+  letter-spacing: 0;
+  text-transform: none;
+}

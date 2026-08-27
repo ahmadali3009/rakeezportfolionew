@@ -1,0 +1,125 @@
+/* ===========================================================================
+   § 01  HEADER — the running head.
+
+   Only what the utility layer cannot express lives here: two variable-font
+   axes that must vanish under :lang(ar), one Arabic-only gap, two reserved
+   rule slots that must not shift their row when they ink, one fallback stack
+   for an endonym whose face is not loaded in the other build, and the guide
+   word's 140ms cross-fade.
+
+   NOTE FOR ANYONE EDITING THIS FILE: no grid line name may appear in it.
+   CSS Modules localise custom idents, so `grid-column: c1 / c7` written here
+   would compile to hashed names that the frame's `[c1] repeat(12, ...)` track
+   list has never heard of. Every placement is a Tailwind arbitrary property on
+   the element instead.
+   =========================================================================== */
+
+/* --- the wordmark, standing in the margin ------------------------------- */
+.wordmark {
+  font-variation-settings: "opsz" 144, "wght" 300;
+}
+
+/* Amiri is a static family — no opsz, no wght axis. With font-synthesis:none a
+   requested axis it does not carry degrades silently, so drop both. */
+:lang(ar) .wordmark {
+  font-variation-settings: normal;
+}
+
+/* --- nav ---------------------------------------------------------------- */
+
+/* Arabic nav labels set longer and .apparatus zeroes their tracking, so the
+   28px course closes to 20px rather than letting the row run past c7.
+   Two classes deep, so it outranks the utility that sets 28px whatever the
+   stylesheet order turns out to be. */
+:lang(ar) .nav {
+  gap: 20px;
+}
+
+/* The current item. Reserved at 2px transparent so inking it cannot shift the
+   row, and the ink changes with it — --mark is 2.55:1 and may never be the
+   sole carrier of a state. */
+.link {
+  border-block-end: 2px solid transparent;
+  padding-block-end: 5px;
+}
+
+.linkOn {
+  color: var(--ink);
+  border-block-end-color: var(--mark);
+}
+
+/* --- the ink in use ----------------------------------------------------- */
+
+/* Sizes are set here rather than with a `text-1` utility wherever the same
+   element also needs an ink colour. `cn()` runs tailwind-merge, which reads
+   `text-1` and `text-ink-4` as the same group and silently drops the first —
+   verified against tailwind-merge 3.6. Anything that must survive that merge
+   is a declaration, not a utility. */
+
+/* Deliberately a 1px INK hairline, not the nav's 2px amber: two current-states
+   inside one 46px strip have to read as two different objects. */
+.ink {
+  border-block-end: 1px solid transparent;
+  padding-block-end: 2px;
+  font-size: var(--text-1);
+}
+
+.inkOn {
+  border-block-end-color: var(--ink);
+}
+
+/* --- the other edition -------------------------------------------------- */
+
+/* The English build never loads --font-plex-ar, so the Arabic endonym would
+   fall through --f-label (Martian Mono, Latin-only) with nothing behind it.
+   This names an Arabic-capable fallback for that one string.
+
+   The in-var() fallback is load-bearing, not belt-and-braces: on the English
+   page --font-plex-ar is not defined at all, and a var() with no fallback makes
+   the WHOLE declaration invalid at computed-value time — font-family would then
+   fall back to its inherited value and this rule would do nothing, which is the
+   exact failure it exists to prevent. */
+.endonymAr {
+  font-family:
+    var(--font-plex-ar, "Noto Naskh Arabic"), "Noto Naskh Arabic", "Segoe UI",
+    Tahoma, sans-serif;
+}
+
+/* A course in the collapsed menu. Same reserved 2px rule as .link, but the
+   padding is mirrored on the block-start edge: the row is a 56px flex box with
+   `items-center`, so reserving space on one side only would push the label
+   ~3.5px above the folio it is set against. */
+.course {
+  border-block-end: 2px solid transparent;
+  padding-block-end: 5px;
+  padding-block-start: 7px;
+}
+
+/* The folio printed at the fore-edge of each course in the collapsed menu. */
+.folio {
+  font-size: var(--text-1);
+  color: var(--ink-4);
+}
+
+/* --- guide word --------------------------------------------------------- */
+
+/* The document's only scroll-linked response, and the only motion in the
+   chrome. `data-motion` on the element hands it to the reduced-motion query in
+   globals.css, which turns the cross-fade into an instant change rather than
+   removing the guide word. */
+.guideFade {
+  display: block;
+  /* <Signature> asks for text-1 through cn(); tailwind-merge drops it against
+     its own text-ink-4. Set on the wrapper so the apparatus inherits it. */
+  font-size: var(--text-1);
+  animation: guide-in 140ms linear both;
+}
+
+@keyframes guide-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
