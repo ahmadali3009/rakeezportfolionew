@@ -1,146 +1,132 @@
-import type { Dict } from "@/dictionaries/types";
-import type { Locale } from "@/lib/locales";
-
+import { Eyebrow } from "@/components/frame/Eyebrow";
 import { Sheet } from "@/components/frame/Sheet";
-import { Rail } from "@/components/frame/Rail";
-import { Signature } from "@/components/frame/Signature";
+import { Code } from "@/components/type/Code";
+import { SIG, type SectionId } from "@/data/sections";
 import { SERVICES } from "@/data/services";
-import { LANDMARKS, type SectionId } from "@/data/sections";
+import type { Dict } from "@/dictionaries/types";
+import { anchor } from "@/lib/anchor";
 import { cn } from "@/lib/cn";
-
+import type { Locale } from "@/lib/locales";
 import { isolateCodes } from "./isolateCodes";
-import s from "./Services.module.css";
+import styles from "./Services.module.css";
 
 /* ---------------------------------------------------------------------------
- * § 04  SERVICES
+ * 02 SERVICES — the schedule of work.
  *
- * The body of a chapter set with shoulder-notes: seven paragraphs of running
- * text with their sub-points printed in the margin beside them, the way a
- * scholarly edition prints its apparatus alongside rather than beneath.
+ * Seven full-width rows, each hoverable in its entirety. This is the reference
+ * site's single strongest device, and this is the only section that uses it —
+ * the moment a second section becomes a row list, the two start to rhyme and
+ * the page reads as a template.
  *
- * The bold move is the seven titles stacking into one continuous ragged column
- * of display type at c1–c5 — unboxed, un-iconed and deliberately UN-NUMBERED,
- * because seven services offered in parallel are not a printed sequence — with
- * twenty-one marginal notes running down the margin beside them.
+ * THE LEADING FIELD IS A CODE, NOT AN ORDINAL — see the module header. Briefly:
+ * SKILL.md bans numbered markers on content that is not a sequence and names
+ * services as the counterexample, and numbering seven equally-offered services
+ * also implies a ranking the business does not intend.
  *
- * The section immediately above (technologies) is also a hairline-divided run
- * of content, so three things separate them and none of them may be softened:
- * that one is full-bleed with an EMPTY rail and this one is inside the sheet
- * with a fully loaded one; its rules are vertical cell dividers and these are
- * horizontal course separators; and it has no heading block at all where this
- * opens with a text-8 display head.
- *
- * The legacy services.webDev / customSoftware / mobileApps / uiux / ecommerce /
- * consulting set in the dictionaries is an earlier copy pass and is ignored
- * entirely — data/services.ts is the running order of record.
+ * SILENT ON SCROLL. The only motion is the row's own hover/focus response.
  * ------------------------------------------------------------------------- */
 
 const SECTION_ID = "services" satisfies SectionId;
 
-/** The foot link targets the coupon at § 12; both ids are checked against the
-    running order, so a renamed landmark fails the build rather than the page. */
-const CONTACT_ID = "contact" satisfies SectionId;
-
-/** The printed folio comes from the running order, never from a literal here. */
-const SECTION_N = LANDMARKS.find((l) => l.id === SECTION_ID)?.n ?? 4;
-
 /**
- * Fraunces carries this section's hierarchy on the optical-size axis rather
- * than on weight. Amiri has no opsz/SOFT/WONK axis at all and `font-synthesis`
- * is disabled globally, so under :lang(ar) the settings are omitted outright —
- * requesting an axis a face does not have is how a locale silently loses its
- * display face.
+ * Mnemonic codes, one per service. Latin document codes, so they go through
+ * <Code> and stay LTR on the Arabic page. Hand-authored rather than derived
+ * from the id: `softwareDevelopment` and `digitalConsulting` would both
+ * abbreviate to the same three letters by any mechanical rule.
  */
-const HEAD_AXES = '"opsz" 96, "wght" 320, "SOFT" 0, "WONK" 1';
-const TITLE_AXES = '"opsz" 48, "wght" 360, "SOFT" 0, "WONK" 0';
+const CODES: Record<(typeof SERVICES)[number]["id"], string> = {
+  webDevelopment: "WEB",
+  softwareDevelopment: "SFT",
+  uiuxDesign: "UIX",
+  financialConsulting: "FIN",
+  digitalConsulting: "DIG",
+  maintenanceSupport: "SUP",
+  cloudSolutions: "CLD",
+};
 
 export function Services({ dict, locale }: { dict: Dict; locale: Locale }) {
   const isAr = locale === "ar";
-  const headingId = `${SECTION_ID}-title`;
 
   return (
     <Sheet
       as="section"
       id={SECTION_ID}
-      aria-labelledby={headingId}
-      className={s.section}
+      aria-labelledby="services-title"
+      className={styles.section}
     >
-      {/* ---- head: signature in the margin, title and lede on the field ---- */}
-      <div className={s.head}>
-        {/* Rail head at galley. Below it the frame re-flows .rail as a
-            horizontal strip at row 1 — which would park the § signature
-            directly above the h2, the one position global rule 10 forbids
-            because it turns the mark back into an eyebrow. .headRail re-places
-            it under the lede instead; the device is not lost in either. */}
-        <Rail
-          className={s.headRail}
-          items={[
-            <Signature
-              key="sig"
-              n={SECTION_N}
-              name={dict.sections[SECTION_ID]}
-            />,
-          ]}
-        />
+      <Eyebrow
+        className={styles.bar}
+        n={SIG[SECTION_ID]}
+        name={dict.sections[SECTION_ID]}
+        note={dict.sectionNotes[SECTION_ID]}
+      />
 
-        <h2
-          id={headingId}
-          className={s.headTitle}
-          style={{ fontVariationSettings: isAr ? undefined : HEAD_AXES }}
-        >
+      <div className={styles.head}>
+        <h2 id="services-title" className={cn("display", styles.title)}>
           {dict.services.subtitle}
         </h2>
-
-        <p className={s.headLede}>{dict.services.description}</p>
+        <p className={cn("text-3 leading-[var(--lh-body)]", styles.intro)}>
+          {dict.services.description}
+        </p>
       </div>
 
-      {/* ---- seven courses ------------------------------------------------- */}
-      {SERVICES.map((service, i) => {
-        /* The seven groups carry different sub-item key names, so the keys are
-           listed in data/services.ts rather than derived; the group is read as
-           a string map so one lookup serves all seven shapes. */
-        const group: Record<string, string> = dict.services[service.id];
-        const noteKeys: readonly string[] = service.items;
+      {SERVICES.map((service) => {
+        const copy = dict.services[service.id];
 
         return (
-          <div
+          <a
             key={service.id}
-            data-motion
-            className={cn(s.course, i === SERVICES.length - 1 && s.courseLast)}
+            href={anchor("contact")}
+            className={styles.course}
+            aria-label={copy.title}
           >
-            {/* Title first, description second, marginalia last: that is the
-                order a reader wants read aloud, and grid placement puts the
-                notes back in the margin without touching the DOM. */}
-            <h3
-              className={s.title}
-              style={{ fontVariationSettings: isAr ? undefined : TITLE_AXES }}
-            >
-              {group.title}
-            </h3>
+            <Code className={cn("text-2", styles.code)}>
+              SVC&middot;{CODES[service.id]}
+            </Code>
 
-            <p className={s.desc}>{group.description}</p>
+            <h3 className={cn("display", styles.name)}>{copy.title}</h3>
 
-            {/* A GRID TRACK, never position:absolute — so it swaps to the
-                right margin under RTL for free, and `border-inline-end` keeps
-                facing the text in both directions. */}
-            <Rail
-              className={s.notes}
-              items={noteKeys.map((key) =>
-                isAr ? isolateCodes(group[key]) : group[key],
-              )}
-            />
-          </div>
+            <div className={styles.blurb}>
+              <p className="text-3 leading-[var(--lh-body)]">
+                {copy.description}
+              </p>
+
+              {/* The three sub-items. Under :lang(ar) a translated label can
+                  contain a Latin run — "24/7", "CI/CD", "DevOps" — which the
+                  bidi algorithm will reorder unless each run is isolated. */}
+              <p className={cn("apparatus text-2", styles.items)}>
+                {service.items.map((item, i) => {
+                  const label = (copy as Record<string, string>)[item];
+                  return (
+                    <span key={item} className="inline-flex items-center gap-[14px]">
+                      {i > 0 ? (
+                        <span aria-hidden="true" className={styles.itemTick} />
+                      ) : null}
+                      {isAr ? isolateCodes(label) : label}
+                    </span>
+                  );
+                })}
+              </p>
+            </div>
+
+            <span aria-hidden="true" className={cn("text-5", styles.arrow)}>
+              &rarr;
+            </span>
+          </a>
         );
       })}
 
-      {/* ---- foot: the section's one call, printed once -------------------- */}
-      <p className={s.foot}>
-        {dict.services.ctaText}
-        <span className={s.sep} aria-hidden="true" />
-        <a className={s.footLink} href={`#${CONTACT_ID}`}>
+      <div className={styles.foot}>
+        <p className={cn("text-3 leading-[var(--lh-body)]", styles.footNote)}>
+          {dict.services.ctaText}
+        </p>
+        <a
+          href={anchor("contact")}
+          className="hover-line apparatus text-2 text-amber"
+        >
           {dict.cta.requestQuote}
         </a>
-      </p>
+      </div>
     </Sheet>
   );
 }

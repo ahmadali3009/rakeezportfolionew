@@ -466,5 +466,13 @@
     "pricing": "Pricing",
     "contact": "Contact",
     "footer": "Legal"
+  },
+  "sectionNotes": {
+    "about": "Who we are",
+    "services": "What we build",
+    "portfolio": "Selected work",
+    "pricing": "What it costs",
+    "faq": "Answered plainly",
+    "contact": "Start here"
   }
 }

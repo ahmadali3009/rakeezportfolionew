@@ -1,49 +1,41 @@
-import type { Dict } from "@/dictionaries/types";
-import type { Locale } from "@/lib/locales";
-
+import { Eyebrow } from "@/components/frame/Eyebrow";
 import { Sheet } from "@/components/frame/Sheet";
-import { Signature } from "@/components/frame/Signature";
 import { Code } from "@/components/type/Code";
-import { LANDMARKS } from "@/data/sections";
+import { SIG, type SectionId } from "@/data/sections";
 import { STATS } from "@/data/stats";
-
-import { Annals, type Annal } from "./Annals";
+import type { Dict } from "@/dictionaries/types";
+import { cn } from "@/lib/cn";
+import type { Locale } from "@/lib/locales";
 import styles from "./About.module.css";
 
-const ABOUT = LANDMARKS.find((l) => l.id === "about")!;
+/* ---------------------------------------------------------------------------
+ * 01 ABOUT — positioning, evidence, and the record.
+ *
+ * ABSORBS THE FORMER `features` SECTION. About said "here is who we are" and
+ * features said "here is why that is good"; as two adjacent sections they were
+ * the same claim twice, and each demanded its own screen for it.
+ *
+ * FOUR BLOCKS, FOUR SHAPES — an asymmetric statement split, a figure line hung
+ * on a single rule, a hairline cell lattice, and a year strip. This is the
+ * longest section on the site and the only thing stopping it reading as a list
+ * is that no two of its blocks share a geometry.
+ *
+ * NO NUMBERS ON THE CELLS. Six reasons to choose a supplier are not a sequence,
+ * and .claude/skills/rakeez-design/SKILL.md bans numbered markers on unordered
+ * content by name, calling out services as the counterexample. The years below
+ * ARE a sequence and are numbered by the year itself.
+ *
+ * SILENT. No observer, no reveal, no transition. The section directly above it
+ * (hero) spends the document's only load animation, and the marquee between
+ * them is in permanent motion; a third moving thing here would be noise.
+ * ------------------------------------------------------------------------- */
+
+const SECTION_ID = "about" satisfies SectionId;
 
 /**
- * WHY THERE IS NO `cn()` IN THIS SECTION.
- *
- * `cn()` runs tailwind-merge, and tailwind-merge does not know this project's
- * type scale: `text-1` … `text-8` are not t-shirt sizes, so it files them under
- * text-COLOUR and silently deletes the size whenever a colour is present in the
- * same merged string. Verified against the installed tailwind-merge:
- *
- *   twMerge("font-display text-8 text-ink")  ->  "font-display text-ink"
- *
- * Every className here is therefore a plain string, which React passes through
- * untouched. The one place a merge is unavoidable is inside <Signature> and
- * <Code>, which call `cn()` themselves — see the note on the Signature below.
- */
-
-/**
- * THE FIGURES — see data/stats.ts.
- *
- * They live in `data/` rather than here because they are claims about the
- * client's business, not layout decisions, and because two of them were
- * previously derived in this file ("30+" clients, "5+" years) from reasoning
- * about the timeline rather than from any source. The published values on the
- * old site are 50 / 50 / 3 / 100; those are the only attested numbers, they are
- * stale, and they are flagged for the client in data/stats.ts.
- */
-const FIGURES = STATS;
-
-/**
- * Track widths are set by LABEL LENGTH, so the figure line reads optically even
- * rather than mechanically equal. The Arabic labels are a different set of
- * lengths, so the ratio is re-authored per locale instead of being reused and
- * hoped for.
+ * Track widths are set by LABEL LENGTH, so the figure line reads optically
+ * even rather than mechanically equal. The Arabic labels are a different set
+ * of lengths, so the ratio is re-authored per locale rather than reused.
  */
 const FIGURE_TRACKS: Record<Locale, string> = {
   en: "1.15fr 1fr 0.85fr 1.1fr",
@@ -51,30 +43,34 @@ const FIGURE_TRACKS: Record<Locale, string> = {
 };
 
 /**
- * Real years, in order. This is a genuine sequence, so it is genuinely
- * numbered — and the gap between 2021 and 2023 is left visible rather than
- * being smoothed into 01 / 02 / 03 / 04.
+ * Real years, in order. A genuine sequence, so it is genuinely numbered — and
+ * the gap between 2021 and 2023 stays visible rather than being smoothed into
+ * 01 / 02 / 03 / 04.
  */
 const YEARS = ["2020", "2021", "2023", "2025"] as const satisfies ReadonlyArray<
   keyof Dict["about"]["timeline"]
 >;
 
+/** The six cells, in reading order. Keys into `dict.features`. */
+const REASONS = [
+  "fastDelivery",
+  "support247",
+  "modernTech",
+  "scalable",
+  "pricing",
+  "agile",
+] as const;
+
+/** The three named-but-not-described extras. Keys into `dict.features.additional`. */
+const ALSO = ["quality", "security", "analytics"] as const;
+
 /** The run-in sidehead's gap. An em space — not two spaces, not a colon. */
-const EM_SPACE = "\u2003";
+const EM_SPACE = " ";
 
-/** Shared by the four figures and the four labels hanging beneath them. */
-const FIGURE_PAD = "pe-[clamp(12px,2vw,26px)]";
-
-/**
- * A run-in sidehead: the label set inline in the same paragraph as its text,
- * the way a chronicle prints a marginal head that has run into the measure.
- * Deliberately not three cards, not a 3-up grid, not three icons — and with no
- * superscript marker, which in Arabic is readable as a diacritic.
- */
 function Credo({ head, body }: { head: string; body: string }) {
   return (
-    <p className="font-body text-4 leading-[var(--lh-body)] text-ink-2">
-      <span className="apparatus font-label text-2 text-ink">{head}</span>
+    <p className={cn("text-3 leading-[var(--lh-body)]", styles.credo)}>
+      <span className={cn("apparatus text-2", styles.credoHead)}>{head}</span>
       {EM_SPACE}
       {body}
     </p>
@@ -83,138 +79,107 @@ function Credo({ head, body }: { head: string; body: string }) {
 
 export function About({ dict, locale }: { dict: Dict; locale: Locale }) {
   const about = dict.about;
-
-  const annals: ReadonlyArray<Annal> = YEARS.map((year) => ({
-    year,
-    title: about.timeline[year].title,
-    description: about.timeline[year].description,
-  }));
+  const features = dict.features;
 
   return (
     <Sheet
       as="section"
-      id={ABOUT.id}
+      id={SECTION_ID}
       aria-labelledby="about-statement"
       className={styles.section}
     >
-      {/* ---- GROUP A — the statement -------------------------------------
-          The rail is EMPTY in this section: the apparatus moves to the
-          FORE-EDGE for the first and only time in the document. The signature
-          sits on the heading's own grid row at c11, never above it — above a
-          heading is the one position that would turn it back into an eyebrow.
-          Below the galley breakpoint the fore-edge has nowhere to go, so it
-          re-flows as a ruled strip, matching the frame's collapsed rail.
-
-          `text-[length:var(--text-1)]` is not belt-and-braces: <Signature> sets
-          its own `text-1` through cn(), where tailwind-merge drops it against
-          the component's own `text-ink-4`. An arbitrary length IS recognised as
-          a font-size and survives that merge, restoring the intended 9.5px
-          without reaching into a shared component this section does not own. */}
-      <Signature
-        n={ABOUT.n}
-        name={dict.sections.about}
-        className={
-          "text-[length:var(--text-1)] [grid-row:1] [grid-column:c1/edge] mb-[18px] " +
-          "border-b border-rule pb-[10px] " +
-          "galley:[grid-column:c11/edge] galley:mb-0 galley:[justify-self:end] " +
-          "galley:self-start galley:border-b-0 galley:pb-0"
-        }
+      <Eyebrow
+        className={styles.bar}
+        n={SIG[SECTION_ID]}
+        name={dict.sections[SECTION_ID]}
+        note={dict.sectionNotes[SECTION_ID]}
       />
 
-      <h2
-        id="about-statement"
-        className={`${styles.statementTitle} [grid-row:2] [grid-column:c1/edge] text-ink font-display text-8 text-balance galley:[grid-row:1] galley:[grid-column:c1/c9]`}
-      >
-        {about.subtitle}
-      </h2>
+      {/* ---- the statement: 7 / 5 ------------------------------------- */}
+      <div className={styles.statement}>
+        <h2 id="about-statement" className={cn("display", styles.headline)}>
+          {about.subtitle}
+        </h2>
 
-      {/* Drop cap 2 of 2 on the whole site — the last one. globals.css disables
-          it under :lang(ar), where a floated first glyph would detach from its
-          joining run; nothing here substitutes a decorative first line. */}
-      <p className="lede [grid-row:3] [grid-column:c1/edge] mt-[26px] max-w-[58ch] text-ink-2 font-body text-5 leading-[1.62] galley:[grid-row:2] galley:[grid-column:c1/c7] galley:mt-[clamp(30px,3.4vw,46px)]">
-        {about.description}
-      </p>
-
-      <div className="[grid-row:4] [grid-column:c1/edge] mt-[30px] space-y-[18px] galley:[grid-row:2] galley:[grid-column:c7/edge] galley:mt-[clamp(30px,3.4vw,46px)]">
-        <Credo head={about.mission} body={about.missionText} />
-        <Credo head={about.vision} body={about.visionText} />
-        <Credo head={about.values} body={about.valuesText} />
+        <div className={styles.aside}>
+          <p className={cn("text-4 leading-[var(--lh-body)]", styles.blurb)}>
+            {about.description}
+          </p>
+          <Credo head={about.mission} body={about.missionText} />
+          <Credo head={about.vision} body={about.visionText} />
+          <Credo head={about.values} body={about.valuesText} />
+        </div>
       </div>
 
-      {/* ---- GROUP B — the figure line ------------------------------------
-          One ink rule; the four figures sit ON it and the four labels hang
-          BENEATH it. No vertical dividers and no cap rule above, which is what
-          keeps this from reading as technologies' compartment row at another
-          scale, or as pricing's full-height ledger columns. */}
-      {/* A real <dl>: each figure and its label are ONE pair in the DOM, so a
-          screen reader reads "Projects Completed — 50+" four times instead of
-          four bare numerals followed, much later, by four orphaned labels. The
-          pair's wrapper is `display: contents`, so both cells stay direct grid
-          items of this row and the visual order (figure on the rule, label
-          hanging beneath) is set by explicit row/column, not by DOM order.
-          Column indices are plain numbers and flip with the grid under RTL. */}
+      {/* ---- the figure line ------------------------------------------
+          The values are claims about the client's business, so they live in
+          data/stats.ts, not here. Each goes through Code: a figure adjacent to
+          Arabic must be isolated or the bidi algorithm reorders it. */}
       <dl
-        className="[grid-row:5] [grid-column:c1/edge] mt-[clamp(62px,7.4vw,100px)] grid gap-x-0 galley:[grid-row:3]"
-        style={{ gridTemplateColumns: FIGURE_TRACKS[locale] }}
+        className={styles.figures}
+        style={
+          { "--figure-tracks": FIGURE_TRACKS[locale] } as React.CSSProperties
+        }
       >
-        {FIGURES.map((f, i) => {
-          /* The fore-edge cell carries no trailing space — the rule ends where
-             the sheet ends. "Last" is the last DOM pair, which is the inline-end
-             cell in both directions. */
-          const pad = i === FIGURES.length - 1 ? "" : FIGURE_PAD;
-          return (
-            <div key={f.key} className="contents">
-              <dt
-                className={`apparatus pt-[12px] ${pad} text-ink-4 font-label text-1`}
-                style={{ gridColumn: `${i + 1}`, gridRow: "2" }}
-              >
-                {about.stats[f.key]}
-              </dt>
-              <dd
-                className={`self-end border-b border-ink pb-[4px] ${pad}`}
-                style={{ gridColumn: `${i + 1}`, gridRow: "1" }}
-              >
-                {/* `+` and `%` are neutral-direction characters and would migrate
-                    to the wrong side of the numeral in an Arabic run — <Code>
-                    isolates each figure. wght 600, never 700: font-synthesis is
-                    none and IBM Plex Sans Arabic is loaded at 400/500/600, so a
-                    700 request degrades silently in Arabic rather than failing
-                    loudly. */}
-                <Code
-                  className={`${styles.figureValue} text-ink`}
-                  style={{
-                    fontFamily: "var(--f-grot)",
-                    fontSize: "var(--text-8)",
-                    fontVariationSettings: '"wdth" 92, "wght" 600',
-                    fontVariantNumeric: "tabular-nums slashed-zero",
-                  }}
-                >
-                  {f.value}
-                </Code>
-              </dd>
-            </div>
-          );
-        })}
+        {STATS.map((figure) => (
+          <div key={figure.key} className={styles.figurePair}>
+            <dd className={cn("display", styles.figureValue)}>
+              <Code>{figure.value}</Code>
+            </dd>
+            <dt className={cn("apparatus text-2", styles.figureLabel)}>
+              {about.stats[figure.key]}
+            </dt>
+          </div>
+        ))}
       </dl>
 
-      {/* ---- GROUP C — the annals ----------------------------------------- */}
-      {/* The section's one amber mark, and the global budget's reason for it:
-          the audit permits exactly two amber-free sections (technologies, team)
-          and about is not one of them. A ¶ is the mark a chronicle actually
-          uses to open a new run of text, it is --amber as TEXT (4.75:1 light /
-          9.53:1 dark, never --mark), it carries no state, and it exists
-          identically in both locales. It is a neutral-direction glyph, so it
-          takes its own span with an explicit dir — `[dir]` gets
-          `unicode-bidi: isolate` from the UA sheet — and it is aria-hidden so
-          the heading's accessible name stays the translated string alone. */}
-      <h3 className="apparatus [grid-row:6] [grid-column:c1/edge] mt-[clamp(62px,7.4vw,100px)] mb-[24px] text-ink font-label text-2 galley:[grid-row:4] galley:[grid-column:c1/c5]">
-        <span aria-hidden="true" dir="ltr" className="me-[0.5em] text-amber">
-          ¶
-        </span>
+      {/* ---- the cell lattice (was the `features` section) -------------- */}
+      <div className={styles.whyHead}>
+        <h3 className={cn("display", "text-6")}>{features.title}</h3>
+        <p className="apparatus text-2 text-ink-4">{features.subtitle}</p>
+      </div>
+
+      <div className={styles.why}>
+        {REASONS.map((key) => (
+          <div key={key} className={styles.cell}>
+            <h4 className={cn("apparatus text-2", styles.cellTitle)}>
+              {features[key].title}
+            </h4>
+            <p className={cn("text-3 leading-[var(--lh-body)]", styles.cellBody)}>
+              {features[key].description}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <p className={cn("apparatus text-2", styles.also)}>
+        <span>{features.additionalTitle}</span>
+        {ALSO.map((key) => (
+          <span key={key} className="inline-flex items-center gap-[18px]">
+            <span aria-hidden="true" className={styles.alsoTick} />
+            {features.additional[key]}
+          </span>
+        ))}
+      </p>
+
+      {/* ---- the record ------------------------------------------------ */}
+      <h3 className={cn("display text-6", styles.journeyHead)}>
         {about.journeyTitle}
       </h3>
 
-      <Annals entries={annals} />
+      <ol className={styles.journey}>
+        {YEARS.map((year) => (
+          <li key={year} className={styles.annal}>
+            <Code className={cn("display", styles.year)}>{year}</Code>
+            <span className={cn("apparatus text-2", styles.annalTitle)}>
+              {about.timeline[year].title}
+            </span>
+            <p className={cn("text-3 leading-[var(--lh-body)]", styles.annalBody)}>
+              {about.timeline[year].description}
+            </p>
+          </li>
+        ))}
+      </ol>
     </Sheet>
   );
 }

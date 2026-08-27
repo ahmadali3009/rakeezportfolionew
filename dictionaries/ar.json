@@ -466,5 +466,13 @@
     "pricing": "الباقات",
     "contact": "اتصل بنا",
     "footer": "السجلات"
+  },
+  "sectionNotes": {
+    "about": "من نحن",
+    "services": "ما الذي نبنيه",
+    "portfolio": "أعمال مختارة",
+    "pricing": "التكلفة",
+    "faq": "إجابات مباشرة",
+    "contact": "ابدأ من هنا"
   }
 }
