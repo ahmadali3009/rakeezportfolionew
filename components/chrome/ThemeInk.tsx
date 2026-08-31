@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { THEME_STORAGE_KEY } from "@/components/chrome/ThemeScript";
 import { Code } from "@/components/type/Code";
 import { cn } from "@/lib/cn";
-import styles from "./Header.module.css";
+import styles from "./ThemeInk.module.css";
 
 type Mode = "light" | "dark" | "system";
 
@@ -24,11 +24,12 @@ const CODE: Record<Mode, string> = {
   system: "SYSTEM",
 };
 
-/* --- a store, not three copies of one useState -------------------------- *
-   This control is rendered twice — once at the fore-edge, once in the
-   collapsed panel — and only one is ever visible. Local state would let the
-   hidden one drift out of date across a resize; one module-level value with
-   subscribers cannot. */
+/* --- a store, not local state ------------------------------------------- *
+   This used to be rendered twice — once at the fore-edge, once in the
+   collapsed panel — and the store existed so the hidden copy could not drift
+   across a resize. It is now printed once, in the colophon, but the store
+   stays: it is what lets `apply` write the attribute and the storage in one
+   place, and a second call site would otherwise reintroduce the same bug. */
 
 let mode: Mode = "system";
 let hydrated = false;
@@ -78,17 +79,26 @@ function apply(next: Mode) {
   for (const listener of listeners) listener();
 }
 
-/* wdth 80 narrows Martian Mono enough for three codes to sit inside the two
-   fore-edge columns without reaching the guide word. It rides on the button and
+/* wdth 80 narrows Martian Mono enough for three codes to sit in one deck cell
+   without crowding the copyright slug beside them. It rides on the button and
    inherits into <Code>: font-variation-settings inherits, and <Code>'s own
    inline style would be replaced wholesale by a style prop passed to it. */
 const AXES = { fontVariationSettings: '"wdth" 80, "wght" 400' } as const;
 
+/**
+ * This carries no ground of its own and must not grow one. It prints on the
+ * colophon's INVERTED band, where Footer.module.css's `.band` has already
+ * remapped --ink, --ink-4 and --rule onto the --band-* set for the whole
+ * subtree. Reading the ink tokens is therefore correct on either ground, and a
+ * `tone` prop naming the band explicitly would be a second, hand-maintained
+ * copy of a mapping the stylesheet already does — wrong the first time the
+ * control moves.
+ */
 export function ThemeInk({ className }: { className?: string }) {
   const current = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   return (
-    <div className={cn("flex items-center gap-[8px]", className)}>
+    <div className={cn(styles.row, className)}>
       {MODES.map((m) => (
         <button
           key={m}
@@ -96,11 +106,7 @@ export function ThemeInk({ className }: { className?: string }) {
           onClick={() => apply(m)}
           aria-pressed={current === m}
           style={AXES}
-          className={`${styles.ink} ${
-            current === m
-              ? `${styles.inkOn} text-ink`
-              : "text-ink-4 hover:text-ink-2"
-          }`}
+          className={cn(styles.ink, current === m && styles.inkOn)}
         >
           <Code>{CODE[m]}</Code>
         </button>

@@ -301,6 +301,15 @@
 
   /* 980px — the point where the rail collapses. Gives a `galley:` variant. */
   --breakpoint-galley: 61.25rem;
+
+  /* 1180px — the point where the twelve columns are wide enough to carry the
+     running head's full apparatus at once: the lockup, five nav labels, the
+     guide word and the fore-edge. Below it the guide word stands down and the
+     nav takes its two columns. Gives a `wide:` variant.
+
+     Measured, not chosen: the five English labels set 468px of ink at text-2
+     including their reserved ticks, against 478px of track at this width. */
+  --breakpoint-wide: 73.75rem;
 }
 
 /* ===========================================================================

@@ -89,6 +89,29 @@
   grid-column: 3 / 9;
   padding-inline-end: var(--gap);
   font-size: var(--text-6);
+  transition: color 200ms var(--ease);
+}
+
+/* The row's THIRD accent, joining the code and the arrow above. Services was
+   the one list where the words themselves stayed ink while everything framing
+   them moved on hover — Portfolio has coloured its own .name this way since it
+   was built, so this is bringing Services into line rather than inventing a
+   behaviour.
+
+   --amber, the same token the hero sets "Excellence" in, which means dark mode
+   renders it as the literal logo yellow. Measured on the hovered row fill, not
+   on paper, because --field is what is actually behind these words by the time
+   the colour applies:
+
+       light   #856600 on --field #eae6dc   4.32:1
+       dark    #fcc817 on --d-field #272520 9.78:1
+
+   --text-6 is clamp(26px, 3.6vw, 48px), so this is WCAG large text at every
+   viewport and the floor is 3:1. Shrink .name below 24px and that stops being
+   true — the light pairing would then be under the 4.5:1 body floor. */
+.course:hover .name,
+.course:focus-visible .name {
+  color: var(--amber);
 }
 
 .blurb {

@@ -1,14 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ThemeInk } from "@/components/chrome/ThemeInk";
 import { Sheet } from "@/components/frame/Sheet";
 import { Code } from "@/components/type/Code";
 import { folio } from "@/data/sections";
 import type { Locale } from "@/lib/locales";
+import { anchor } from "@/lib/anchor";
 import { cn } from "@/lib/cn";
-import { DEFAULT_NAV_ID, HEADER_LINKS, type NavId } from "./links";
+import { useActiveLandmark } from "./active";
+import { HEADER_LINKS, REGION, type NavId } from "./links";
 import { LocaleSwitch } from "./LocaleSwitch";
-import { ThemeInk } from "./ThemeInk";
 import styles from "./Header.module.css";
 
 const PANEL_ID = "header-menu";
@@ -18,15 +20,28 @@ const GALLEY = "(width >= 61.25rem)";
  * The five destinations: a row in the bar above the galley breakpoint, a ruled
  * table of contents below it.
  *
- * The current item is driven by the FRAGMENT, not by scroll position. The guide
- * word is this document's only scroll-progress affordance and it replaces every
- * other one; a nav that also tracked the scroll would be a second, and the two
- * would disagree at every section boundary. So the bar answers "where did you
- * ask to go" and the guide word answers "what is under your eye".
+ * THE CURRENT ITEM FOLLOWS THE READER, not the URL fragment. It used to read
+ * window.location.hash, which meant it was correct exactly once — on the click
+ * that set it — and wrong for the whole of the rest of the scroll. See
+ * active.ts for why one shared observation is what stops the nav and the guide
+ * word contradicting each other, which is the outcome the old comment here
+ * wanted and the frozen fragment could not deliver.
  *
- * The current item changes the INK as well as drawing the amber rule: --mark is
- * 2.55:1 and may never be the sole carrier of a state. `aria-current` carries it
- * for anyone who sees neither.
+ * The marker is a VERTICAL amber tick before the label, not the underline it
+ * used to be. The strip is 46px and closes on a 1px ink rule; a second
+ * horizontal rule ten pixels above the first read as a printing error rather
+ * than a system, and 1px-against-2px was far too fine a distinction to carry
+ * it. A vertical stroke cannot be confused with a horizontal one at any size,
+ * and --mark is a stroke in this system as often as it is a ground.
+ *
+ * Hover inks that same tick in --rule. The slot is reserved and transparent
+ * either way, so nothing moves; the reader gets a preview of where the amber
+ * will land, which is what the previous ink-only hover — --ink-3 to --ink at
+ * 11.5px — was too faint to give.
+ *
+ * The current item changes the INK as well as drawing the tick: --mark is
+ * 2.55:1 and may never be the sole carrier of a state. `aria-current` carries
+ * it for anyone who sees neither.
  *
  * NOTE ON className: where an element needs both a size token and an ink token,
  * the class list is a plain template string rather than cn(). tailwind-merge
@@ -43,20 +58,10 @@ export function NavBar({
   closeLabel: string;
   locale: Locale;
 }) {
-  const [current, setCurrent] = useState<NavId>(DEFAULT_NAV_ID);
+  const landmark = useActiveLandmark();
+  const current: NavId = REGION[landmark];
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const read = () => {
-      const hash = window.location.hash.slice(1);
-      const hit = HEADER_LINKS.find((l) => l.target === hash);
-      setCurrent(hit ? hit.id : DEFAULT_NAV_ID);
-    };
-    read();
-    window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -66,7 +71,7 @@ export function NavBar({
        content the reader cannot see and cannot scroll to. The cycle is taken
        from the <header> itself rather than from the panel alone, which keeps
        it in DOM order and keeps the two controls that stay VISIBLE in the
-       46px strip — the wordmark and the close trigger — reachable.
+       46px strip — the mark and the close trigger — reachable.
        `getClientRects()` drops the bar nav, which is display:none here. */
     const cycle = () => {
       const root = trigger.current?.closest("header");
@@ -123,11 +128,7 @@ export function NavBar({
     };
   }, [open]);
 
-  // A click on the fragment that is already current fires no hashchange.
-  const go = useCallback((id: NavId) => {
-    setCurrent(id);
-    setOpen(false);
-  }, []);
+  const close = useCallback(() => setOpen(false), []);
 
   return (
     <>
@@ -135,14 +136,14 @@ export function NavBar({
         aria-label={menuLabel}
         className={cn(
           styles.nav,
-          "hidden gap-[28px] galley:flex galley:items-center galley:[grid-column:c1/c7]",
+          "hidden gap-[28px] galley:flex galley:items-center galley:[grid-column:c2/c10] wide:[grid-column:c2/c8]",
         )}
       >
         {HEADER_LINKS.map((l) => (
           <a
             key={l.id}
-            href={`#${l.target}`}
-            onClick={() => go(l.id)}
+            href={anchor(l.target)}
+            onClick={close}
             aria-current={current === l.id ? "page" : undefined}
             className={`apparatus font-label text-2 ${styles.link} ${
               current === l.id ? styles.linkOn : "text-ink-3 hover:text-ink"
@@ -174,14 +175,18 @@ export function NavBar({
                 56px course per destination, hairline-ruled, with the
                 destination's printed signature set at the fore-edge. Printing
                 other sections' signatures is the whole job of the running head,
-                which is why it carries none of its own. */}
+                which is why it carries none of its own.
+
+                The ink in use closes the panel because the fore-edge that
+                carries it is display:none at this width — it is the same
+                control and the same store, not a second one. */}
             <div className="pt-2 pb-10 [grid-column:c1/edge]">
               <nav aria-label={menuLabel}>
                 {HEADER_LINKS.map((l) => (
                   <a
                     key={l.id}
-                    href={`#${l.target}`}
-                    onClick={() => go(l.id)}
+                    href={anchor(l.target)}
+                    onClick={close}
                     aria-current={current === l.id ? "page" : undefined}
                     className={`flex h-[56px] items-center justify-between border-b border-rule apparatus font-label text-3 ${
                       current === l.id ? "text-ink" : "text-ink-3"

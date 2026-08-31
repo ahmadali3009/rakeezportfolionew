@@ -1,11 +1,11 @@
 /* ===========================================================================
    § 01  HEADER — the running head.
 
-   Only what the utility layer cannot express lives here: two variable-font
-   axes that must vanish under :lang(ar), one Arabic-only gap, two reserved
-   rule slots that must not shift their row when they ink, one fallback stack
-   for an endonym whose face is not loaded in the other build, and the guide
-   word's 140ms cross-fade.
+   Only what the utility layer cannot express lives here: the mark's optical
+   size, the rail rule, one Arabic-only gap, two reserved marker slots that
+   must not shift their row when they ink, one fallback stack for an endonym
+   whose face is not loaded in the other build, and the guide word's 140ms
+   cross-fade.
 
    NOTE FOR ANYONE EDITING THIS FILE: no grid line name may appear in it.
    CSS Modules localise custom idents, so `grid-column: c1 / c7` written here
@@ -14,68 +14,199 @@
    the element instead.
    =========================================================================== */
 
-/* --- the wordmark, standing in the margin -------------------------------
+/* --- the mark -----------------------------------------------------------
 
-   This used to read `"opsz" 144, "wght" 300` for Fraunces. Archivo has NO opsz
-   axis, so that half was always inert — but `"wght" 300` was not, and
-   font-variation-settings outranks any font-weight utility. Left in place it
-   would have set the wordmark at 300 while every other display element on the
-   site sits at 800, with nothing to error on.
+   The text wordmark that used to stand here is gone, and with it the two
+   font-variation-settings rules that carried it. It stood in the RAIL, which
+   is clamp(0px, 9vw, 220px) — so at the 980px breakpoint the word nearly
+   filled an 88px track and on a wide display it floated with 140px of dead air
+   before the first nav link. A brand mark at a fixed optical size does not
+   drift, and it says the same thing in both editions without being typeset
+   twice.
 
-   The wordmark is now just the display voice, so it carries no axes of its own
-   and takes `.display` on the element. Only the WIDTH axis is set here, and
-   only because Archivo genuinely carries it. */
-.wordmark {
-  font-variation-settings: "wdth" 94;
+   `inline-size: auto` resolves off the viewBox's intrinsic ratio; the glyph is
+   190x118, so 26px tall is ~42px wide and clears c1/c3 at every galley width. */
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-inline-size: 0;
 }
 
-/* Plex Arabic is a static family with no wdth axis. With font-synthesis:none a
-   requested axis it does not carry degrades silently, so drop it. */
-:lang(ar) .wordmark {
+/* THE NAME, RESET IN THE DISPLAY VOICE.
+
+   The artwork's own "RAKEEZ SOLUTIONS / CONSULTING" is set in a face that is
+   not Archivo and is not traced here: a logo's type is artwork, but rendering
+   it beside body copy at 26px would put a third face on a two-face page AND
+   set its second line at roughly 3px. The glyph carries the identity, this
+   carries the name.
+
+   text-2, not text-5. The strip is 46px and the display voice at 18px was what
+   made the old wordmark nearly fill the 88px rail; at 11.5px the lockup
+   measures ~130px and clears rail/c2 at every galley width. `wdth 94` matches
+   the colophon's trimmed wordmark, so the two read as the same piece of type
+   rather than two different cuts of it. */
+.markWord {
+  font-family: var(--f-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  /* letter-spacing applies to the word space too, and at 800 weight in caps
+     that closed "RAKEEZ SOLUTIONS" into one word. This buys the space back
+     without loosening the letters, which are meant to be tight. */
+  word-spacing: 0.18em;
+  line-height: 1;
+  font-size: var(--text-2);
+  white-space: nowrap;
+  color: var(--ink);
+  font-variation-settings: "wdth" 94;
+  transition: color 200ms var(--ease);
+}
+
+/* Plex Arabic is a static family with no wdth axis, tops out at 700, and has
+   no case. With font-synthesis:none a requested axis or weight it does not
+   carry degrades to the fallback face silently, so all three are dropped —
+   and negative tracking crushes joined letterforms rather than severing them. */
+:lang(ar) .markWord {
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
   font-variation-settings: normal;
 }
 
+.mark:hover .markWord {
+  color: var(--ink-2);
+}
+
+.markGlyph {
+  display: block;
+  block-size: 26px;
+  inline-size: auto;
+  color: var(--ink);
+  transition: color 200ms var(--ease);
+}
+
+/* An ink change, instantly — the same affordance every other link on this site
+   uses. The amber block does not respond: it is the one fixed thing in the
+   chrome. */
+.mark:hover .markGlyph {
+  color: var(--ink-2);
+}
+
+/* --- no rail rule ---------------------------------------------------------
+
+   A hairline used to run down the centre of the rail's gutter here, to declare
+   the margin while the track stood empty. It is gone, and it cannot come back
+   while the lockup is placed at rail/c2: that boundary now falls INSIDE the
+   wordmark, so the rule drew a 1px line straight through "SOLUTIONS". Seen at
+   5x, not reasoned about.
+
+   The margin no longer needs declaring by a rule in any case — the lockup
+   spans it, which states the same thing by occupying it. */
+
 /* --- nav ---------------------------------------------------------------- */
 
-/* Arabic nav labels set longer and .apparatus zeroes their tracking, so the
-   28px course closes to 20px rather than letting the row run past c7.
-   Two classes deep, so it outranks the utility that sets 28px whatever the
-   stylesheet order turns out to be. */
+/* THE NAV'S GAP IS A MEASURED VALUE, NOT A ROUND NUMBER.
+
+   The five English labels set 468px of ink at text-2 including their reserved
+   ticks. Against the track c1/c8 gives — 462px at the 980px breakpoint, rising
+   with the viewport — a 28px course overflows and the row runs into the guide
+   word. Measured in a browser at 980/1024/1180/1280/1440/1920, not estimated:
+   the earlier c3/c8 placement collided at every width below 1280.
+
+   So the course closes to 20px until the columns are wide enough to carry 28,
+   which happens at about 1280px. Below the galley breakpoint none of this
+   applies — the row is a panel by then.
+
+   Two classes deep so it outranks the `gap-[28px]` utility on the element
+   whatever order the stylesheets end up in. */
+@media (width >= 61.25rem) and (width < 80rem) {
+  .nav.nav {
+    gap: 20px;
+  }
+}
+
+/* Arabic labels set longer still and .apparatus zeroes their tracking, so they
+   take the tighter course at every galley width. */
 :lang(ar) .nav {
   gap: 20px;
 }
 
-/* The current item. Reserved at 2px transparent so inking it cannot shift the
-   row, and the ink changes with it — --mark is 2.55:1 and may never be the
-   sole carrier of a state. */
+/* THE CURRENT-ITEM MARKER — a vertical amber tick, not an underline.
+
+   The underline this replaces sat 5px under an 11.5px label inside a 46px
+   strip that closes on a 1px ink rule, which put two horizontal rules ten
+   pixels apart. The module used to distinguish them by weight alone — 1px ink
+   against 2px amber — and that is far too fine a reading to ask of chrome at
+   this size; the pair read as a printing error. A vertical stroke cannot be
+   mistaken for a horizontal one at any size, and this system spends --mark as
+   a stroke as readily as a ground.
+
+   Reserved transparent so inking it cannot shift the row, and it is never the
+   sole carrier of the state: .linkOn changes the ink too, and aria-current
+   carries it for anyone who sees neither. */
 .link {
-  border-block-end: 2px solid transparent;
-  padding-block-end: 5px;
+  display: inline-flex;
+  align-items: center;
 }
 
+.link::before {
+  content: "";
+  flex: none;
+  inline-size: 2px;
+  block-size: 11px;
+  margin-inline-end: 7px;
+  background: transparent;
+  transition: background-color 200ms var(--ease);
+}
+
+/* A course in the collapsed menu. Same reserved tick, scaled to the 56px row
+   and the larger label. */
+.course {
+  display: inline-flex;
+  align-items: center;
+}
+
+.course::before {
+  content: "";
+  flex: none;
+  inline-size: 2px;
+  block-size: 13px;
+  margin-inline-end: 9px;
+  background: transparent;
+}
+
+/* AFTER both reserved slots, so it wins on source order — `.linkOn::before`
+   and `.link::before` are the same specificity. */
 .linkOn {
   color: var(--ink);
-  border-block-end-color: var(--mark);
 }
 
-/* --- the ink in use ----------------------------------------------------- */
-
-/* Sizes are set here rather than with a `text-1` utility wherever the same
-   element also needs an ink colour. `cn()` runs tailwind-merge, which reads
-   `text-1` and `text-ink-4` as the same group and silently drops the first —
-   verified against tailwind-merge 3.6. Anything that must survive that merge
-   is a declaration, not a utility. */
-
-/* Deliberately a 1px INK hairline, not the nav's 2px amber: two current-states
-   inside one 46px strip have to read as two different objects. */
-.ink {
-  border-block-end: 1px solid transparent;
-  padding-block-end: 2px;
-  font-size: var(--text-1);
+.linkOn::before {
+  background: var(--mark);
 }
 
-.inkOn {
-  border-block-end-color: var(--ink);
+/* Hover previews where the amber will land. `:not(.linkOn)` is load-bearing,
+   not tidiness: `.link:hover::before` alone is more specific than
+   `.linkOn::before`, so hovering the CURRENT item would replace its amber tick
+   with a grey one. */
+.link:not(.linkOn):hover::before {
+  background: var(--rule);
+}
+
+/* --- the fore-edge ------------------------------------------------------ */
+
+/* The separator between the endonym and the ink, drawn rather than typed.
+   Never a `·` or a `/`: both are direction-neutral, so in a mixed Arabic/Latin
+   run the bidi algorithm can move the glyph to the wrong side of the item it
+   separates. A 1px box cannot move. Same reasoning as `.rail-sep` in
+   globals.css and the Eyebrow's rule. */
+.foreSep {
+  display: block;
+  flex: none;
+  inline-size: 1px;
+  block-size: 10px;
+  background: var(--rule);
 }
 
 /* --- the other edition -------------------------------------------------- */
@@ -95,16 +226,6 @@
     Tahoma, sans-serif;
 }
 
-/* A course in the collapsed menu. Same reserved 2px rule as .link, but the
-   padding is mirrored on the block-start edge: the row is a 56px flex box with
-   `items-center`, so reserving space on one side only would push the label
-   ~3.5px above the folio it is set against. */
-.course {
-  border-block-end: 2px solid transparent;
-  padding-block-end: 5px;
-  padding-block-start: 7px;
-}
-
 /* The folio printed at the fore-edge of each course in the collapsed menu. */
 .folio {
   font-size: var(--text-1);
@@ -113,13 +234,17 @@
 
 /* --- guide word --------------------------------------------------------- */
 
+/* The guide word's own visibility is the `wide:` variant on the element — see
+   --breakpoint-wide in globals.css. It is not repeated here: a second copy of
+   the same 1180px threshold is how the two drift apart. */
+
 /* The document's only scroll-linked response, and the only motion in the
    chrome. `data-motion` on the element hands it to the reduced-motion query in
    globals.css, which turns the cross-fade into an instant change rather than
    removing the guide word. */
 .guideFade {
   display: block;
-  /* <Signature> asks for text-1 through cn(); tailwind-merge drops it against
+  /* <Eyebrow> asks for text-1 through cn(); tailwind-merge drops it against
      its own text-ink-4. Set on the wrapper so the apparatus inherits it. */
   font-size: var(--text-1);
   animation: guide-in 140ms linear both;

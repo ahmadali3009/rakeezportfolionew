@@ -337,6 +337,17 @@ html:lang(ar) .wordmark {
   color: var(--band-3);
 }
 
+/* The ink in use, at the fore-edge of the closing strip — the position the
+   locale switch holds in the running head. `flex: none` so the three codes
+   never compress; the two slugs beside them wrap first.
+
+   No colour here. `.band` above has already remapped --ink and --ink-4 onto
+   the --band-* set for this whole subtree, so ThemeInk.module.css reading the
+   plain ink tokens is correct on this ground. */
+.ink {
+  flex: none;
+}
+
 /* --- drawn separators ---------------------------------------------------- */
 
 /* Never a `·` or a `/`: both are direction-neutral and the bidi algorithm moves

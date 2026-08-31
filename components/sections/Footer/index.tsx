@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/locales";
 import { Sheet } from "@/components/frame/Sheet";
 import { Eyebrow } from "@/components/frame/Eyebrow";
 import { Code } from "@/components/type/Code";
+import { ThemeInk } from "@/components/chrome/ThemeInk";
 import { NAV } from "@/data/nav";
 import { SIG, type SectionId } from "@/data/sections";
 import { SERVICES } from "@/data/services";
@@ -309,6 +310,20 @@ export function Footer({ dict, locale }: { dict: Dict; locale: Locale }) {
               <Tick className={s.tickRule} />
               <span>{t.termsOfService}</span>
             </p>
+
+            {/* THE INK IN USE, and the only control on this leaf.
+
+                It is not a CTA, a back-to-top or a second language switcher —
+                the three things this file may never grow — it is the colophon
+                doing what a colophon does: naming the face, the stock and the
+                ink a copy is set in. It arrives here from the running head's
+                fore-edge, where three spelled-out modes across two rows of a
+                46px strip made a stored preference the most complex object in
+                the chrome. Deck C is dimensionally that same strip, so the
+                control leaves the head and lands at the foot on the same line
+                of type. It needs no ground of its own: `.band` above has
+                already remapped the ink tokens for this whole subtree. */}
+            <ThemeInk className={s.ink} />
           </div>
 
           {/* ---- DECK D — the trim ------------------------------------------ */}
