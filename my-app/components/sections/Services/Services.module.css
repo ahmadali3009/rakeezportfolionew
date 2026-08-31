@@ -1,0 +1,225 @@
+/* ===========================================================================
+   02 SERVICES — the schedule of work.
+
+   Seven full-width rows, each one hoverable in its entirety. This is the
+   reference site's strongest device and the only place on this page it is
+   used; nothing else here is a row list.
+
+   THE LEADING FIELD IS A CODE, NOT AN ORDINAL. SVC-WEB, SVC-SFT, SVC-UIX.
+   Seven services are not a sequence and the design skill bans 01/02/03 on
+   unordered content, naming services as the counterexample. A mnemonic code is
+   as legible as a number, sorts nowhere, and implies no ranking — which
+   matters commercially too: numbering them makes cloud look like an
+   afterthought and web look like the headline.
+
+   NOTE: no grid line NAME in this file — CSS Modules hash custom idents.
+   1 = rail, 2 = c1, k+1 = c<k>, 14 = edge.
+   =========================================================================== */
+
+.section {
+  scroll-margin-block-start: 46px;
+  padding-block-end: clamp(56px, 7vw, 96px);
+}
+
+.bar {
+  grid-column: 1 / 14;
+}
+
+.head {
+  grid-column: 1 / 14;
+  display: grid;
+  grid-template-columns: subgrid;
+  border-block-end: 1px solid var(--rule);
+}
+
+.title {
+  grid-column: 2 / 9;
+  padding-block: clamp(40px, 5vw, 76px) clamp(24px, 3vw, 40px);
+  padding-inline-end: var(--gap);
+  font-size: var(--text-8);
+  text-wrap: balance;
+}
+
+.intro {
+  grid-column: 9 / 14;
+  align-self: end;
+  padding-block-end: clamp(24px, 3vw, 40px);
+  padding-inline-start: var(--gap);
+  max-inline-size: 40ch;
+  color: var(--ink-3);
+}
+
+/* --- the rows ------------------------------------------------------------ */
+
+.course {
+  grid-column: 1 / 14;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  border-block-end: 1px solid var(--rule);
+  padding-block: clamp(22px, 2.6vw, 34px);
+  transition: background-color 200ms var(--ease);
+}
+
+/* The whole row is the target, so the hover fill and the focus ring both
+   belong to the row rather than to the words inside it. */
+.course:hover,
+.course:focus-visible {
+  background: var(--field);
+}
+
+.course:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.code {
+  grid-column: 2 / 3;
+  align-self: baseline;
+  color: var(--ink-4);
+  transition: color 200ms var(--ease);
+}
+
+.course:hover .code,
+.course:focus-visible .code {
+  color: var(--amber);
+}
+
+.name {
+  grid-column: 3 / 9;
+  padding-inline-end: var(--gap);
+  font-size: var(--text-6);
+  transition: color 200ms var(--ease);
+}
+
+/* The row's THIRD accent, joining the code and the arrow above. Services was
+   the one list where the words themselves stayed ink while everything framing
+   them moved on hover — Portfolio has coloured its own .name this way since it
+   was built, so this is bringing Services into line rather than inventing a
+   behaviour.
+
+   --amber, the same token the hero sets "Excellence" in, which means dark mode
+   renders it as the literal logo yellow. Measured on the hovered row fill, not
+   on paper, because --field is what is actually behind these words by the time
+   the colour applies:
+
+       light   #856600 on --field #eae6dc   4.32:1
+       dark    #fcc817 on --d-field #272520 9.78:1
+
+   --text-6 is clamp(26px, 3.6vw, 48px), so this is WCAG large text at every
+   viewport and the floor is 3:1. Shrink .name below 24px and that stops being
+   true — the light pairing would then be under the 4.5:1 body floor. */
+.course:hover .name,
+.course:focus-visible .name {
+  color: var(--amber);
+}
+
+.blurb {
+  grid-column: 9 / 13;
+  padding-inline-end: var(--gap);
+  color: var(--ink-3);
+}
+
+/* The three sub-items, as mono tokens joined by drawn ticks. Not bullets, not
+   a nested list, not chips. */
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-block-start: 12px;
+  color: var(--ink-4);
+}
+
+.itemTick {
+  inline-size: 1px;
+  block-size: 9px;
+  flex: none;
+  background: var(--rule);
+}
+
+.arrow {
+  grid-column: 13 / 14;
+  justify-self: end;
+  color: var(--ink-4);
+  transition:
+    transform 200ms var(--ease),
+    color 200ms var(--ease);
+}
+
+.course:hover .arrow,
+.course:focus-visible .arrow {
+  color: var(--amber);
+  transform: translateX(6px);
+}
+
+/* The glyph is mirrored by bidi under RTL, so it must travel the other way to
+   still be moving toward the reading edge. */
+:global(html[dir="rtl"]) .course:hover .arrow,
+:global(html[dir="rtl"]) .course:focus-visible .arrow {
+  transform: translateX(-6px);
+}
+
+/* --- the foot ------------------------------------------------------------ */
+
+.foot {
+  grid-column: 2 / 14;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block-start: clamp(28px, 3vw, 44px);
+}
+
+.footNote {
+  max-inline-size: 52ch;
+  color: var(--ink-3);
+}
+
+/* --- collapse ------------------------------------------------------------ */
+
+@media (width < 61.25rem) {
+  .title,
+  .intro {
+    grid-column: 2 / 14;
+  }
+
+  .title {
+    padding-inline-end: 0;
+  }
+
+  .intro {
+    padding-inline-start: 0;
+    padding-block-end: 24px;
+  }
+
+  .code {
+    grid-column: 2 / 14;
+    margin-block-end: 8px;
+  }
+
+  .name {
+    grid-column: 2 / 14;
+    padding-inline-end: 0;
+  }
+
+  .blurb {
+    grid-column: 2 / 14;
+    margin-block-start: 10px;
+    padding-inline-end: 0;
+  }
+
+  /* The arrow is decorative once the row is full-width and obviously tappable;
+     keeping it would only push the layout around. */
+  .arrow {
+    display: none;
+  }
+}
+
+/* Arabic sets smaller at the same px and needs real leading. */
+:global(html:lang(ar)) .blurb,
+:global(html:lang(ar)) .intro,
+:global(html:lang(ar)) .footNote {
+  font-size: var(--text-4);
+}

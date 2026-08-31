@@ -1,0 +1,375 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "about": "About",
+    "portfolio": "Portfolio",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Rakeez Solutions",
+    "subtitle": "Your Partner in Digital Excellence",
+    "description": "We transform ideas into powerful digital solutions. Professional website development and custom software services tailored to your business needs.",
+    "cta": {
+      "primary": "Get Started",
+      "secondary": "View Our Work"
+    }
+  },
+  "services": {
+    "subtitle": "Digital Solutions",
+    "description": "We offer end-to-end digital services to help your business thrive in the modern world",
+    "ctaText": "Ready to transform your business? Let's discuss your project",
+    "webDevelopment": {
+      "title": "Website Development",
+      "description": "Modern, responsive websites built with cutting-edge technologies to establish your online presence.",
+      "customWebsites": "Custom Website Design",
+      "ecommerce": "E-Commerce Platforms",
+      "cms": "Content Management Systems"
+    },
+    "softwareDevelopment": {
+      "title": "Software Development",
+      "description": "Tailored software solutions designed to streamline operations and boost productivity.",
+      "customSoftware": "Custom Software Solutions",
+      "mobileApps": "Mobile Applications",
+      "desktopApps": "Desktop Applications"
+    },
+    "uiuxDesign": {
+      "title": "UI/UX Design",
+      "description": "Beautiful and intuitive interfaces designed to engage users, enhance experience, and boost interaction..",
+      "userInterfaces": "User Interface Design",
+      "prototyping": "Prototyping & Wireframing",
+      "designSystems": "Design Systems"
+    },
+    "financialConsulting": {
+      "title": "Financial Consulting",
+      "description": "Improving Cash Flow: Preparing a Financial Plan for Your Project, Analyzing Your Company's Financial Performance",
+      "transformation": "Financial Transformation",
+      "strategy": "Financial Strategy",
+      "businessAnalysis": "Financial Performance Analysis"
+    },
+    "digitalConsulting": {
+      "title": "Digital Consulting",
+      "description": "Strategic guidance to navigate your digital transformation journey successfully.",
+      "digitalTransformation": "Digital Transformation",
+      "techStrategy": "Technology Strategy",
+      "businessAnalysis": "Business Analysis"
+    },
+    "maintenanceSupport": {
+      "title": "Maintenance & Support",
+      "description": "Comprehensive support services to keep your digital assets running smoothly 24/7.",
+      "support247": "24/7 Technical Support",
+      "updates": "Regular Updates & Patches",
+      "optimization": "Performance Optimization"
+    },
+    "cloudSolutions": {
+      "title": "Cloud Solutions",
+      "description": "Scalable cloud infrastructure and migration services for modern businesses.",
+      "cloudMigration": "Cloud Migration",
+      "hosting": "Cloud Hosting & Management",
+      "devops": "DevOps & CI/CD"
+    }
+  },
+  "technologies": {
+    "titlePrefix": "Technologies We",
+    "titleHighlight": "Master"
+  },
+  "clientsSection": {
+    "titlePrefix": "Trusted by",
+    "titleHighlight": "Industry Leaders"
+  },
+  "about": {
+    "subtitle": "Building Digital Excellence Since Day One",
+    "description": "We are a team of passionate developers, designers, and digital strategists committed to delivering exceptional results. Our mission is to help businesses thrive in the digital age through innovative technology solutions.",
+    "mission": "Our Mission",
+    "missionText": "To empower businesses with cutting-edge digital solutions that drive growth and innovation.",
+    "vision": "Our Vision",
+    "visionText": "To be the leading technology partner for businesses seeking digital transformation.",
+    "values": "Our Values",
+    "valuesText": "Excellence, Innovation, Integrity, and Client Success",
+    "stats": {
+      "projects": "Projects Completed",
+      "clients": "Happy Clients",
+      "years": "Years of Experience",
+      "satisfaction": "Client Satisfaction"
+    },
+    "journeyTitle": "Our Journey",
+    "timeline": {
+      "2020": {
+        "title": "Foundation",
+        "description": "Rakeez Solutions was founded with a vision to deliver exceptional digital experiences"
+      },
+      "2021": {
+        "title": "Growth & Expansion",
+        "description": "Expanded our team and successfully delivered 50+ projects across various industries"
+      },
+      "2023": {
+        "title": "Innovation Leader",
+        "description": "Became a recognized leader in cloud solutions and digital transformation"
+      },
+      "2025": {
+        "title": "Global Reach",
+        "description": "Serving clients worldwide with cutting-edge technology solutions"
+      }
+    }
+  },
+  "features": {
+    "title": "Built for Excellence",
+    "subtitle": "We combine innovation with reliability to deliver solutions that exceed expectations",
+    "fastDelivery": {
+      "title": "Fast Delivery",
+      "description": "Agile methodology ensures rapid development and deployment without compromising quality"
+    },
+    "support247": {
+      "title": "24/7 Support",
+      "description": "Round-the-clock technical support to keep your business running smoothly"
+    },
+    "modernTech": {
+      "title": "Modern Technologies",
+      "description": "Latest frameworks and tools for future-proof, scalable solutions"
+    },
+    "scalable": {
+      "title": "Scalable Solutions",
+      "description": "Architecture designed to grow with your business, from startup to enterprise"
+    },
+    "pricing": {
+      "title": "Competitive Pricing",
+      "description": "Transparent, value-driven pricing with no hidden costs or surprises"
+    },
+    "agile": {
+      "title": "Agile Methodology",
+      "description": "Iterative development with continuous feedback and improvement cycles"
+    },
+    "additionalTitle": "And Much More",
+    "additional": {
+      "quality": "Quality Assurance",
+      "security": "Security First",
+      "analytics": "Data & Analytics"
+    }
+  },
+  "portfolio": {
+    "title": "Our Work",
+    "subtitle": "Discover our latest projects and success stories",
+    "viewProject": "View Project",
+    "viewAll": "View All Projects",
+    "categories": {
+      "webDev": "Web Development",
+      "mobile": "Mobile App",
+      "software": "Software Solution",
+      "uiux": "UI/UX Design"
+    },
+    "projects": {
+      "rakeezHr": {
+        "title": "Rakeez HR",
+        "description": "A unified HR platform for Saudi companies: payroll, attendance, leave, onboarding and assets in one system, with GOSI splits, WPS file generation and end-of-service calculated automatically. Hijri calendar and Ramadan hours throughout, Arabic-first with full RTL."
+      },
+      "hrMobile": {
+        "title": "Rakeez HR — mobile",
+        "description": "The companion app to the HR platform. Employees check in, request leave and read their payslips from a phone."
+      },
+      "gamification": {
+        "title": "Engagement dashboard",
+        "description": "A gamification layer over existing enterprise workflows — points, levels and standings — built for a Saudi digital services provider in Arabic and English."
+      },
+      "voiceAgent": {
+        "title": "Voice agent",
+        "description": "A real-time voice agent over WebRTC: a caller speaks, a model answers, and the conversation is handed to a person on request. The same stack answers on this site."
+      },
+      "whatsappAutomation": {
+        "title": "WhatsApp automation",
+        "description": "WhatsApp Business automation for customer conversations."
+      },
+      "marketingAutomation": {
+        "title": "Marketing automation",
+        "description": "Marketing automation for campaigns and customer journeys."
+      }
+    }
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "subtitle": "Let's Build Something Great Together",
+    "mapPlaceholder": "Map Location",
+    "form": {
+      "name": "Your Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "subject": "Subject",
+      "message": "Your Message",
+      "submit": "Send Message",
+      "sending": "Sending...",
+      "success": "Message sent successfully! We'll get back to you soon.",
+      "error": "Failed to send message. Please try again.",
+      "errors": {
+        "name": "Name is required",
+        "email": "Email is required",
+        "emailInvalid": "Please enter a valid email",
+        "message": "Message is required"
+      }
+    },
+    "info": {
+      "address": "Address",
+      "addressValue": "Riyadh, Saudi Arabia",
+      "email": "Email",
+      "phone": "Phone",
+      "hours": "Working Hours",
+      "hoursValue": "Sat - Thu: 9AM - 5PM"
+    }
+  },
+  "cta": {
+    "readMore": "Read More",
+    "learnMore": "Learn More",
+    "getStarted": "Get Started",
+    "contactUs": "Contact Us",
+    "requestQuote": "Request a Quote",
+    "viewDetails": "View Details"
+  },
+  "footer": {
+    "tagline": "Your Partner in Digital Excellence",
+    "quickLinks": "Quick Links",
+    "services": "Services",
+    "social": "Follow Us",
+    "copyright": "© {{year}} Rakeez Solutions. All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "legal": {
+      "title": "Registration & Legal Information",
+      "legalName": "Rakeez Solutions Consulting Company",
+      "cr": "CR No.",
+      "vat": "VAT No.",
+      "nationalAddress": "National Address",
+      "nationalAddressValue": "Building 4308, Al Tarfa St, Qurtubah Dist., Riyadh 13248",
+      "shortAddress": "Short Address"
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "tryAgain": "Try Again",
+    "close": "Close",
+    "open": "Open",
+    "menu": "Menu"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "items": {
+      "financialConsulting": {
+        "q": "What type of financial consulting do you offer?",
+        "a": "We offer financial consulting including budgeting, financial planning, cost management, and financial analysis for small and medium-sized projects."
+      },
+      "financialPlan": {
+        "q": "Can you help me prepare a financial plan for my project?",
+        "a": "Yes, we provide a comprehensive financial planning service that includes projected revenues, expenses, cash flow, and profitability analysis."
+      },
+      "financialStatements": {
+        "q": "Do you offer financial statement preparation or review services?",
+        "a": "Yes, we offer services for preparing financial statements (balance sheet, income statement, cash flow) or reviewing them if already prepared."
+      },
+      "adminServices": {
+        "q": "What kind of administrative services do you offer?",
+        "a": "We help businesses develop organizational structures, internal policies, improve operations, and build effective teams."
+      },
+      "proceduralManuals": {
+        "q": "Do you assist in preparing procedural manuals or policies?",
+        "a": "Yes, we provide services for preparing procedural manuals, employee handbooks, and designing formal work policies."
+      },
+      "marketingPlans": {
+        "q": "Do you offer ready-made marketing plans?",
+        "a": "Yes, we create strategic marketing plans tailored to each project, including market research, target audience identification, and channel selection."
+      },
+      "socialMedia": {
+        "q": "Do you manage social media accounts?",
+        "a": "We offer consulting and guidance on content management, but we only manage accounts directly within specific packages."
+      },
+      "softwareConsulting": {
+        "q": "Do you offer software consulting or website development?",
+        "a": "Yes, we provide technical consulting related to selecting suitable systems, managing tech projects, and evaluating software proposals."
+      },
+      "erpCrm": {
+        "q": "Can you help me choose an ERP or CRM system?",
+        "a": "Absolutely, we assist you in selecting the right system based on your business needs and evaluating available market options."
+      },
+      "refund": {
+        "q": "Can I get a refund if I'm not satisfied?",
+        "a": "Yes, we have a flexible refund policy within the first 7 days of the consultation date, provided the service hasn’t been fully utilized."
+      },
+      "booking": {
+        "q": "How can I book a consultation?",
+        "a": "You can book through the website using the booking form or contact us directly via email or WhatsApp."
+      },
+      "contact": {
+        "q": "How can I contact Rakez Solutions?",
+        "a": "You can reach us via the website form or directly through the support email."
+      },
+      "bilingual": {
+        "q": "Do you offer bilingual support?",
+        "a": "Yes! We support both English and Arabic languages."
+      }
+    }
+  },
+  "pricing": {
+    "title": "Choose the right plan for you",
+    "subtitle": "Affordable plans packed with the best features for your audience and growth.",
+    "button": "Get started today",
+    "basic": {
+      "name": "Basic",
+      "price": "2000 SAR",
+      "description": "Ideal for individuals or small startups who want a strong online presence.",
+      "features": [
+        "Personal portfolio & profile website",
+        "Automated contact forms for easy client interaction",
+        "Payment gateway integration",
+        "Performance optimization for fast website",
+        "Basic analytics to track visitors",
+        "Social media links integration",
+        "Mobile responsive design"
+      ]
+    },
+    "professional": {
+      "name": "Professional",
+      "price": "5000 SAR",
+      "description": "Best for growing businesses looking to expand online and engage customers.",
+      "features": [
+        "E-commerce website for selling products/services",
+        "Marketing tools for promotions & campaigns",
+        "Real-time data updates & analytics",
+        "Chat integration & social media apps",
+        "E-learning & LMS setup",
+        "Enhanced performance & SEO",
+        "Mobile-friendly responsive design"
+      ]
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "price": "10,000 SAR",
+      "description": "Complete solution for large businesses & organizations with multiple needs.",
+      "features": [
+        "Advanced marketing automation & campaigns",
+        "Rental apps (Taxi, Food delivery, etc.)",
+        "Real estate management system",
+        "Business solutions: HR, Finance, Inventory, Stock management",
+        "Accounting & ERP / CRM integration",
+        "Reporting & Analytics dashboards for insights",
+        "Cloud security & backup solutions",
+        "Dedicated support & custom integrations",
+        "Mobile & tablet optimized design"
+      ]
+    }
+  },
+  "sections": {
+    "hero": "Home",
+    "services": "Services",
+    "about": "About",
+    "portfolio": "Work",
+    "faq": "Questions",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "footer": "Legal"
+  },
+  "sectionNotes": {
+    "about": "Who we are",
+    "services": "What we build",
+    "portfolio": "Selected work",
+    "pricing": "What it costs",
+    "faq": "Answered plainly",
+    "contact": "Start here"
+  }
+}

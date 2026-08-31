@@ -1,0 +1,106 @@
+/* ===========================================================================
+   05 QUESTIONS — the transcript.
+
+   A two-column transcript, NOT a row list and NOT an accordion. Question on
+   the reading side, answer opposite, sharing a row.
+
+   This distinction is load-bearing. docs/CHARTER.md flags services / faq /
+   pricing as three sections that will start to rhyme the moment they converge
+   on a shared ruled-row component, and names it as a thing to watch for. So:
+   services is a hoverable full-width row with a code and an arrow, pricing is
+   three unequal columns, and this is a paired transcript with no interaction
+   at all. Same hairlines, three different objects.
+
+   NO ACCORDION. Thirteen answers that are each two sentences long are cheaper
+   to read than to operate, and collapsing them would hide the section's actual
+   substance behind thirteen clicks.
+
+   NOTE: no grid line NAME in this file — CSS Modules hash custom idents.
+   1 = rail, 2 = c1, k+1 = c<k>, 14 = edge.
+   =========================================================================== */
+
+.section {
+  scroll-margin-block-start: 46px;
+  padding-block-end: clamp(56px, 7vw, 96px);
+}
+
+.bar {
+  grid-column: 1 / 14;
+}
+
+.head {
+  grid-column: 2 / 9;
+  padding-block: clamp(40px, 5vw, 76px) clamp(24px, 3vw, 40px);
+  padding-inline-end: var(--gap);
+}
+
+.title {
+  font-size: var(--text-8);
+  text-wrap: balance;
+}
+
+/* A derived count, not a decoration: it is the only place the reader learns
+   how long the section is before committing to it. */
+.count {
+  margin-block-start: 14px;
+  color: var(--ink-4);
+}
+
+.transcript {
+  grid-column: 2 / 14;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  column-gap: clamp(20px, 3vw, 52px);
+  border-block-start: 1px solid var(--ink);
+}
+
+.exchange {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
+  border-block-end: 1px solid var(--rule);
+  padding-block: clamp(18px, 2vw, 26px);
+}
+
+.q {
+  grid-column: 1;
+  max-inline-size: 30ch;
+  color: var(--ink);
+}
+
+.a {
+  grid-column: 2;
+  /* A <dd> carries a UA margin-inline-start that would double the column gap. */
+  margin-inline-start: 0;
+  max-inline-size: 62ch;
+  color: var(--ink-3);
+}
+
+@media (width < 61.25rem) {
+  .head {
+    grid-column: 2 / 14;
+    padding-inline-end: 0;
+  }
+
+  .transcript {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .q,
+  .a {
+    grid-column: 1;
+  }
+
+  /* Stacked, the pairing has to be re-established by something other than
+     alignment, so the answer hangs off an accent rule. */
+  .a {
+    margin-block-start: 10px;
+    border-inline-start: 2px solid var(--mark);
+    padding-inline-start: 14px;
+  }
+}
+
+:global(html:lang(ar)) .a {
+  font-size: var(--text-4);
+}

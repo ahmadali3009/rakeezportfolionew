@@ -1,0 +1,201 @@
+/* ===========================================================================
+   04 PRICING — the schedule of rates.
+
+   THREE COLUMNS OF UNEQUAL WIDTH, and one of them inverted to solid ink.
+
+   Width encodes scope: 3fr / 4fr / 5fr against real feature counts of 7 / 7 / 9,
+   so the silhouette tells you the shape of the offer before you read a word.
+   That also keeps this section distinct from About's cell lattice directly
+   above, which is three EQUAL columns — same count, opposite rhythm.
+
+   GROUND: this section used to carry a full-bleed inverted band. It no longer
+   does. The document now spends its ground changes on contact (full-bleed
+   brand yellow) and the footer (dark band); a third one here would leave the
+   accent section with nothing left to land against. The inverted column is the
+   smaller, sharper version of the same gesture.
+
+   NOTE: no grid line NAME in this file — CSS Modules hash custom idents.
+   1 = rail, 2 = c1, k+1 = c<k>, 14 = edge.
+   =========================================================================== */
+
+.section {
+  scroll-margin-block-start: 46px;
+  padding-block-end: clamp(56px, 7vw, 96px);
+}
+
+.bar {
+  grid-column: 1 / 14;
+}
+
+.head {
+  grid-column: 1 / 14;
+  display: grid;
+  grid-template-columns: subgrid;
+  border-block-end: 1px solid var(--rule);
+}
+
+.title {
+  grid-column: 2 / 9;
+  padding-block: clamp(40px, 5vw, 76px) clamp(24px, 3vw, 40px);
+  padding-inline-end: var(--gap);
+  font-size: var(--text-8);
+  text-wrap: balance;
+}
+
+.intro {
+  grid-column: 9 / 14;
+  align-self: end;
+  padding-block-end: clamp(24px, 3vw, 40px);
+  padding-inline-start: var(--gap);
+  max-inline-size: 40ch;
+  color: var(--ink-3);
+}
+
+/* --- the table ----------------------------------------------------------- */
+
+.table {
+  grid-column: 2 / 14;
+  display: grid;
+  grid-template-columns: 3fr 4fr 5fr;
+  margin-block-start: clamp(40px, 5vw, 68px);
+  border-block-start: 1px solid var(--ink);
+}
+
+.tier {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.4vw, 34px);
+}
+
+.tier + .tier {
+  border-inline-start: 1px solid var(--rule);
+}
+
+/* The recommended tier, inverted. Exactly one tier may carry this — see
+   data/pricing.ts. The inversion IS the recommendation; there is no badge, no
+   ribbon, no "most popular" pill, and no scale transform. */
+.marked {
+  background: var(--ink);
+  color: var(--paper);
+  border-inline-start-color: var(--ink);
+}
+
+.marked + .tier {
+  border-inline-start-color: var(--ink);
+}
+
+.name {
+  color: inherit;
+}
+
+.marked .name {
+  color: var(--mark);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  margin-block-start: 14px;
+  font-size: var(--text-6);
+}
+
+/* The currency drops to label scale so the figure carries the line. */
+.currency {
+  color: var(--ink-4);
+}
+
+.marked .currency {
+  color: color-mix(in srgb, var(--paper) 62%, transparent);
+}
+
+.blurb {
+  margin-block-start: 14px;
+  color: var(--ink-3);
+}
+
+.marked .blurb {
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+}
+
+.features {
+  margin-block-start: 22px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.marked .features {
+  border-block-start-color: color-mix(in srgb, var(--paper) 26%, transparent);
+}
+
+/* No checkmark, no bullet, no icon. A ruled row is the list. */
+.feature {
+  border-block-end: 1px solid var(--rule);
+  padding-block: 10px;
+}
+
+.marked .feature {
+  border-block-end-color: color-mix(in srgb, var(--paper) 18%, transparent);
+}
+
+/* --- the one call to action ---------------------------------------------- */
+
+.cta {
+  grid-column: 2 / 7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  margin-block-start: clamp(32px, 3.6vw, 52px);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 16px 24px;
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease);
+}
+
+.cta:hover {
+  background: var(--mark);
+  color: var(--mark-fg);
+}
+
+/* --- collapse ------------------------------------------------------------ */
+
+@media (width < 61.25rem) {
+  .title,
+  .intro,
+  .cta {
+    grid-column: 2 / 14;
+  }
+
+  .title {
+    padding-inline-end: 0;
+  }
+
+  .intro {
+    padding-inline-start: 0;
+    padding-block-end: 24px;
+  }
+
+  .table {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Stacked, the divider has to rotate onto the block axis or the tiers run
+     together with nothing between them. */
+  .tier + .tier {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .marked + .tier {
+    border-block-start-color: var(--ink);
+  }
+}
+
+/* Arabic sets smaller at the same px and needs real leading. */
+:global(html:lang(ar)) .blurb,
+:global(html:lang(ar)) .intro,
+:global(html:lang(ar)) .feature {
+  font-size: var(--text-4);
+}

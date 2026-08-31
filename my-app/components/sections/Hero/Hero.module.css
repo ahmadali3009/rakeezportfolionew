@@ -1,0 +1,375 @@
+/* ===========================================================================
+   HERO — the title page.
+
+   GEOMETRY: two rows and a spacer. The headline hangs from the top, all the
+   slack collects in the middle, and the closing strip pins to the fold. That
+   vertical split IS the section and no other section repeats it.
+
+   WHAT IS DELIBERATELY ABSENT: there is no eyebrow bar, no imprint strip, no
+   badge, no scroll cue, no gradient and no illustration. The first pass put a
+   row of mono document codes above the headline; it pushed the type down,
+   competed with it, and had no counterpart in the reference. The codes live in
+   the footer, which is where a colophon belongs.
+
+   NOTE: no grid line NAME in this file — CSS Modules hash custom idents.
+   1 = rail, 2 = c1, k+1 = c<k>, 14 = edge.
+   =========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: clip;
+  /* svh, not vh: on mobile Safari vh is the UNCOLLAPSED viewport, so the
+     closing strip sits under the address bar until the user scrolls. */
+  min-block-size: calc(100svh - 46px);
+  grid-template-rows: auto 1fr auto;
+  border-block-end: 1px solid var(--rule);
+}
+
+/* --- the ground ---------------------------------------------------------- */
+
+/* An absolutely positioned child resolves `inset: 0` against its containing
+   block's PADDING box, which here is the whole sheet including its edge
+   gutter — so this is already full-bleed and needs no margin cancellation. */
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* COLOUR IS STEERED, NOT REMOVED. The earlier passes ran grayscale(1) on the
+   grounds that any colour here becomes a second accent competing with --mark.
+   That was half right: the danger was never colour, it was the WRONG colour.
+   This photograph's untouched sky carries a cool blue that appears nowhere in
+   the palette, and at .38 it would have read as a hue the system does not own.
+
+   So each filter chain desaturates, then tints what is left back toward warm
+   and lifts it — landing the whole frame inside the amber family the logo
+   already occupies. The result is a hero that has colour without introducing a
+   colour. Order is load-bearing: CSS applies these left to right, and putting
+   sepia() before grayscale() would tint and then flatten the tint away.
+
+   The original colour left standing is what keeps this from reading as a flat
+   duotone — sky and glass still separate slightly, which is the difference
+   between a photograph and a swatch. How MUCH is left differs per theme, for
+   reasons measured out on the .media block below.
+
+   .38 and contrast 1.24 — a deliberate, client-directed move PAST the "texture,
+   not subject" reading the first passes were tuned for. The skyline is now
+   legible as a skyline rather than a suggestion of one, and that is the brief.
+   Anyone tempted to pull it back toward .22 for restraint should raise it as a
+   design question first, not treat it as drift to be corrected.
+
+   What makes it survivable is that the levers moved together. Opacity alone, on
+   a soft upscale, just enlarged a smear. contrast() adds the edge definition
+   that lets a photograph read at all this far back, and the asset itself is
+   pre-scaled and sharpened (see the note on the Image in index.tsx).
+
+   MEASURED, not eyeballed: the darkest ground anywhere in the headline band is
+   rgb(199), which is 11.0:1 against --ink (dark mode's brightest is rgb(46),
+   11.5:1 against its --ink). The floor is 4.5 and the type is display-sized, so
+   there is real headroom left — the limit here is compositional, not
+   accessibility.
+
+   OBJECT-POSITION is the whole reason this frame was chosen. The asset is
+   1.91:1, so at every desktop ratio up to that it covers with NO vertical crop
+   and the empty top third sits behind the headline on its own. 30% only starts
+   to do work past that — on ultrawide, where it keeps the sky under the type
+   instead of pulling the towers up into it. */
+
+/* THE TWO THEMES GET DIFFERENT FILTERS, and this is the one place on the site
+   where that is not laziness about inverting a palette but the opposite.
+
+   The same warm tint that reads clearly on dark vanishes on light, and the
+   measurement says why: chroma (max RGB channel minus min) of the composited
+   ground against the chroma of the bare ground behind it.
+
+       dark    image 6.6  vs paper 3   -> 2.2x, reads as colour
+       light   image 12.9 vs paper 8   -> 1.6x, reads as paper
+
+   --paper is #faf8f2, which is ALREADY a warm cream sitting at very nearly the
+   hue the tint pushes toward. On near-black, warm separates; on warm paper,
+   warm is the ground. Matching the 2.2x ratio is not enough either, because a
+   ratio ignores that the two hues coincide — light has to overshoot before the
+   eye reads "gold" rather than "slightly deeper paper".
+
+   Hence the split below: light runs roughly double the chroma of dark. Verified
+   after the fact that this does NOT let the sky's blue back in — 100% of
+   composited pixels still land in the 20-70deg warm band, because sepia()
+   collapses hue hard enough that even grayscale(0.4) cannot reintroduce a
+   second accent. That was the whole reason for desaturating in the first place,
+   and it still holds.
+
+   Both values live as custom properties so each theme block stays one line per
+   axis instead of restating a four-function filter chain three times. */
+.media {
+  --hero-filter: grayscale(0.5) sepia(0.68) saturate(2.8) contrast(1.24);
+  --hero-opacity: 0.38;
+}
+
+.mediaImg {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: var(--hero-filter);
+  opacity: var(--hero-opacity);
+}
+
+:global([data-theme="dark"]) .media {
+  --hero-filter: grayscale(0.85) sepia(0.42) saturate(1.35) contrast(1.24);
+  --hero-opacity: 0.24;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme])) .media {
+    --hero-filter: grayscale(0.85) sepia(0.42) saturate(1.35) contrast(1.24);
+    --hero-opacity: 0.24;
+  }
+}
+
+/* Fades the image into the page ground so the section has no visible bottom
+   seam. Built from --paper, so it inverts with the theme for free. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--paper) 44%, transparent) 0%,
+    color-mix(in srgb, var(--paper) 68%, transparent) 48%,
+    var(--paper) 100%
+  );
+}
+
+/* The type sits above the ground. Without this the grid children paint in DOM
+   order underneath the absolutely positioned media. */
+.headline,
+.strip {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- row 1: the headline ------------------------------------------------- */
+
+.headline {
+  grid-row: 1;
+  grid-column: 1 / 14;
+  align-self: start;
+  padding-block-start: clamp(56px, 11vh, 168px);
+
+  /* Fitted to the copy, not inherited from --text-7 — the generic display step
+     is tuned for a much shorter string and would overflow here.
+
+     STEPPED BACK from the 12vw/800 first pass over four passes, deliberately
+     and by eye each time: 12 -> 10.6 -> 9.4vw, 800 -> 700 -> 650 -> 600. The
+     original setting ran the headline into both trims and left the photograph
+     with nothing to do. This one still makes the type the loudest thing on the
+     screen, but it shares the frame. The line stops well short of the end trim
+     now, and that gap is intentional — do not "fix" it by pushing the size back
+     up to reach the edge. */
+  font-size: clamp(2.25rem, 9.4vw, 8.6rem);
+
+  /* Overrides .display's 800. Archivo is variable (font-weight: 100 900), so
+     every value on the way down was a real instance rather than a synthesised
+     one — the reason the intermediate 650 was available at all.
+
+     600 is where it settled: heavy enough to still read as the display voice
+     against the .apparatus labels, light enough that the counters open up at
+     this size instead of filling in. Below ~550 Archivo stops reading as
+     display type here and starts reading as large body copy. */
+  font-weight: 600;
+
+  /* LEADING, and this is the one token the hero overrides rather than uses.
+     .display sets line-height to 0.86 site-wide — lines nearly stacking is the
+     whole tension of the display voice, and every section heading keeps it.
+
+     The hero cannot, now that it sets three lines. At 0.86 the three ran
+     together into a single block of texture with no air anywhere in it; the
+     ascenders of one line sat inside the descenders of the last. 1.05 is the
+     smallest value that reads as three separate lines rather than a paragraph,
+     which is why it is not 1.2 — this is still display type, not copy.
+
+     LATIN ONLY. Arabic re-asserts its own leading below; do not let this value
+     leak into it. */
+  line-height: 1.05;
+}
+
+/* Arabic is four short words and stacks its marks vertically; it takes the
+   locale's own display step and its relaxed leading.
+
+   600, mirroring the Latin step down from 800. Plex Arabic ships as STATIC
+   weights, so this only renders because lib/fonts.ts lists "600" — with
+   font-synthesis:none, an unlisted weight falls back to the system sans and
+   looks merely a bit off rather than broken.
+
+   Latin has now come down to 600 as well, so the two happen to COINCIDE — but
+   for different reasons, and the rule stays because that coincidence is not
+   stable. Latin picked 600 by eye off a continuous axis; Arabic is pinned there
+   by the loaded ladder, which is 400/500/600/700 with no rung between 500 and
+   600. If Latin is trimmed again, Arabic cannot follow by the same increment:
+   its only step down is a full 100, which would leave the Arabic hero visibly
+   lighter than the English rather than a shade lighter. Arabic also has no
+   uppercase to carry the display voice, so weight is doing more work here than
+   in Latin. Check lib/fonts.ts before changing this. */
+:global(html:lang(ar)) .headline {
+  font-size: var(--t-display);
+  font-weight: 600;
+
+  /* Re-asserted, NOT inherited. The Latin line-height above is an unlayered
+     rule on the same class, so it outranks the 1.18 that :root:lang(ar) sets
+     on --lh-display and would silently crush the joined letterforms this face
+     depends on. Arabic wants MORE leading than Latin here, not less — it has
+     no uppercase, its marks stack vertically, and 1.18 is what keeps the
+     diacritics of one line clear of the line above. */
+  line-height: var(--lh-display);
+}
+
+.line {
+  display: block;
+  /* Base state is VISIBLE. The keyframe starts at 0 and the element ends at 1,
+     so if the animation never runs the line still renders. Never invert this
+     by putting `opacity: 0` on the class itself. */
+  opacity: 1;
+  animation: hero-rise 560ms var(--ease) both;
+  animation-delay: calc(var(--i) * 110ms);
+}
+
+/* THE ACCENT WORD, in the brand yellow — via --amber, NOT --mark, and the
+   difference is the whole point of having two tokens.
+
+   --mark (#fcc817) is the literal logo yellow. Sampled against the real hero
+   ground under this line, it measures:
+
+       light   1.47:1     dark   12.14:1
+
+   The floor for display-sized text is 3:1. On dark the logo yellow is superb;
+   on light paper it is barely a tint of the background, and setting the word in
+   it would not read as styled, it would read as broken. That is exactly why
+   globals.css calls --mark "fill only" and keeps --amber for accent TEXT.
+
+   --amber is theme-aware and resolves to:
+
+       light   #856600    5.08:1
+       dark    #fcc817   12.14:1   <- the literal logo yellow, unchanged
+
+   So in dark mode this IS the logo colour, pixel for pixel. In light mode it is
+   the same hue carried to a legible depth — a deep gold rather than a bright
+   one. Do not "correct" this to --mark to make the two themes match; they
+   already match in the only place the brand yellow can legally be text.
+
+   (For the record: the raster logo's core yellow samples as #ffc90e against the
+   token's #fcc817. They contrast-measure at 1.45:1 and 1.47:1 respectively and
+   are visually indistinguishable. --mark stays the single source of truth —
+   a second yellow in the palette would be worse than a 1% hue difference.) */
+.accent {
+  color: var(--amber);
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+/* --- row 3: the closing strip -------------------------------------------- */
+
+/* Six and six, divided by one hairline, with the strip's own rule spanning the
+   full trim above it. */
+.strip {
+  grid-row: 3;
+  grid-column: 1 / 14;
+  display: grid;
+  grid-template-columns: subgrid;
+  border-block-start: 1px solid var(--rule);
+}
+
+.lede {
+  grid-column: 2 / 8;
+  max-inline-size: 44ch;
+  padding-block: clamp(20px, 2.4vw, 34px);
+  padding-inline-end: var(--gap);
+  color: var(--ink-2);
+}
+
+.actions {
+  grid-column: 8 / 14;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  padding-block: clamp(20px, 2.4vw, 34px);
+  padding-inline-start: var(--gap);
+  border-inline-start: 1px solid var(--rule);
+}
+
+@media (width < 61.25rem) {
+  .lede,
+  .actions {
+    grid-column: 2 / 14;
+  }
+
+  .lede {
+    padding-inline-end: 0;
+    padding-block-end: 18px;
+  }
+
+  .actions {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--rule);
+    padding-inline-start: 0;
+  }
+}
+
+/* --- the two links ------------------------------------------------------- */
+
+/* A filled rectangle. Zero radius, no shadow — the fill IS the affordance.
+   On hover it becomes the brand yellow with near-black on it, which is the
+   only place above the fold the accent appears. */
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 17px 26px;
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease);
+}
+
+.primary:hover {
+  background: var(--mark);
+  color: var(--mark-fg);
+}
+
+.arrow {
+  transition: transform 200ms var(--ease);
+}
+
+.primary:hover .arrow {
+  /* There is no logical translate. Under RTL the arrow glyph is mirrored by
+     bidi, so it has to travel the other way to still move toward the reading
+     edge — hence the pair. */
+  transform: translateX(3px);
+}
+
+:global(html[dir="rtl"]) .primary:hover .arrow {
+  transform: translateX(-3px);
+}
+
+.secondary {
+  color: var(--ink-2);
+  transition: color 200ms var(--ease);
+}
+
+.secondary:hover {
+  color: var(--ink);
+}
+
+/* Arabic sets smaller at the same px and needs real leading. */
+:global(html:lang(ar)) .lede {
+  font-size: var(--text-5);
+}

@@ -1,0 +1,268 @@
+/* ===========================================================================
+   01 ABOUT — positioning, evidence, and the record.
+
+   Four blocks, four different shapes, so the longest section on the site never
+   repeats itself: an asymmetric statement split, a figure line hung on one
+   rule, a hairline cell grid, and a year strip.
+
+   ABSORBS the former `features` section. Six reasons-to-choose-us are not a
+   sequence, so the cells carry NO 01/02/03 markers — the design skill bans
+   numbered markers on unordered content by name. Numbers appear on this page
+   only in the six eyebrow bars and on the years below, which are a real
+   sequence and are numbered by the year itself.
+
+   NOTE: no grid line NAME in this file — CSS Modules hash custom idents.
+   1 = rail, 2 = c1, k+1 = c<k>, 14 = edge.
+   =========================================================================== */
+
+.section {
+  scroll-margin-block-start: 46px;
+  padding-block-end: clamp(56px, 7vw, 96px);
+}
+
+.bar {
+  grid-column: 1 / 14;
+}
+
+/* --- the statement: 7 / 5 ------------------------------------------------ */
+
+.statement {
+  grid-column: 1 / 14;
+  display: grid;
+  grid-template-columns: subgrid;
+  border-block-end: 1px solid var(--rule);
+}
+
+.headline {
+  grid-column: 2 / 9;
+  padding-block: clamp(40px, 5vw, 76px) clamp(28px, 3vw, 44px);
+  padding-inline-end: var(--gap);
+  font-size: var(--text-8);
+  text-wrap: balance;
+}
+
+.aside {
+  grid-column: 9 / 14;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-block: clamp(40px, 5vw, 76px) clamp(28px, 3vw, 44px);
+  padding-inline-start: var(--gap);
+  border-inline-start: 1px solid var(--rule);
+}
+
+.blurb {
+  max-inline-size: 46ch;
+  color: var(--ink-2);
+}
+
+/* A run-in sidehead: the label set inline in the same paragraph as its text.
+   Deliberately not three cards and not three icons. */
+.credo {
+  color: var(--ink-2);
+}
+
+.credoHead {
+  color: var(--ink);
+}
+
+/* --- the figure line ----------------------------------------------------- */
+
+/* One rule. Figures sit ON it, labels hang BENEATH it. No vertical dividers,
+   no cap rule above, no boxes — the shape is deliberately unlike the cell
+   grid directly below it. */
+.figures {
+  grid-column: 2 / 14;
+  display: grid;
+  grid-template-columns: var(--figure-tracks);
+  padding-block-start: clamp(30px, 3.4vw, 52px);
+}
+
+.figurePair {
+  display: contents;
+}
+
+.figureValue {
+  grid-row: 1;
+  border-block-end: 1px solid var(--ink);
+  padding-block-end: 8px;
+  padding-inline-end: clamp(12px, 2vw, 26px);
+  font-size: var(--text-8);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.figureLabel {
+  grid-row: 2;
+  padding-block-start: 10px;
+  padding-inline-end: clamp(12px, 2vw, 26px);
+  color: var(--ink-4);
+}
+
+/* --- the cell grid (was `features`) -------------------------------------- */
+
+.whyHead {
+  grid-column: 2 / 14;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: clamp(48px, 6vw, 84px) 20px;
+}
+
+/* The gap IS the rule. A 1px gap over a --rule ground with opaque cells on top
+   draws a perfect hairline lattice with no borders to double up at the seams. */
+.why {
+  grid-column: 1 / 14;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border-block: 1px solid var(--rule);
+}
+
+.cell {
+  background: var(--paper);
+  padding: clamp(20px, 2.4vw, 34px);
+}
+
+.cellTitle {
+  color: var(--ink);
+}
+
+.cellBody {
+  margin-block-start: 12px;
+  max-inline-size: 38ch;
+  color: var(--ink-3);
+}
+
+/* The overflow slip — three more, named but not described. */
+.also {
+  grid-column: 2 / 14;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding-block-start: 22px;
+  color: var(--ink-4);
+}
+
+.alsoTick {
+  inline-size: 1px;
+  block-size: 10px;
+  flex: none;
+  background: var(--mark);
+}
+
+/* --- the record ---------------------------------------------------------- */
+
+.journeyHead {
+  grid-column: 2 / 14;
+  padding-block: clamp(48px, 6vw, 84px) 20px;
+}
+
+.journey {
+  grid-column: 2 / 14;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block-start: 1px solid var(--rule);
+}
+
+.annal {
+  padding-block: 24px;
+  padding-inline-end: var(--gap);
+}
+
+.annal + .annal {
+  border-inline-start: 1px solid var(--rule);
+  padding-inline-start: var(--gap);
+}
+
+/* The year is the marker. A real sequence, numbered by the thing that
+   actually orders it — and the 2021 -> 2023 gap stays visible rather than
+   being smoothed into 01 / 02 / 03 / 04. */
+.year {
+  display: block;
+  color: var(--amber);
+  font-size: var(--text-6);
+}
+
+.annalTitle {
+  display: block;
+  margin-block-start: 10px;
+  color: var(--ink);
+}
+
+.annalBody {
+  margin-block-start: 8px;
+  color: var(--ink-3);
+}
+
+/* --- collapse ------------------------------------------------------------ */
+
+@media (width < 61.25rem) {
+  .headline,
+  .aside {
+    grid-column: 2 / 14;
+  }
+
+  .headline {
+    padding-inline-end: 0;
+    padding-block-end: 20px;
+  }
+
+  .aside {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--rule);
+    padding-inline-start: 0;
+    padding-block-start: 24px;
+  }
+
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 26px;
+  }
+
+  /* `display: contents` cannot carry a row, so at two columns each pair has to
+     become a real box or the figures and labels interleave wrongly. */
+  .figurePair {
+    display: block;
+  }
+
+  .figureValue,
+  .figureLabel {
+    grid-row: auto;
+  }
+
+  .why {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .annal + .annal {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--rule);
+    padding-inline-start: 0;
+  }
+}
+
+@media (width >= 40rem) and (width < 61.25rem) {
+  .why {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Arabic sets smaller at the same px and needs real leading. */
+:global(html:lang(ar)) .blurb,
+:global(html:lang(ar)) .credo,
+:global(html:lang(ar)) .cellBody,
+:global(html:lang(ar)) .annalBody {
+  font-size: var(--text-4);
+}

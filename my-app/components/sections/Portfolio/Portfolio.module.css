@@ -1,0 +1,208 @@
+/* ===========================================================================
+   03 WORK — the gathering of plates.
+
+   ASYMMETRIC, and that is the whole point. Six plates, six different column
+   spans, six different aspect ratios, three different vertical offsets. No two
+   are the same size or shape. This is the one section on the page that is not
+   built from equal parts, which is exactly why it can sit between two that are
+   (services above is seven identical rows, pricing below is three columns).
+
+   ABSORBS the former `clients` section: the seven client marks now run as the
+   marquee band immediately above this section rather than as a section of
+   their own, which is all they ever needed.
+
+   NO FILTER TABS. Six projects do not need filtering, and the tabs were the
+   section's only client-side state. Removing them removes a "use client"
+   boundary, a useState, and an IntersectionObserver.
+
+   NOTE: no grid line NAME in this file — CSS Modules hash custom idents.
+   1 = rail, 2 = c1, k+1 = c<k>, 14 = edge.
+   =========================================================================== */
+
+.section {
+  scroll-margin-block-start: 46px;
+  padding-block-end: clamp(56px, 7vw, 96px);
+}
+
+.bar {
+  grid-column: 1 / 14;
+}
+
+.head {
+  grid-column: 1 / 14;
+  display: grid;
+  grid-template-columns: subgrid;
+  border-block-end: 1px solid var(--rule);
+}
+
+.title {
+  grid-column: 2 / 9;
+  padding-block: clamp(40px, 5vw, 76px) clamp(24px, 3vw, 40px);
+  padding-inline-end: var(--gap);
+  font-size: var(--text-8);
+  text-wrap: balance;
+}
+
+.intro {
+  grid-column: 9 / 14;
+  align-self: end;
+  padding-block-end: clamp(24px, 3vw, 40px);
+  padding-inline-start: var(--gap);
+  max-inline-size: 40ch;
+  color: var(--ink-3);
+}
+
+/* --- the plates ---------------------------------------------------------- */
+
+.plates {
+  grid-column: 1 / 14;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  row-gap: clamp(48px, 6vw, 84px);
+  margin-block-start: clamp(44px, 5vw, 72px);
+}
+
+.plate {
+  display: block;
+}
+
+/* Six slots. Spans and ratios are authored individually — a loop with one
+   shared ratio would make this a card grid, which is the thing being avoided. */
+.p1 { grid-column: 2 / 9;  --ratio: 16 / 10; }
+.p2 { grid-column: 10 / 14; --ratio: 4 / 5;  margin-block-start: clamp(0px, 7vw, 104px); }
+.p3 { grid-column: 2 / 7;  --ratio: 3 / 2; }
+.p4 { grid-column: 8 / 14; --ratio: 21 / 9; margin-block-start: clamp(0px, 3vw, 48px); }
+.p5 { grid-column: 3 / 8;  --ratio: 1 / 1;  margin-block-start: clamp(0px, 4vw, 60px); }
+.p6 { grid-column: 9 / 13; --ratio: 4 / 3; }
+
+.frame {
+  aspect-ratio: var(--ratio);
+  border: 1px solid var(--rule);
+  background: var(--field);
+  overflow: clip;
+}
+
+.img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  /* Inked, not tinted. Never brightness(0) or a mask — see the design brief. */
+  filter: grayscale(1) contrast(1.04);
+  transition: filter 300ms var(--ease);
+}
+
+.plate:hover .img {
+  filter: grayscale(0) contrast(1);
+}
+
+/* A record with no image is not a broken image. It gets a drawn mark: one rule
+   with a short accent stroke on it, centred in the frame. */
+.ruled {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 100%;
+}
+
+.ruledMark {
+  inline-size: 46px;
+  block-size: 2px;
+  background: var(--mark);
+}
+
+/* --- the caption --------------------------------------------------------- */
+
+.caption {
+  margin-block-start: 14px;
+  max-inline-size: 46ch;
+}
+
+.kind {
+  color: var(--ink-4);
+}
+
+.name {
+  display: block;
+  margin-block-start: 8px;
+  font-size: var(--text-6);
+  transition: color 200ms var(--ease);
+}
+
+.plate:hover .name,
+.plate:focus-visible .name {
+  color: var(--amber);
+}
+
+.desc {
+  margin-block-start: 10px;
+  color: var(--ink-3);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-block-start: 12px;
+  color: var(--ink-4);
+}
+
+.stackTick {
+  inline-size: 1px;
+  block-size: 9px;
+  flex: none;
+  background: var(--rule);
+}
+
+/* --- the foot ------------------------------------------------------------ */
+
+.foot {
+  grid-column: 2 / 14;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-block-start: clamp(44px, 5vw, 72px);
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: 22px;
+}
+
+/* --- collapse ------------------------------------------------------------ */
+
+@media (width < 61.25rem) {
+  .title,
+  .intro {
+    grid-column: 2 / 14;
+  }
+
+  .title {
+    padding-inline-end: 0;
+  }
+
+  .intro {
+    padding-inline-start: 0;
+    padding-block-end: 24px;
+  }
+
+  /* Every offset and every span collapses. The asymmetry is a wide-viewport
+     device; at one column it would only read as inconsistent padding. */
+  .p1,
+  .p2,
+  .p3,
+  .p4,
+  .p5,
+  .p6 {
+    grid-column: 2 / 14;
+    margin-block-start: 0;
+  }
+
+  .p2 { --ratio: 4 / 3; }
+  .p4 { --ratio: 16 / 9; }
+}
+
+:global(html:lang(ar)) .desc,
+:global(html:lang(ar)) .intro {
+  font-size: var(--text-4);
+}

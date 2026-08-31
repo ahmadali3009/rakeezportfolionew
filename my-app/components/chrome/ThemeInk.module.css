@@ -1,0 +1,53 @@
+/* ===========================================================================
+   THE INK IN USE — the colophon's statement of which ink this copy is set in.
+
+   This moved out of the running head. The header's fore-edge was carrying four
+   controls at 9.5px across two rows inside a 46px strip, which made a stored
+   preference the most visually complex object in the chrome. A colophon names
+   the face, the stock and the ink; this is the ink, and it now prints in deck
+   C of the footer — the deck that is dimensionally the mirror of the running
+   head's strip, so the control leaves the head and arrives at the foot on the
+   same line of type.
+
+   Sizes and colours are declarations here rather than utilities. cn() runs
+   tailwind-merge, which reads `text-1` and `text-ink-4` as one group and drops
+   the first — verified against tailwind-merge 3.6. Anything that must survive
+   that merge cannot be a utility.
+   =========================================================================== */
+
+/* The plain ink tokens are correct on BOTH grounds and must stay that way.
+
+   This prints on the colophon's inverted band, where Footer.module.css's
+   `.band` has already remapped --ink, --ink-4 and --rule onto the --band-* set
+   for its whole subtree. So `var(--ink-4)` here resolves to --band-3 inside the
+   footer and to the paper value anywhere else, with nothing in this file
+   knowing which ground it is on. Naming --band-3 directly would hard-code the
+   one place the control currently happens to live. */
+.ink {
+  /* Deliberately a 1px hairline. The running head's current-item marker is a
+     2px amber tick, and two current-states in one document have to read as two
+     different objects. */
+  border-block-end: 1px solid transparent;
+  padding-block-end: 2px;
+  font-size: var(--text-1);
+  color: var(--ink-4);
+  transition: color 200ms var(--ease);
+}
+
+.ink:hover {
+  color: var(--ink-2);
+}
+
+/* The current mode changes the INK as well as drawing the rule — a border is
+   never the sole carrier of a state. `aria-pressed` carries it for anyone who
+   sees neither. */
+.inkOn {
+  color: var(--ink);
+  border-block-end-color: var(--ink);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
