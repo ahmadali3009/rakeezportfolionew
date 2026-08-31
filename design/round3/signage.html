@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rakeez Solutions — Signage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;600;700&family=Barlow:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RAKEEZ SOLUTIONS — TERRITORY: THE SIGNAGE SYSTEM
+   A wayfinding programme. Levels 00–04, sign types A–F.
+   ============================================================ */
+
+/* ---- 1. TOKENS ------------------------------------------- */
+:root{
+  --display:'Antonio','Oswald','Arial Narrow',Haettenschweiler,sans-serif;
+  --text:'Barlow','Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  --ar:'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;
+
+  /* warm concrete neutrals — never pure grey */
+  --ground:#EDEAE3;
+  --panel:#F7F5EF;
+  --ink:#16140F;
+  --ink-2:#4C463C;
+  --ink-3:#63594B;
+  --hair:#CFC8BA;
+  --amber:#F59E0B;          /* strokes, fills, on-dark text */
+  --amber-ink:#8F5205;      /* 4.5:1 amber for text on light */
+
+  /* the inverted band always opposes the page */
+  --inv-ground:#16140F;
+  --inv-panel:#211E18;
+  --inv-ink:#F4F0E7;
+  --inv-ink-2:#A79E8D;
+  --inv-hair:#3A342B;
+  --inv-amber:#F59E0B;
+
+  --wrap:1380px;
+  --gut:clamp(20px,5vw,72px);
+  --rule:2px;
+}
+[data-theme="dark"]{
+  --ground:#131110;
+  --panel:#1C1917;
+  --ink:#F2EDE4;
+  --ink-2:#B3AA99;
+  --ink-3:#9C9182;
+  --hair:#332E27;
+  --amber:#F59E0B;
+  --amber-ink:#F0A81E;
+
+  --inv-ground:#EDEAE3;
+  --inv-panel:#F7F5EF;
+  --inv-ink:#16140F;
+  --inv-ink-2:#4C463C;
+  --inv-hair:#CFC8BA;
+  --inv-amber:#8F5205;
+}
+
+/* ---- 2. RESET -------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--text);
+  font-size:17px;
+  line-height:1.55;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .25s linear,color .25s linear;
+}
+h1,h2,h3,p,dl,dd,figure,ol,ul{margin:0}
+ol,ul{list-style:none;padding:0}
+dd{margin-inline-start:0}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0}
+svg{display:block}
+:focus-visible{outline:3px solid var(--amber-ink);outline-offset:3px;border-radius:1px}
+.inv :focus-visible{outline-color:var(--inv-amber)}
+::selection{background:var(--amber);color:#16140F}
+
+/* ---- 3. PRIMITIVES --------------------------------------- */
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+
+.display{
+  font-family:var(--display);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:-.005em;
+  line-height:.84;
+  font-feature-settings:"tnum";
+}
+.tag{
+  font-family:var(--text);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  line-height:1.4;
+}
+.inv .tag{color:var(--inv-ink-2)}
+.figs{font-variant-numeric:tabular-nums;letter-spacing:.08em;font-weight:600}
+.num{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+.skip{
+  position:absolute;inset-block-start:-100px;inset-inline-start:0;z-index:99;
+  background:var(--ink);color:var(--ground);padding:12px 18px;font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.skip:focus{inset-block-start:0}
+
+/* section shell */
+.sec{padding-block:clamp(64px,10vw,132px);position:relative;scroll-margin-block-start:66px}
+.plate-row{
+  display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;
+  justify-content:space-between;
+  padding-block-end:14px;
+  border-block-end:var(--rule) solid var(--ink);
+}
+.inv .plate-row{border-block-end-color:var(--inv-ink)}
+.plate-row .tag .figs{color:var(--ink)}
+.inv .plate-row .tag .figs{color:var(--inv-ink)}
+
+/* arrows */
+.arw{inline-size:1em;block-size:1em;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:square}
+[dir="rtl"] .arw{scale:-1 1}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--amber);color:#16140F;
+  font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  padding:15px 22px;text-decoration:none;
+  border:var(--rule) solid #16140F;
+}
+.btn .arw{stroke-width:2.6;font-size:15px}
+.btn:hover{background:#16140F;color:var(--amber);border-color:#16140F}
+[data-theme="dark"] .btn:hover{background:#F4F0E7;color:#16140F}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:12px;
+  font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  padding:15px 4px;text-decoration:none;
+  border-block-end:var(--rule) solid var(--ink);
+}
+.btn-ghost:hover{color:var(--amber-ink);border-block-end-color:var(--amber)}
+.btn-ghost .arw{font-size:15px}
+
+/* ---- 4. FASCIA (header) ---------------------------------- */
+.fascia{
+  position:sticky;inset-block-start:0;z-index:40;
+  background:var(--ground);
+  border-block-end:var(--rule) solid var(--ink);
+}
+.fascia-in{
+  max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut);
+  block-size:60px;display:flex;align-items:center;gap:clamp(14px,3vw,46px);
+}
+.mark{display:flex;align-items:center;gap:9px;text-decoration:none;flex:0 0 auto}
+.mark-glyph{inline-size:15px;block-size:15px;fill:currentColor}
+.mark-word{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.06em;text-transform:uppercase}
+.nav{display:flex;align-items:center;flex-wrap:nowrap;gap:clamp(11px,2vw,26px);margin-inline-start:auto;min-inline-size:0;flex:0 1 auto}
+.nav a{
+  display:flex;align-items:baseline;gap:7px;text-decoration:none;
+  font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-2);padding-block:6px;white-space:nowrap;
+}
+.nav a .figs{font-size:10px;color:var(--ink-3)}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--ink)}
+.nav a[aria-current="true"] .figs{color:var(--amber-ink)}
+.tools{display:flex;align-items:center;gap:7px;flex:0 0 auto;margin-inline-start:clamp(8px,2vw,20px)}
+.tool{
+  border:1px solid var(--hair);padding:6px 10px;white-space:nowrap;
+  font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-2);cursor:pointer;line-height:1.6;
+}
+.tool:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ---- 5. LIFT INDICATOR (fixed level readout) ------------- */
+.lift{
+  position:fixed;inset-block:0;inset-inline-end:clamp(10px,1.6vw,26px);z-index:30;
+  display:flex;align-items:center;pointer-events:none;
+}
+.lift ol{display:flex;flex-direction:column;gap:16px}
+.lift a{
+  pointer-events:auto;display:flex;align-items:center;gap:9px;
+  text-decoration:none;justify-content:flex-end;
+}
+.lift .figs{font-size:10px;color:var(--ink-3)}
+.lift .tick{display:block;block-size:2px;inline-size:16px;background:var(--hair);transition:inline-size .3s ease,background-color .3s ease}
+.lift a:hover .tick{background:var(--ink-3);inline-size:26px}
+.lift a[aria-current="true"] .figs{color:var(--ink)}
+.lift a[aria-current="true"] .tick{inline-size:34px;background:var(--amber)}
+
+/* ---- 6. L00 — IDENTIFICATION ----------------------------- */
+.hero{
+  min-block-size:calc(100svh - 60px);
+  display:flex;flex-direction:column;
+  padding-block:clamp(28px,5vw,54px) clamp(48px,7vw,86px);
+}
+.hero .wrap{display:flex;flex-direction:column;flex:1}
+.hero-facts{
+  display:flex;flex-wrap:wrap;gap:6px 26px;margin-block-start:14px;
+}
+.hero-gap{flex:1;min-block-size:clamp(40px,9vh,120px)}
+.hero-word{
+  font-size:clamp(58px,17.4vw,252px);
+  line-height:.82;
+  display:block;
+  margin-inline-start:-.02em;
+}
+.hero-word .ln{display:block;clip-path:inset(0 0 0 0)}
+.hero-word .ln-2{color:var(--ink-2)}
+.hero-sub{
+  margin-block-start:clamp(18px,2.6vw,30px);
+  padding-block-start:14px;
+  border-block-start:var(--rule) solid var(--ink);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,54px);
+}
+@media (min-width:900px){
+  .hero-sub{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}
+}
+.hero-sub .lead{
+  font-size:clamp(15px,1.15vw,17px);color:var(--ink-2);max-inline-size:52ch;
+  margin-block-start:10px;
+}
+.hero-tagline{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.5vw,34px);text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+@media (min-width:900px){.hero-cta{justify-content:flex-end}}
+
+/* ---- 7. L01 — DIRECTORY (full-bleed inverted band) ------- */
+.inv{background:var(--inv-ground);color:var(--inv-ink)}
+.dir-head{
+  display:grid;gap:clamp(18px,3vw,40px);
+  padding-block:clamp(30px,4vw,52px) clamp(26px,3.4vw,44px);
+}
+@media (min-width:900px){
+  .dir-head{grid-template-columns:minmax(0,6fr) minmax(0,6fr);align-items:end}
+}
+.dir-h2{font-size:clamp(34px,5.2vw,78px);line-height:.86}
+.dir-desc{font-size:clamp(15px,1.15vw,17px);color:var(--inv-ink-2);max-inline-size:46ch}
+
+.entry{border-block-start:1px solid var(--inv-hair)}
+.entry:first-of-type{border-block-start:var(--rule) solid var(--inv-ink)}
+.entry:last-of-type{border-block-end:var(--rule) solid var(--inv-ink)}
+.entry-h{font-weight:inherit;font-size:inherit}
+.entry-btn{
+  inline-size:100%;display:flex;align-items:center;gap:clamp(12px,2vw,30px);
+  padding-block:clamp(16px,2.2vw,26px);cursor:pointer;text-align:start;
+}
+.entry-code{font-size:12px;color:var(--inv-ink-2);flex:0 0 auto;min-inline-size:44px}
+.entry-name{
+  font-size:clamp(30px,6.2vw,86px);
+  line-height:.9;flex:0 1 auto;
+  transition:color .2s linear;
+}
+.leader{
+  flex:1 1 auto;min-inline-size:24px;
+  border-block-end:2px dotted var(--inv-ink-2);
+  opacity:.5;margin-block-end:.42em;
+}
+.entry-unit{font-size:11px;color:var(--inv-ink-2);letter-spacing:.16em;flex:0 0 auto}
+.entry-arrow{flex:0 0 auto;font-size:clamp(20px,2.6vw,32px);color:var(--inv-ink-2);transition:color .2s linear,rotate .3s ease}
+.entry-btn:hover .entry-name{color:var(--inv-amber)}
+.entry-btn:hover .entry-arrow{color:var(--inv-amber)}
+.entry[data-open="true"] .entry-code{color:var(--inv-amber)}
+.entry[data-open="true"] .entry-arrow{rotate:90deg;color:var(--inv-ink)}
+[dir="rtl"] .entry[data-open="true"] .entry-arrow{rotate:-90deg}
+.entry-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.2,.75,.2,1)}
+.entry[data-open="true"] .entry-panel{grid-template-rows:1fr}
+.entry-panel-in{overflow:hidden;visibility:hidden;transition:visibility 0s linear .42s}
+.entry[data-open="true"] .entry-panel-in{visibility:visible;transition:visibility 0s linear 0s}
+.entry-panel p{
+  font-size:clamp(15px,1.3vw,19px);line-height:1.6;color:var(--inv-ink-2);
+  max-inline-size:58ch;padding-block:0 clamp(22px,3vw,38px);
+  padding-inline-start:clamp(0px,6vw,74px);
+}
+.dir-foot{
+  display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;
+  padding-block:clamp(26px,3.6vw,46px) 0;
+}
+.dir-foot p{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(18px,2.2vw,30px);line-height:1.1;max-inline-size:24ch}
+.inv .btn-ghost{border-block-end-color:var(--inv-ink)}
+.inv .btn-ghost:hover{color:var(--inv-amber);border-block-end-color:var(--inv-amber)}
+
+/* ---- 8. L02 — INFORMATION -------------------------------- */
+.about-grid{
+  display:grid;gap:clamp(24px,4vw,60px);
+  padding-block:clamp(34px,5vw,72px) clamp(34px,5vw,64px);
+}
+@media (min-width:900px){
+  .about-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}
+}
+.about-h2{font-size:clamp(30px,4.6vw,68px);line-height:.9;max-inline-size:14ch}
+.about-p{font-size:clamp(15px,1.15vw,17px);color:var(--ink-2);max-inline-size:48ch}
+@media (min-width:900px){.about-p{padding-block-start:8px}}
+
+.readout{
+  border:var(--rule) solid var(--ink);background:var(--panel);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+}
+@media (min-width:820px){.readout{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cell{padding:clamp(18px,2.4vw,30px);border-block-start:1px solid var(--hair);border-inline-start:1px solid var(--hair)}
+.cell:nth-child(-n+2){border-block-start:0}
+.cell:nth-child(2n+1){border-inline-start:0}
+@media (min-width:820px){
+  .cell{border-block-start:0}
+  .cell:nth-child(2n+1){border-inline-start:1px solid var(--hair)}
+  .cell:first-child{border-inline-start:0}
+}
+.cell .num{display:block;font-size:clamp(46px,6.6vw,104px);line-height:.82}
+.cell .tag{display:block;margin-block-start:12px;max-inline-size:16ch}
+.cell:last-child .num{color:var(--amber-ink)}
+
+/* ---- 9. L03 — DIRECTIONAL -------------------------------- */
+.l3{background:var(--panel);border-block:var(--rule) solid var(--ink)}
+.gantry{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  padding-block:clamp(30px,4.6vw,66px) clamp(24px,3vw,40px);
+}
+.gantry-t{grid-area:1/1;align-self:end;z-index:1}
+.gantry-t .display{font-size:clamp(52px,13.2vw,196px);line-height:.82}
+.gantry-t .tag{display:block;margin-block-start:clamp(22px,2.6vw,34px);max-inline-size:34ch;color:var(--ink-2);letter-spacing:.1em}
+.ghost{
+  grid-area:1/1;justify-self:end;align-self:start;
+  font-family:var(--display);font-weight:700;font-size:clamp(120px,25vw,368px);
+  line-height:.74;letter-spacing:-.02em;color:transparent;
+  -webkit-text-stroke:2px var(--hair);
+  pointer-events:none;user-select:none;
+}
+.blades{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding-block-end:clamp(6px,2vw,18px)}
+.blade{
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--ink);color:var(--ground);
+  padding-inline:20px 42px;min-block-size:54px;text-decoration:none;
+  clip-path:polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%);
+  transition:background-color .18s linear,color .18s linear;
+}
+[dir="rtl"] .blade{clip-path:polygon(24px 0, 100% 0, 100% 100%, 24px 100%, 0 50%)}
+.blade:nth-child(2){margin-inline-start:clamp(0px,2.4vw,30px)}
+.blade:nth-child(3){margin-inline-start:clamp(0px,4.8vw,60px)}
+.blade:nth-child(4){margin-inline-start:clamp(0px,7.2vw,90px)}
+.blade .arw{font-size:17px}
+.blade-name{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(15px,1.5vw,21px);letter-spacing:.03em;line-height:1}
+.blade .figs{font-size:10px;opacity:.72}
+.blade:hover{background:var(--amber);color:#16140F}
+.blade:hover .figs{opacity:.85}
+
+/* ---- 10. L04 — ROOM PLATE -------------------------------- */
+.doorplate{
+  margin-block-start:clamp(30px,4.6vw,64px);
+  border:3px solid var(--ink);background:var(--panel);
+  padding:clamp(22px,3.6vw,54px);
+}
+.door-head{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start;justify-content:space-between}
+.door-head .display{font-size:clamp(38px,7.4vw,104px);line-height:.84}
+.door-no{
+  font-family:var(--display);font-weight:700;font-size:clamp(40px,6vw,86px);
+  line-height:.8;color:var(--amber-ink);
+}
+.specs{
+  margin-block-start:clamp(26px,3.4vw,46px);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px;
+  border-block-start:var(--rule) solid var(--ink);padding-block-start:clamp(20px,2.6vw,32px);
+}
+@media (min-width:680px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){.specs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.specs dt{margin-block-end:5px}
+.specs dd{font-size:clamp(16px,1.35vw,20px);font-weight:500;line-height:1.35}
+.specs a{text-decoration:none;border-block-end:1px solid var(--hair)}
+.specs a:hover{color:var(--amber-ink);border-block-end-color:var(--amber)}
+.spec-mail dd{font-size:clamp(19px,2.1vw,28px);font-weight:600}
+.door-cta{margin-block-start:clamp(24px,3vw,38px);display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+
+/* ---- 11. STATUTORY PLATE (footer) ------------------------ */
+.statutory{border-block-start:3px solid var(--ink);padding-block:clamp(28px,3.4vw,44px) clamp(24px,3vw,38px)}
+.stat-top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:baseline;justify-content:space-between}
+.stat-top .mark-word{font-size:24px}
+.reg{
+  margin-block-start:clamp(20px,2.6vw,32px);padding-block-start:16px;
+  border-block-start:1px solid var(--hair);
+  display:flex;flex-wrap:wrap;gap:10px 30px;
+}
+.reg .tag{color:var(--ink-2)}
+.reg .tag b{font-weight:600;color:var(--ink);letter-spacing:.1em}
+.copy{margin-block-start:18px;color:var(--ink-3)}
+
+/* ---- 12. RTL / ARABIC ------------------------------------ */
+[dir="rtl"] body,[lang="ar"] body{font-family:var(--ar)}
+[dir="rtl"] .tag,[dir="rtl"] .nav a,[dir="rtl"] .tool,
+[dir="rtl"] .btn,[dir="rtl"] .btn-ghost,[dir="rtl"] .entry-unit,
+[dir="rtl"] .blade-name,[dir="rtl"] .display,[dir="rtl"] .hero-tagline,
+[dir="rtl"] .dir-foot p,[dir="rtl"] .mark-word{
+  letter-spacing:0;text-transform:none;font-style:normal;
+}
+[dir="rtl"] .display,[dir="rtl"] .hero-tagline,[dir="rtl"] .dir-foot p,
+[dir="rtl"] .blade-name,[dir="rtl"] .mark-word{font-family:var(--ar);font-weight:800}
+[dir="rtl"] .figs,[dir="rtl"] .num,[dir="rtl"] .ghost,[dir="rtl"] .door-no,[dir="rtl"] .cell .num{
+  font-family:var(--display);font-weight:700;letter-spacing:.04em;
+}
+[dir="rtl"] .display{line-height:1.14}
+[dir="rtl"] .hero-word{font-size:clamp(44px,12.6vw,178px);line-height:1.1}
+[dir="rtl"] .dir-h2{font-size:clamp(28px,4.2vw,60px);line-height:1.16}
+[dir="rtl"] .entry-name{font-size:clamp(22px,4.2vw,58px);line-height:1.2}
+[dir="rtl"] .about-h2{font-size:clamp(24px,3.6vw,50px);line-height:1.2}
+[dir="rtl"] .gantry-t .display{font-size:clamp(42px,10vw,150px);line-height:1.02}
+[dir="rtl"] .door-head .display{font-size:clamp(30px,5.4vw,76px);line-height:1.06}
+[dir="rtl"] .cell .num,[dir="rtl"] .door-no{line-height:.9}
+[dir="rtl"] .hero-tagline{line-height:1.5}
+[dir="rtl"] .dir-foot p{line-height:1.55}
+[dir="rtl"] .blade-name{line-height:1.6}
+[dir="rtl"] .btn,[dir="rtl"] .btn-ghost{font-size:13px;line-height:1.5}
+[dir="rtl"] .nav a{font-size:13px}
+[dir="rtl"] .tool{font-size:11px}
+[dir="rtl"] .hero-word .ln-1{color:var(--ink-2)}
+[dir="rtl"] .hero-word .ln-2{color:var(--ink)}
+[dir="rtl"] .leader{margin-block-end:.6em}
+[dir="rtl"] p,[dir="rtl"] .specs dd,[dir="rtl"] .hero-sub .lead,[dir="rtl"] .dir-desc,[dir="rtl"] .about-p{line-height:1.85}
+[dir="rtl"] .tag{font-size:12px;line-height:1.7}
+[dir="rtl"] .entry-code,[dir="rtl"] .entry-unit,[dir="rtl"] .lift .figs{letter-spacing:.04em}
+
+/* ---- 13. MOTION ------------------------------------------ */
+@keyframes raise{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.js .hero-word .ln{animation:raise .82s cubic-bezier(.2,.8,.25,1) both}
+.js .hero-word .ln-2{animation-delay:.11s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-delay:.001ms !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* ---- 14. SMALL SCREENS ----------------------------------- */
+@media (max-width:1439px){.lift{display:none}}
+@media (max-width:1023px){
+  .nav-label{display:none}
+  .nav{gap:clamp(12px,2vw,22px)}
+  .nav a{gap:0}
+  .nav a .figs{font-size:11px;color:var(--ink-2)}
+}
+@media (max-width:760px){
+  .entry-unit,.leader{display:none}
+  .blade:nth-child(n){margin-inline-start:0}
+  .blade{padding-inline:16px 34px}
+  .entry-btn{gap:14px}
+  .entry-panel p{padding-inline-start:0}
+  .hero{min-block-size:auto;padding-block-end:56px}
+}
+@media (max-width:480px){
+  .fascia-in{gap:9px}
+  .mark-glyph{inline-size:13px;block-size:13px}
+  .mark-word{font-size:16px;letter-spacing:.03em}
+  .nav{gap:10px}
+  .nav a .figs{font-size:10px}
+  .tool{padding:5px 7px;letter-spacing:.06em;font-size:9px}
+  .tools{margin-inline-start:8px}
+}
+/* nothing may push the page wider than the viewport
+   (.wrap/.fascia-in are excluded: their max-width IS the 1380px cap) */
+.entry-btn,.doorplate,.readout{max-inline-size:100%}
+</style>
+</head>
+<body class="js">
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="arw-ne" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></symbol>
+  <symbol id="arw-e" viewBox="0 0 24 24"><path d="M3 12h16M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<a class="skip" href="#l0" data-i18n="ui.skip">Skip to content</a>
+
+<!-- ============ FASCIA ============ -->
+<header class="fascia">
+  <div class="fascia-in">
+    <a class="mark" href="#l0">
+      <svg class="mark-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="1" width="16" height="3"/><rect x="0" y="6.5" width="11" height="3"/><rect x="0" y="12" width="6" height="3"/></svg>
+      <span class="mark-word" data-i18n="brand.short">Rakeez</span>
+    </a>
+    <nav class="nav" aria-label="Levels" id="nav">
+      <a href="#l0" data-nav="l0"><span class="figs">00</span><span class="nav-label" data-i18n="nav.home">Home</span></a>
+      <a href="#l1" data-nav="l1"><span class="figs">01</span><span class="nav-label" data-i18n="nav.services">Services</span></a>
+      <a href="#l2" data-nav="l2"><span class="figs">02</span><span class="nav-label" data-i18n="nav.about">About</span></a>
+      <a href="#l3" data-nav="l3"><span class="figs">03</span><span class="nav-label" data-i18n="nav.portfolio">Portfolio</span></a>
+      <a href="#l4" data-nav="l4"><span class="figs">04</span><span class="nav-label" data-i18n="nav.contact">Contact</span></a>
+    </nav>
+    <div class="tools">
+      <button class="tool" id="langBtn" type="button" lang="ar">عربي</button>
+      <button class="tool" id="themeBtn" type="button"><span id="themeLabel">Dark</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LIFT INDICATOR ============ -->
+<nav class="lift" aria-label="Level indicator">
+  <ol>
+    <li><a href="#l0" data-lift="l0"><span class="figs">00</span><i class="tick"></i></a></li>
+    <li><a href="#l1" data-lift="l1"><span class="figs">01</span><i class="tick"></i></a></li>
+    <li><a href="#l2" data-lift="l2"><span class="figs">02</span><i class="tick"></i></a></li>
+    <li><a href="#l3" data-lift="l3"><span class="figs">03</span><i class="tick"></i></a></li>
+    <li><a href="#l4" data-lift="l4"><span class="figs">04</span><i class="tick"></i></a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============ L00 · SIGN TYPE A — IDENTIFICATION ============ -->
+<section class="sec hero" id="l0" aria-labelledby="h-l0">
+  <div class="wrap">
+    <div class="plate-row">
+      <span class="tag"><span class="figs">L00</span> · <span data-i18n="lv.home">Home</span></span>
+      <span class="tag" data-i18n="type.a">Sign type A · Identification</span>
+    </div>
+    <div class="hero-facts">
+      <span class="tag" data-i18n="fact.city">Riyadh, Saudi Arabia</span>
+      <span class="tag"><span data-i18n="fact.days">Sat–Thu</span> <bdi dir="ltr">9AM–5PM</bdi></span>
+      <span class="tag"><span data-i18n="lbl.cr">CR</span> <bdi dir="ltr">7051048473</bdi></span>
+    </div>
+
+    <div class="hero-gap"></div>
+
+    <h1 class="display hero-word" id="h-l0">
+      <span class="ln ln-1" data-i18n="hero.title.a">Rakeez</span>
+      <span class="ln ln-2" data-i18n="hero.title.b">Solutions</span>
+    </h1>
+
+    <div class="hero-sub">
+      <div>
+        <p class="hero-tagline" data-i18n="hero.subtitle">Your Partner in Digital Excellence</p>
+        <p class="lead" data-i18n="hero.description">We transform ideas into powerful digital solutions. Professional website development and custom software services tailored to your business needs.</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="#l4"><span data-i18n="hero.cta.primary">Get Started</span><svg class="arw" aria-hidden="true"><use href="#arw-ne"/></svg></a>
+        <a class="btn-ghost" href="#l3"><span data-i18n="hero.cta.secondary">View Our Work</span><svg class="arw" aria-hidden="true"><use href="#arw-e"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ L01 · SIGN TYPE B — DIRECTORY ============ -->
+<section class="sec inv" id="l1" aria-labelledby="h-l1">
+  <div class="wrap">
+    <div class="plate-row">
+      <span class="tag"><span class="figs">L01</span> · <span data-i18n="lv.services">Services</span></span>
+      <span class="tag" data-i18n="type.b">Sign type B · Directory</span>
+    </div>
+
+    <div class="dir-head">
+      <h2 class="display dir-h2" id="h-l1" data-i18n="services.subtitle">Digital Solutions</h2>
+      <p class="dir-desc" data-i18n="services.description">We offer end-to-end digital services to help your business thrive in the modern world</p>
+    </div>
+
+    <div class="entries" id="entries">
+      <div class="entry" data-open="true">
+        <h3 class="entry-h">
+          <button class="entry-btn" type="button" aria-expanded="true" aria-controls="p-101">
+            <span class="entry-code figs">1.01</span>
+            <span class="entry-name display" data-i18n="svc.web.t">Website Development</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="entry-unit figs"><bdi dir="ltr">WEB</bdi></span>
+            <svg class="arw entry-arrow" aria-hidden="true"><use href="#arw-ne"/></svg>
+          </button>
+        </h3>
+        <div class="entry-panel" id="p-101"><div class="entry-panel-in">
+          <p data-i18n="svc.web.d">Modern, responsive websites built with cutting-edge technologies to establish your online presence.</p>
+        </div></div>
+      </div>
+
+      <div class="entry">
+        <h3 class="entry-h">
+          <button class="entry-btn" type="button" aria-expanded="false" aria-controls="p-102">
+            <span class="entry-code figs">1.02</span>
+            <span class="entry-name display" data-i18n="svc.soft.t">Software Development</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="entry-unit figs"><bdi dir="ltr">SFT</bdi></span>
+            <svg class="arw entry-arrow" aria-hidden="true"><use href="#arw-ne"/></svg>
+          </button>
+        </h3>
+        <div class="entry-panel" id="p-102"><div class="entry-panel-in">
+          <p data-i18n="svc.soft.d">Tailored software solutions designed to streamline operations and boost productivity.</p>
+        </div></div>
+      </div>
+
+      <div class="entry">
+        <h3 class="entry-h">
+          <button class="entry-btn" type="button" aria-expanded="false" aria-controls="p-103">
+            <span class="entry-code figs">1.03</span>
+            <span class="entry-name display" data-i18n="svc.fin.t">Financial Consulting</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="entry-unit figs"><bdi dir="ltr">FIN</bdi></span>
+            <svg class="arw entry-arrow" aria-hidden="true"><use href="#arw-ne"/></svg>
+          </button>
+        </h3>
+        <div class="entry-panel" id="p-103"><div class="entry-panel-in">
+          <p data-i18n="svc.fin.d">Improving Cash Flow: Preparing a Financial Plan for Your Project, Analyzing Your Company's Financial Performance</p>
+        </div></div>
+      </div>
+
+      <div class="entry">
+        <h3 class="entry-h">
+          <button class="entry-btn" type="button" aria-expanded="false" aria-controls="p-104">
+            <span class="entry-code figs">1.04</span>
+            <span class="entry-name display" data-i18n="svc.cloud.t">Cloud Solutions</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="entry-unit figs"><bdi dir="ltr">CLD</bdi></span>
+            <svg class="arw entry-arrow" aria-hidden="true"><use href="#arw-ne"/></svg>
+          </button>
+        </h3>
+        <div class="entry-panel" id="p-104"><div class="entry-panel-in">
+          <p data-i18n="svc.cloud.d">Scalable cloud infrastructure and migration services for modern businesses.</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="dir-foot">
+      <p data-i18n="services.ctaText">Ready to transform your business? Let's discuss your project</p>
+      <a class="btn-ghost" href="#l4"><span data-i18n="hero.cta.primary">Get Started</span><svg class="arw" aria-hidden="true"><use href="#arw-ne"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ L02 · SIGN TYPE C — INFORMATION ============ -->
+<section class="sec" id="l2" aria-labelledby="h-l2">
+  <div class="wrap">
+    <div class="plate-row">
+      <span class="tag"><span class="figs">L02</span> · <span data-i18n="lv.about">About</span></span>
+      <span class="tag" data-i18n="type.c">Sign type C · Information</span>
+    </div>
+
+    <div class="about-grid">
+      <h2 class="display about-h2" id="h-l2" data-i18n="about.subtitle">Building Digital Excellence Since Day One</h2>
+      <p class="about-p" data-i18n="about.description">We are a team of passionate developers, designers, and digital strategists committed to delivering exceptional results. Our mission is to help businesses thrive in the digital age through innovative technology solutions.</p>
+    </div>
+
+    <div class="readout" role="group" aria-labelledby="h-l2">
+      <div class="cell"><span class="num"><bdi dir="ltr">50+</bdi></span><span class="tag" data-i18n="stat.projects">Projects Completed</span></div>
+      <div class="cell"><span class="num"><bdi dir="ltr">50+</bdi></span><span class="tag" data-i18n="stat.clients">Happy Clients</span></div>
+      <div class="cell"><span class="num"><bdi dir="ltr">3+</bdi></span><span class="tag" data-i18n="stat.years">Years of Experience</span></div>
+      <div class="cell"><span class="num"><bdi dir="ltr">100%</bdi></span><span class="tag" data-i18n="stat.satisfaction">Client Satisfaction</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ L03 · SIGN TYPE D — DIRECTIONAL ============ -->
+<section class="sec l3" id="l3" aria-labelledby="h-l3">
+  <div class="wrap">
+    <div class="plate-row">
+      <span class="tag"><span class="figs">L03</span> · <span data-i18n="lv.portfolio">Portfolio</span></span>
+      <span class="tag" data-i18n="type.d">Sign type D · Directional</span>
+    </div>
+
+    <div class="gantry">
+      <span class="ghost" aria-hidden="true">03</span>
+      <div class="gantry-t">
+        <h2 class="display" id="h-l3" data-i18n="portfolio.title">Our Work</h2>
+        <span class="tag" data-i18n="portfolio.subtitle">Discover our latest projects and success stories</span>
+      </div>
+    </div>
+
+    <div class="blades">
+      <a class="blade" href="#l1"><svg class="arw" aria-hidden="true"><use href="#arw-e"/></svg><span class="blade-name" data-i18n="svc.web.t">Website Development</span><span class="figs">1.01</span></a>
+      <a class="blade" href="#l1"><svg class="arw" aria-hidden="true"><use href="#arw-e"/></svg><span class="blade-name" data-i18n="svc.soft.t">Software Development</span><span class="figs">1.02</span></a>
+      <a class="blade" href="#l1"><svg class="arw" aria-hidden="true"><use href="#arw-e"/></svg><span class="blade-name" data-i18n="svc.fin.t">Financial Consulting</span><span class="figs">1.03</span></a>
+      <a class="blade" href="#l1"><svg class="arw" aria-hidden="true"><use href="#arw-e"/></svg><span class="blade-name" data-i18n="svc.cloud.t">Cloud Solutions</span><span class="figs">1.04</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ L04 · SIGN TYPE E — ROOM PLATE ============ -->
+<section class="sec" id="l4" aria-labelledby="h-l4">
+  <div class="wrap">
+    <div class="plate-row">
+      <span class="tag"><span class="figs">L04</span> · <span data-i18n="lv.contact">Contact</span></span>
+      <span class="tag" data-i18n="type.e">Sign type E · Room plate</span>
+    </div>
+
+    <div class="doorplate">
+      <div class="door-head">
+        <h2 class="display" id="h-l4" data-i18n="contact.title">Get In Touch</h2>
+        <span class="door-no" aria-hidden="true">04</span>
+      </div>
+
+      <dl class="specs">
+        <div class="spec-mail">
+          <dt class="tag" data-i18n="lbl.email">Email</dt>
+          <dd><a href="mailto:it@rakeezsolutions.sa"><bdi dir="ltr">it@rakeezsolutions.sa</bdi></a></dd>
+        </div>
+        <div>
+          <dt class="tag" data-i18n="lbl.phone">Phone</dt>
+          <dd><a href="tel:+966536499916"><bdi dir="ltr">+966 53 649 9916</bdi></a></dd>
+        </div>
+        <div>
+          <dt class="tag" data-i18n="lbl.hours">Hours</dt>
+          <dd><span data-i18n="fact.days">Sat–Thu</span> <bdi dir="ltr">9AM–5PM</bdi></dd>
+        </div>
+        <div>
+          <dt class="tag" data-i18n="lbl.address">Address</dt>
+          <dd data-i18n="fact.city">Riyadh, Saudi Arabia</dd>
+        </div>
+        <div>
+          <dt class="tag" data-i18n="lbl.short">Short Address</dt>
+          <dd><bdi dir="ltr">RUQA4308</bdi></dd>
+        </div>
+        <div>
+          <dt class="tag" data-i18n="lbl.vat">VAT</dt>
+          <dd><bdi dir="ltr">314093078100003</bdi></dd>
+        </div>
+      </dl>
+
+      <div class="door-cta">
+        <a class="btn" href="mailto:it@rakeezsolutions.sa"><span data-i18n="hero.cta.primary">Get Started</span><svg class="arw" aria-hidden="true"><use href="#arw-ne"/></svg></a>
+        <a class="btn-ghost" href="tel:+966536499916"><span data-i18n="lbl.phone">Phone</span><svg class="arw" aria-hidden="true"><use href="#arw-e"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ SIGN TYPE F — STATUTORY PLATE ============ -->
+<footer class="statutory">
+  <div class="wrap">
+    <div class="stat-top">
+      <a class="mark" href="#l0">
+        <svg class="mark-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="1" width="16" height="3"/><rect x="0" y="6.5" width="11" height="3"/><rect x="0" y="12" width="6" height="3"/></svg>
+        <span class="mark-word" data-i18n="brand.short">Rakeez</span>
+      </a>
+      <span class="tag" data-i18n="footer.tagline">Your Partner in Digital Excellence</span>
+      <span class="tag" data-i18n="type.f">Sign type F · Statutory</span>
+    </div>
+    <div class="reg">
+      <span class="tag"><span data-i18n="lbl.cr">CR</span> <b><bdi dir="ltr">7051048473</bdi></b></span>
+      <span class="tag"><span data-i18n="lbl.vat">VAT</span> <b><bdi dir="ltr">314093078100003</bdi></b></span>
+      <span class="tag"><span data-i18n="lbl.short">Short Address</span> <b><bdi dir="ltr">RUQA4308</bdi></b></span>
+      <span class="tag" data-i18n="fact.city">Riyadh, Saudi Arabia</span>
+      <span class="tag"><b><bdi dir="ltr">it@rakeezsolutions.sa</bdi></b></span>
+      <span class="tag"><b><bdi dir="ltr">+966 53 649 9916</bdi></b></span>
+    </div>
+    <p class="tag copy"><bdi dir="ltr">© 2026</bdi> <span data-i18n="brand.full">Rakeez Solutions</span> · <span data-i18n="footer.rights">All rights reserved</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- STRINGS ---------- */
+  var AR = {
+    "brand.short":"ركيز",
+    "brand.full":"حلول ركيز",
+    "ui.skip":"تخطَّ إلى المحتوى",
+    "nav.home":"الرئيسية","nav.services":"الخدمات","nav.about":"من نحن",
+    "nav.portfolio":"أعمالنا","nav.contact":"اتصل بنا",
+    "lv.home":"الرئيسية","lv.services":"الخدمات","lv.about":"من نحن",
+    "lv.portfolio":"أعمالنا","lv.contact":"اتصل بنا",
+    "type.a":"لوحة أ · تعريف",
+    "type.b":"لوحة ب · دليل",
+    "type.c":"لوحة ج · معلومات",
+    "type.d":"لوحة د · إرشاد",
+    "type.e":"لوحة هـ · باب",
+    "type.f":"لوحة و · نظامية",
+    "hero.title.a":"حلول","hero.title.b":"ركيز",
+    "hero.subtitle":"شريكك في التميز الرقمي",
+    "hero.description":"نحول الأفكار إلى حلول رقمية قوية. خدمات تطوير مواقع احترافية وحلول برمجية مخصصة تناسب احتياجات عملك.",
+    "hero.cta.primary":"ابدأ الآن",
+    "hero.cta.secondary":"شاهد أعمالنا",
+    "services.subtitle":"الحلول الرقمية",
+    "services.description":"نقدم خدمات رقمية متكاملة لمساعدة عملك على الازدهار في العالم الحديث",
+    "services.ctaText":"هل أنت مستعد لتحويل عملك؟ دعنا نناقش مشروعك",
+    "svc.web.t":"تطوير المواقع",
+    "svc.web.d":"مواقع حديثة ومتجاوبة مبنية بأحدث التقنيات لتأسيس تواجدك الرقمي.",
+    "svc.soft.t":"تطوير البرمجيات",
+    "svc.soft.d":"حلول برمجية مخصصة مصممة لتبسيط العمليات وتعزيز الإنتاجية.",
+    "svc.fin.t":"الاستشارات المالية",
+    "svc.fin.d":"وتحسين التدفق النقدي إعداد خطة مالية لمشروعك، تحليل الأداء المالي لشركتك",
+    "svc.cloud.t":"الحلول السحابية",
+    "svc.cloud.d":"بنية تحتية سحابية قابلة للتطوير وخدمات الترحيل للشركات الحديثة.",
+    "about.subtitle":"نبني التميز الرقمي منذ اليوم الأول",
+    "about.description":"نحن فريق من المطورين والمصممين والاستراتيجيين الرقميين المتحمسين الملتزمين بتقديم نتائج استثنائية. مهمتنا هي مساعدة الشركات على الازدهار في العصر الرقمي من خلال حلول تقنية مبتكرة.",
+    "stat.projects":"مشروع مكتمل","stat.clients":"عميل راضٍ",
+    "stat.years":"سنوات خبرة","stat.satisfaction":"رضا العملاء",
+    "portfolio.title":"أعمالنا",
+    "portfolio.subtitle":"اكتشف أحدث مشاريعنا وقصص نجاحنا",
+    "contact.title":"تواصل معنا",
+    "lbl.email":"البريد الإلكتروني","lbl.phone":"الهاتف","lbl.hours":"ساعات العمل",
+    "lbl.address":"العنوان","lbl.short":"العنوان المختصر","lbl.cr":"السجل التجاري","lbl.vat":"الرقم الضريبي",
+    "fact.city":"الرياض، المملكة العربية السعودية",
+    "fact.days":"السبت – الخميس",
+    "footer.tagline":"شريكك في التميز الرقمي",
+    "footer.rights":"جميع الحقوق محفوظة"
+  };
+
+  var root = document.documentElement;
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var EN = {};
+  nodes.forEach(function(n){ EN[n.getAttribute("data-i18n")] = n.textContent; });
+
+  var THEME_LABEL = { light:{en:"Dark",ar:"داكن"}, dark:{en:"Light",ar:"فاتح"} };
+  var LANG_LABEL  = { en:"عربي", ar:"English" };
+
+  var lang = "en";
+  var theme = "light";
+
+  function setLang(next){
+    lang = next;
+    var dict = (next === "ar") ? AR : EN;
+    nodes.forEach(function(n){
+      var k = n.getAttribute("data-i18n");
+      if (dict[k]) n.textContent = dict[k];
+    });
+    root.setAttribute("lang", next);
+    root.setAttribute("dir", next === "ar" ? "rtl" : "ltr");
+    var lb = document.getElementById("langBtn");
+    lb.textContent = LANG_LABEL[next];
+    lb.setAttribute("lang", next === "ar" ? "en" : "ar");
+    lb.setAttribute("aria-label", next === "ar" ? "Switch language to English" : "تغيير اللغة إلى العربية");
+    document.getElementById("themeLabel").textContent = THEME_LABEL[theme][lang];
+    document.querySelector(".lift").setAttribute("aria-label", next === "ar" ? "مؤشر المستوى" : "Level indicator");
+    document.getElementById("nav").setAttribute("aria-label", next === "ar" ? "المستويات" : "Levels");
+  }
+
+  function setTheme(next){
+    theme = next;
+    root.setAttribute("data-theme", next);
+    document.getElementById("themeLabel").textContent = THEME_LABEL[next][lang];
+    document.getElementById("themeBtn").setAttribute("aria-label",
+      lang === "ar" ? ("التبديل إلى الوضع " + THEME_LABEL[next].ar) : ("Switch to " + THEME_LABEL[next].en + " mode"));
+  }
+
+  document.getElementById("langBtn").addEventListener("click", function(){
+    setLang(lang === "en" ? "ar" : "en");
+  });
+  document.getElementById("themeBtn").addEventListener("click", function(){
+    setTheme(theme === "light" ? "dark" : "light");
+  });
+
+  /* ---------- DIRECTORY: one entry lit at a time ---------- */
+  var entries = Array.prototype.slice.call(document.querySelectorAll("#entries .entry"));
+  entries.forEach(function(entry){
+    var btn = entry.querySelector(".entry-btn");
+    btn.addEventListener("click", function(){
+      var open = entry.getAttribute("data-open") === "true";
+      entries.forEach(function(e){
+        e.setAttribute("data-open","false");
+        e.querySelector(".entry-btn").setAttribute("aria-expanded","false");
+      });
+      if (!open){
+        entry.setAttribute("data-open","true");
+        btn.setAttribute("aria-expanded","true");
+      }
+    });
+  });
+
+  /* ---------- LEVEL READOUT ---------- */
+  var levels = ["l0","l1","l2","l3","l4"];
+  var marks = levels.map(function(id){
+    return {
+      id:id,
+      el:document.getElementById(id),
+      lift:document.querySelector('[data-lift="'+id+'"]'),
+      nav:document.querySelector('[data-nav="'+id+'"]')
+    };
+  });
+  var current = null, ticking = false;
+
+  function readLevel(){
+    ticking = false;
+    var line = window.innerHeight * 0.38;
+    var active = marks[0];
+    marks.forEach(function(m){
+      if (m.el.getBoundingClientRect().top <= line) active = m;
+    });
+    if (active.id === current) return;
+    current = active.id;
+    marks.forEach(function(m){
+      var on = (m.id === current);
+      if (on){ m.lift.setAttribute("aria-current","true"); m.nav.setAttribute("aria-current","true"); }
+      else { m.lift.removeAttribute("aria-current"); m.nav.removeAttribute("aria-current"); }
+    });
+  }
+  function onScroll(){
+    if (!ticking){ ticking = true; window.requestAnimationFrame(readLevel); }
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", onScroll, {passive:true});
+  readLevel();
+
+  setTheme("light");
+  setLang("en");
+})();
+</script>
+</body>
+</html>

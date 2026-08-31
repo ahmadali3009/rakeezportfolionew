@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 189 119" fill="none">
+  <!-- The Rakeez mark, redrawn from the artwork by pixel measurement, not by
+       eye. Strokes use currentColor so the glyph inverts with the theme; the
+       block is the brand yellow, which is theme-independent.
+
+       Two weights: the outlines at 3 and the two ground segments at 4.5, as in
+       the original. Raise both proportionally at chrome size — 3 lands under a
+       pixel at 26px tall and greys out; the running head uses 6 / 9. -->
+  <rect x="43" y="29" width="55" height="90" fill="#fcc817"/>
+  <g stroke="currentColor" stroke-linecap="butt">
+    <g stroke-width="3">
+      <path d="M71.5 0 L71.5 105"/>
+      <path d="M70 1 L113 1"/>
+      <path d="M111.5 0 L111.5 118"/>
+      <path d="M70 105 L152 105"/>
+      <path d="M111 38 L27 76"/>
+      <path d="M26.5 76 L26.5 118"/>
+      <path d="M112 43 L150.5 66.5"/>
+      <path d="M150.5 66 L150.5 105"/>
+    </g>
+    <g stroke-width="4.5">
+      <path d="M0 116 L28 116"/>
+      <path d="M110 116.5 L189 116.5"/>
+    </g>
+  </g>
+</svg>

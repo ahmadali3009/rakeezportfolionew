@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running Head Variants</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
+<style>
+/* ==========================================================================
+   Tokens lifted verbatim from my-app/app/globals.css. If these ever disagree
+   with that stylesheet, the stylesheet is right and this page is stale.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --mark:#fcc817; --mark-fg:#141310;
+  --paper:#faf8f2; --ink:#141310; --ink-2:#534f46; --ink-3:#68645a; --ink-4:#757166;
+  --rule:#dfdacd; --field:#eae6dc; --amber:#856600; --focus:#856600;
+
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Martian Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-label:var(--f-mono);
+
+  --text-1:9.5px; --text-2:11.5px; --text-3:13px; --text-4:15px; --text-5:18px;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#131210; --ink:#efece7; --ink-2:#beb9ac; --ink-3:#948f84; --ink-4:#868074;
+    --rule:#37352f; --field:#272520; --amber:#fcc817; --focus:#fcc817;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#131210; --ink:#efece7; --ink-2:#beb9ac; --ink-3:#948f84; --ink-4:#868074;
+  --rule:#37352f; --field:#272520; --amber:#fcc817; --focus:#fcc817;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--f-body); font-size:var(--text-4); line-height:1.62;
+  font-synthesis:none; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+em{font-style:italic;}
+
+/* --- the two voices ----------------------------------------------------- */
+.display{font-family:var(--f-display);font-weight:800;text-transform:uppercase;
+  letter-spacing:-0.04em;line-height:0.86;font-variation-settings:"wdth" 94;}
+.apparatus{font-family:var(--f-label);letter-spacing:0.12em;text-transform:uppercase;}
+.code{font-family:var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:0;}
+
+/* --- page shell --------------------------------------------------------- */
+.page{max-width:1340px;margin:0 auto;padding:0 clamp(18px,3vw,44px) 110px;}
+
+.masthead{padding:44px 0 26px;border-bottom:1px solid var(--ink);
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;}
+.masthead h1{margin:0;font-size:clamp(32px,6vw,72px);}
+.masthead .sub{margin:18px 0 0;max-width:62ch;color:var(--ink-2);font-size:var(--text-4);}
+.eyebrow{display:flex;align-items:center;gap:0.7em;font-size:var(--text-2);
+  color:var(--amber);margin-bottom:16px;}
+.sep{display:inline-block;inline-size:1px;block-size:9px;background:var(--rule);flex:none;}
+
+.themebox{display:flex;align-items:center;gap:10px;flex:none;padding-bottom:6px;}
+.themebox .lbl{font-size:var(--text-1);color:var(--ink-4);}
+.tbtn{font-family:var(--f-mono);font-size:var(--text-1);color:var(--ink-4);
+  border-bottom:1px solid transparent;padding-bottom:2px;
+  font-variation-settings:"wdth" 80;letter-spacing:0;
+  transition:color 200ms var(--ease);}
+.tbtn:hover{color:var(--ink-2);}
+.tbtn[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink);}
+
+.secbar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin:76px 0 30px;}
+.secbar h2{margin:0;font-size:clamp(22px,3.2vw,38px);}
+.secbar .note{font-size:var(--text-2);color:var(--ink-4);white-space:nowrap;}
+
+/* ==========================================================================
+   THE SHEET — the twelve-column text field with the rail as a thirteenth
+   track. Inside a frame the tracks resolve against the FRAME width (cqw) and
+   not the viewport, so each pane behaves like a browser window of that width.
+   ========================================================================== */
+.frame{
+  container-type:inline-size;
+  --rail:clamp(0px,9cqw,220px);
+  --edge:clamp(16px,3cqw,44px);
+  --gap:24px;
+  background:var(--paper);
+  border:1px solid var(--rule);
+}
+.sheet{
+  inline-size:100%;padding-inline:var(--edge);display:grid;column-gap:var(--gap);
+  grid-template-columns:
+    [rail] var(--rail)
+    [c1] minmax(0,1fr) [c2] minmax(0,1fr) [c3] minmax(0,1fr)
+    [c4] minmax(0,1fr) [c5] minmax(0,1fr) [c6] minmax(0,1fr)
+    [c7] minmax(0,1fr) [c8] minmax(0,1fr) [c9] minmax(0,1fr)
+    [c10] minmax(0,1fr) [c11] minmax(0,1fr) [c12] minmax(0,1fr)
+    [edge];
+}
+@container (width < 61.25rem){
+  .sheet{grid-template-columns:
+    [rail] 0
+    [c1] minmax(0,1fr) [c2] minmax(0,1fr) [c3] minmax(0,1fr)
+    [c4] minmax(0,1fr) [c5] minmax(0,1fr) [c6] minmax(0,1fr)
+    [c7] minmax(0,1fr) [c8] minmax(0,1fr) [c9] minmax(0,1fr)
+    [c10] minmax(0,1fr) [c11] minmax(0,1fr) [c12] minmax(0,1fr)
+    [edge];}
+}
+
+/* ==========================================================================
+   THE BAR — one component, four variants driven by .v1 … .v4 on the frame.
+   ========================================================================== */
+.hb{position:sticky;top:0;z-index:5;height:46px;background:var(--paper);
+  border-bottom:1px solid var(--ink);}
+.hb .sheet{height:100%;align-items:center;}
+
+.hb-mark{grid-column:rail;align-self:center;white-space:nowrap;
+  font-size:var(--text-5);color:var(--ink);
+  display:flex;align-items:center;gap:10px;}
+
+/* ==========================================================================
+   THE MARK — redrawn as clean geometry. Strokes take currentColor so the
+   glyph inverts with the theme; the one filled block stays --mark, which is
+   theme-independent by design and legal on both grounds because it is a
+   shape, never text.
+
+   --sw is the OPTICAL stroke weight in viewBox units. The logo's true
+   proportion is 3, which lands under a pixel at chrome size and greys out, so
+   the header asks for 6 (~1.3px at 26px tall) and large uses drop back to 3.
+   ========================================================================== */
+.mk{display:block;flex:none;}
+.mk path{fill:none;stroke:currentColor;stroke-width:var(--sw,3);
+  stroke-linecap:butt;stroke-linejoin:miter;}
+.hb-mark .mk{--sw:6;height:26px;width:auto;}
+.v4 .hb-mark .mk{--sw:5.5;height:29px;}
+.hb-word{font-size:var(--text-5);letter-spacing:-0.04em;}
+.hb-nav{grid-column:c1/c7;display:flex;align-items:center;gap:28px;}
+.hb-guide{grid-column:c8/c10;align-self:center;white-space:nowrap;
+  font-size:var(--text-1);color:var(--amber);}
+.hb-fore{grid-column:c11/edge;justify-self:end;align-self:center;}
+.hb-menu{grid-column:c9/edge;justify-self:end;align-self:center;
+  font-size:var(--text-2);color:var(--ink);display:none;}
+
+@container (width < 61.25rem){
+  .hb-nav,.hb-guide,.hb-fore{display:none;}
+  .hb-mark{grid-column:c1/c7;}
+  .hb-menu{display:block;}
+}
+
+.hb-link{font-size:var(--text-2);color:var(--ink-3);line-height:1;position:relative;
+  transition:color 200ms var(--ease);}
+.hb-link:hover{color:var(--ink);}
+.hb-link[aria-current]{color:var(--ink);}
+
+/* the guide word, cross-fading on change exactly as GuideWord.tsx does */
+.guidefade{display:flex;align-items:center;gap:0.7em;animation:guide-in 140ms linear both;}
+@keyframes guide-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.guidefade{animation:none}}
+
+/* fore-edge pieces, shared */
+.fe-locale{font-family:var(--f-label);letter-spacing:0.12em;text-transform:uppercase;
+  font-size:var(--text-1);color:var(--ink-3);
+  border-bottom:1px solid var(--rule);padding-bottom:2px;
+  transition:color 200ms var(--ease);}
+.fe-locale:hover{color:var(--ink);}
+/* An endonym, never a flag. 0.12em between joined Arabic letterforms severs
+   the joins, so the tracking goes to zero here — same correction globals.css
+   makes under :lang(ar). */
+.fe-locale:lang(ar){letter-spacing:0;text-transform:none;
+  font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;font-size:var(--text-2);}
+.fe-stack{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.fe-row{display:flex;align-items:center;gap:10px;}
+.fe-modes{display:flex;align-items:center;gap:8px;}
+
+/* --------------------------------------------------------------------------
+   V1 — AS BUILT. 2px amber underline; LIGHT / DARK / SYSTEM spelled out and
+   stacked under the endonym, two rows inside a 46px strip.
+   -------------------------------------------------------------------------- */
+.v1 .hb-link{border-bottom:2px solid transparent;padding-bottom:5px;
+  transition:color 200ms var(--ease),border-color 200ms var(--ease);}
+.v1 .hb-link:hover{border-bottom-color:var(--rule);}
+.v1 .hb-link[aria-current]{border-bottom-color:var(--mark);}
+
+/* --------------------------------------------------------------------------
+   V2 / V3 — THE TICK. A vertical amber stroke leads the current item, so the
+   marker can never be read as a second horizontal rule 10px above the ink one.
+   -------------------------------------------------------------------------- */
+.v2 .hb-link,.v3 .hb-link{display:inline-flex;align-items:center;}
+.v2 .hb-link::before,.v3 .hb-link::before{
+  content:"";inline-size:2px;block-size:11px;margin-inline-end:7px;flex:none;
+  background:transparent;transition:background-color 200ms var(--ease);}
+.v2 .hb-link:hover::before,.v3 .hb-link:hover::before{background:var(--rule);}
+.v2 .hb-link[aria-current]::before,.v3 .hb-link[aria-current]::before{background:var(--mark);}
+
+/* --------------------------------------------------------------------------
+   V3 — THE QUIET STRIP. Theme leaves the header for the colophon. The wordmark
+   stops floating in a rail that grows from 88px to 220px and stands on c1,
+   with a hairline down the rail's inner edge declaring the margin the empty
+   track previously only implied.
+   -------------------------------------------------------------------------- */
+.v3 .hb-mark{grid-column:c1/c3;}
+.v3 .hb-nav{grid-column:c3/c8;}
+.v3 .hb::before{content:"";position:absolute;inset-block:0;z-index:1;
+  inset-inline-start:calc(var(--rail) + var(--edge) - (var(--gap) / 2));
+  inline-size:1px;background:var(--rule);}
+@container (width < 61.25rem){
+  .v3 .hb::before{display:none;}
+  /* `.v3 .hb-mark` outranks the plain `.hb-mark` rule in the collapse block —
+     a container query adds no specificity — so the lockup has to be released
+     here by name or it stays pinned to c1/c3 on a phone. */
+  .v3 .hb-mark{grid-column:c1/c7;}
+}
+
+/* --------------------------------------------------------------------------
+   V4 — THE RULED BAR. 56px, aligned on one baseline rather than four
+   independent optical centres, and the current item carries a full-height
+   amber rule at its fore-edge — a printed section marker, not an underline.
+   -------------------------------------------------------------------------- */
+.v4 .hb{height:56px;overflow:hidden;}
+.v4 .hb .sheet{align-items:baseline;padding-block-start:26px;}
+.v4 .hb-mark,.v4 .hb-guide,.v4 .hb-fore,.v4 .hb-menu{align-self:baseline;}
+.v4 .hb-link::before{
+  content:"";position:absolute;inset-block:-100px;inset-inline-start:-12px;
+  inline-size:2px;background:transparent;transition:background-color 200ms var(--ease);}
+.v4 .hb-link:hover::before{background:var(--rule);}
+.v4 .hb-link[aria-current]::before{background:var(--mark);}
+.v4 .hb-nav{gap:34px;}
+.v4 .seg{display:flex;align-items:stretch;border:1px solid var(--rule);}
+.v4 .seg .tbtn{border:0;padding:3px 7px;}
+.v4 .seg .tbtn + .tbtn{border-inline-start:1px solid var(--rule);}
+.v4 .seg .tbtn[aria-pressed="true"]{background:var(--mark);color:var(--mark-fg);}
+
+/* ==========================================================================
+   PANE — a scrollable mini-viewport, so the bar can be seen doing its job.
+   ========================================================================== */
+.pane{block-size:440px;overflow-y:auto;overflow-x:hidden;position:relative;
+  scrollbar-width:thin;}
+.mock{padding-block:34px 42px;}
+.mock-bar{grid-column:c1/edge;display:flex;align-items:baseline;
+  justify-content:space-between;gap:16px;
+  border-bottom:1px solid var(--rule);padding-bottom:11px;}
+.mock-bar .l{display:flex;align-items:center;gap:0.7em;font-size:var(--text-2);color:var(--amber);}
+.mock-bar .r{font-size:var(--text-2);color:var(--ink-4);}
+.mock-h{grid-column:c1/c9;margin:24px 0 22px;font-size:clamp(28px,4.6cqw,58px);}
+.mock-lines{grid-column:c1/c8;display:flex;flex-direction:column;gap:11px;}
+.mock-lines i{display:block;block-size:1px;background:var(--rule);}
+.mock-lines i:nth-child(4){inline-size:62%;}
+.mock-side{grid-column:c9/edge;display:flex;flex-direction:column;gap:11px;
+  border-top:1px solid var(--rule);padding-top:13px;}
+.mock-side i{display:block;block-size:1px;background:var(--rule);}
+.mock-side i:nth-child(3){inline-size:48%;}
+
+/* compare strip: the four bars adjacent, frozen on the same destination */
+.compare{display:flex;flex-direction:column;gap:26px;}
+.cap{display:flex;align-items:baseline;gap:12px;margin-bottom:9px;flex-wrap:wrap;}
+.cap .n{font-family:var(--f-mono);font-size:var(--text-1);color:var(--ink-4);letter-spacing:0;}
+.cap .t{font-size:var(--text-2);color:var(--ink);}
+
+.variant{margin-top:58px;}
+.variant .hdr{display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:11px;margin-bottom:20px;}
+.variant .hdr h3{margin:0;font-size:clamp(20px,2.8vw,32px);}
+.variant .hdr .n{font-family:var(--f-label);letter-spacing:0.12em;text-transform:uppercase;
+  font-size:var(--text-2);color:var(--ink-4);}
+.variant .why{margin:0 0 16px;max-width:74ch;color:var(--ink-2);font-size:var(--text-4);}
+.variant .cost{margin:0 0 20px;max-width:74ch;color:var(--ink);font-size:var(--text-3);
+  border-inline-start:2px solid var(--mark);padding-inline-start:14px;}
+.hint{margin:13px 0 0;font-size:var(--text-2);color:var(--ink-4);}
+
+/* --- the mark section --------------------------------------------------- */
+.lede{margin:0 0 26px;max-width:78ch;color:var(--ink-2);font-size:var(--text-4);}
+.lede code,.mcap code{font-family:var(--f-mono);font-size:0.84em;background:var(--field);
+  padding:1px 5px;color:var(--ink);letter-spacing:0;}
+.markgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:26px;}
+.mstage{display:flex;align-items:center;justify-content:center;
+  block-size:150px;border:1px solid var(--rule);background:var(--paper);}
+/* The band is whichever ground the page is not standing on — the one place a
+   token has to be named directly, because the point is to show the glyph on
+   the OTHER ground without waiting for a theme switch. */
+.mstage.band{background:var(--band-bg,#131210);border-color:var(--band-rule,#37352f);
+  color:var(--band-fg,#efece7);}
+:root{--band-bg:#131210;--band-fg:#efece7;--band-rule:#37352f;}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--band-bg:#edeae0;--band-fg:#141310;--band-rule:#cbc7ba;}
+}
+:root[data-theme="dark"]{--band-bg:#edeae0;--band-fg:#141310;--band-rule:#cbc7ba;}
+.origimg{block-size:74px;inline-size:auto;}
+.mkbox{display:block;color:currentColor;}
+.mkbox .mk{--sw:4;height:74px;width:auto;}
+.mcap{margin:12px 0 0;font-size:var(--text-3);color:var(--ink-2);}
+.mcap b{color:var(--ink);font-weight:600;}
+
+/* --- lockup options ------------------------------------------------------ */
+.lockups{display:flex;flex-direction:column;gap:22px;}
+.lockrow .lbar{height:46px;background:var(--paper);border:1px solid var(--rule);
+  border-block-end:1px solid var(--ink);display:flex;align-items:center;
+  padding-inline:clamp(16px,3vw,44px);gap:11px;color:var(--ink);}
+.lockrow .lbar .mk{--sw:6;height:26px;width:auto;}
+.lockrow .lbar .w{font-size:var(--text-5);letter-spacing:-0.04em;}
+.lockrow p{margin:9px 0 0;font-size:var(--text-3);color:var(--ink-2);max-width:78ch;}
+.lockrow p b{color:var(--ink);font-weight:600;}
+
+.tablewrap{overflow-x:auto;}
+.ledger{width:100%;border-collapse:collapse;min-width:640px;}
+.ledger th,.ledger td{text-align:start;padding:12px 16px 12px 0;
+  border-bottom:1px solid var(--rule);vertical-align:top;font-size:var(--text-3);}
+.ledger th{font-family:var(--f-label);letter-spacing:0.12em;text-transform:uppercase;
+  font-size:var(--text-1);color:var(--ink-4);font-weight:400;white-space:nowrap;}
+.ledger td:first-child{font-family:var(--f-label);letter-spacing:0.12em;text-transform:uppercase;
+  font-size:var(--text-1);color:var(--ink);white-space:nowrap;padding-inline-end:26px;}
+.ledger .yes{color:var(--amber);}
+.ledger .no{color:var(--ink-4);}
+
+.finding{border-top:1px solid var(--ink);padding-top:16px;margin-top:24px;}
+.finding h4{margin:0 0 8px;font-size:var(--text-4);}
+.finding p{margin:0;color:var(--ink-2);font-size:var(--text-3);max-width:78ch;}
+.finding code{font-family:var(--f-mono);font-size:0.86em;background:var(--field);
+  padding:1px 5px;color:var(--ink);letter-spacing:0;}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="masthead">
+    <div>
+      <div class="eyebrow apparatus"><span class="code">01</span><i class="sep"></i>THE RUNNING HEAD</div>
+      <h1 class="display">Four ways<br>to fix the bar</h1>
+      <p class="sub">Real tokens, both faces, the actual twelve-column sheet, and the real logo &mdash;
+        redrawn as clean geometry so it inverts with the theme. Every pane below is a live
+        mini-viewport: scroll one and watch the nav track the document. There are two decisions here
+        and they are independent &mdash; the lockup, and which of the four bars carries it.</p>
+    </div>
+    <div class="themebox">
+      <span class="lbl apparatus">Ink</span>
+      <button class="tbtn" data-mode="light">LIGHT</button>
+      <button class="tbtn" data-mode="dark">DARK</button>
+      <button class="tbtn" data-mode="system">SYSTEM</button>
+    </div>
+  </div>
+
+  <div class="secbar">
+    <h2 class="display">The mark</h2>
+    <span class="note apparatus">Redrawn, not imported</span>
+  </div>
+
+  <p class="lede">The logo was already sitting in <code>my-app/public/brand/</code>, unused. It is a
+    better fit for this system than anything I would have drawn: hairline strokes, hard corners, one
+    solid amber block as the only filled shape. That is the site's whole grammar in one glyph &mdash;
+    which is where <code>--mark: #fcc817</code> came from in the first place. Neither existing file
+    can go in the chrome, though.</p>
+
+  <div class="markgrid">
+    <div class="mcell">
+      <div class="mstage band"><img class="origimg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAL0AAAB1CAYAAAAbbODpAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAADIhSURBVHhe7Z0HmBzVle/v5JxzUkYRRZRmJI2EckQICUkEe20WE2zjhNeYxbv22vD8DM/Lt16DTVyzxvY+7/MCNphgQNLMdO7WKCBhlFDWSKOJ3TOd+/++c2/d6uqeaSGNGfUMqqPv6HZXV4ep+tWpc88991wGXfqVo0ePory8HNnZ2cjPz0dJSQmysrL4Y9KcnJxLKr1PqnZ7bm4u1+j9Y6n2c6I/q7i4GHl5eUhPT0dhYSF27dqFUCgU/afoEiUseoMuQs6cOQPGGNLS0pCUlITq6mp+EZDSBfBJWlZWxlW+p6KiQtXKykpUVVVdUmkfUu375Hvl+4uKijjwpPRbGxsb+W8PBALRf44uGtGhjyEnT55EQkICh6m2thbNzc04dOgQPv74Y3z00Uc4fPhwhNJrWj1y5Mglle4kf4vSd5jNZkyfPp3/zpSUFOzYsYP/dt3aX1p06GPI6dOnOUxk5detW4fu7m71tWio6Hm0Xg2h33TjjTeqln7nzp3Ru+jSj+jQxxCCnkAiJej9fj/ffjWh/iTxeDwc+sTERP47yafX5ZNFhz6GnDp1SnVv1qxZA5/Px31lCX+8hX6Hy+XCsmXL+G/Uuje6T39p0aGPISdOnOCuDemqVav6gBTtzkTfAaK3R+unIV6vF0uXLuXQp6am4r333oveRZd+RIc+hhw/fpxbelKyptLCB4NBbvWHgpB7Q51s+Tvff//9T+2C+iyLDn0MIfeGLCj5yytXrox+uY/lvtpKQhffwoULuWtDv5OgJ6ELU5fYokMfQyT0ZEFXrFih+vRDRQj83t5eLF68WPXp3333Xf7aUPqdQ1F06GOIhJ6UoJcgSSs7FMTtdqO+vl7tcOvRm8sTHfoYQoNTZD1pRHb9+vXcpyfgh5LroEM/MNGhjyEUvZHuDfn0BNhQEx36gYkOfQxpaWnhnUMCikKWFB6UMlRcHB36gYkOfQyRlp7AJ/eGfHrdvflsiA59DNEmnMnBKYJ+KEVGdOgHJjr0MYRSiyl/njqzFL2RFn6opCGQ6NAPTOIOfQhBrpcUcqGlXs7+lyX0GVL7itFo5CBRGsLy5csRDBLswQFBL3+vaKO/s+/3iz9V/J3qn93nfTr0A5X4Qa/0BQPwIwBfGGTlLMsTr571QJCGGhHi+/v/RvDF50BVzfcocP3ud79BYiJDcmoKlq9cBn/IDW+gJwI87bXYVyW0QfX3ilZoGGL5WPm7Q3RMSH0IwKM8ppeU3xq+CvpAT6nFQ6WTPZQlftAr55lOrl8LPTXqiVdOMG1ToSd4hAUcuAjoVfjkd2g+9I9/fFV0ZJMTsHL1Mg5gEF6lM6vZN+YPEVAL8AX08jv7Qq/cPSKg98CPXg30yv469H+zDAHo/f1Crzm3QCgozrxyztWupNzpSjUCQGUbfbYCHT3dt+8DpKQkceiXLl8Md4AA1Lgb0Z95KZU/XAuu9m9QLwBxDMTb6Pt6Iz+G/pO7hXToByrxg145NwQSYa9avz7QK2dZw8unAT2p1mdWgVc2iNTiBKSkJmDN2hUIhMQF4g2Im476OXRByh92JRr9N2jdFy4ertFvk7+PRId+YDIEoBfgR0AfAX4kVKrbw0VrIa9Ao8DTQiX3OXP6JJIokSuBYf3qVQj4hAtCwIf3i+oXRH+H/PD+WnVfKdE+u/x8IeE7k7hYSXToBybxg145t306apIFDfTiNeU9CvhCJDRX2kZ/RxgqCXDL2XNIYAzJLAFrV66C1y1y6OkClR3SfmG/bIneX3mu/aiIC4BcQOrYktJvCerQD1CGGPQ+sVE56eHXKWKjnH8NqPK9V6ryc+Rnie1hC0obTx5vRSLLQkpiFm5ad4vKpx9euEPka2tcIy2f0RK9g7JT2GpHvY+e0HfRj9LCr1z84liIi02HfmAyZKAX1isSenpMr/kjIjbiaoh875WpwlCfz9FC//HJVrCkbDCWhtWr1sPvVUZkeQ8kfBHGUuXHXkLEd6n7S9H+/VpVdtLur0M/MBlS0Ie00CtUUUPQE2aBoBsIuQB/V4S/e8WiAYsecrvJw6HiwqP2xLkzYEkMLCUBGzauRzBAHUv6HYBX07fwhwCf5rn4vUAwwnWidwrHSHthkVI/2K/82f6AArT2jVEqH5JEQ68PTl2exBV6EjqBYeg9khDVupETQMM0hAzgAnAWCJ2gaR5UqGNgGiI9JVpcoJxK5TX63I8p8wYnz+1HcjZDchrl3ixAoPcs4GsDQkQodTgp1bhX0R4gRANX9PucVJEGAF2YpB0ALirapuhFINQFhGhfJxCgNiiGIujvDVBGpzwI9F39RId06AcscYQ+fHuX0FMnTX1JgZ5eo8tBWMh2eFp3wXf2/wItLwLnf9G/Xvhl323R2voM0PocAq3PwXvhGfhanob33FNwnvwZWo49g9/++rtISmJIT2G4bVM9XKcMQPd+oOMQ0P5XwH8YCB0CcATAR0DwQyB0AAh9IDS4B/DvBnx2wG8F/DbAbwF8ZsBjAnobAa8B8Jvgc+8GQnQxiLsMHwTjdx06HtLtUzrN0szr0A9Y4gu95pZNA1TCr5dXgiBevKaYf99JnN77NE5bH8B54y24aFqBNuMKtJlXot20MqK9aFiOVuPy/lvDSrQ0LMPZppU4ZVqDM5Z1aLGsxwXrRpy1bMZR4z145qebUZHPUJjKsHFhNfb8+WFctD2K9uZ/Rdue/4OL+x5Dx8FH0fkhtT8U+uG/oOPD76P94D+j88N/QsfB76H9wMNoP/BddBx8GB0fPoSOA9/h6jz0HXQfeQitR/8Rp4/+FJ2tBiBEdwXqJFN8XqiAXrH2Wp9Mh37AEn/oFcYJejEyq2ygsX7lgiCfWYQzj+Fs8/dxwbQRLtMMeMyj4DONimj95tHwWkb32R7RmsbAb5kIv20K3I4p6LFNQo95AlzGKeg0zsWZps342T/VoySFoTyZYe0Mho/fvxWthiVw71mBVsNctBvmoMM0W9FZ6DTfgC7LbHSaZqLdMB3dlplcndYZ6LZMh9M8DU7z9XBZpsJpm4aL5sk4Z5mCj60zcch+Cy4c+08gSC6bU7X0aqhWujRSFdGhH5jEB3p+8vpa+gjoud8sIjbUKRS39yNo2/9tdFgXwWOuRsicjZA5V21hyQEseZ/cmgvg3ZkLf1MhvOYieMz58DcVIGgoh888AZ2WtfjVj5ejMp2hmDFsms1wpmEpOowj4N09Er2WYvitpVwD1hL4rSUI2koRspchaCuGz1wAv6kAAXMhghZq8+E35XHlv9eWD581H05LIVrtFTizeymcx58HQmeVPoIYC1AjTfwgRAJPokM/MBlS0Hu5i6OInzq1fjUKwjuQwQ/Qsf8etBmnwmutRtCax6GSLcEUshbyVrs9ugWptRSwlwAO2j8XMGYChjz4jJVoMy7CMz9ciLIMhjzGsK0+BR+/Nx/d1hq4LOXwO8rgtxQiYC3gn+e35HOw+XfQcw53foQGTXlcYcoXasxF0FiAHlsZ2u3L0Xvk14C/g4dwZKqRNiwqROnYxojT69BfnsQHei6R6QAi+i2sGxdu6f0io5GEIhqBfXAe+BLajRPhsVSosEn41NaWJ6yrNbffNmDJBUy5gDkPQWsOAtYswJwBmHPgN5ehzbgAz/1oAUrTGQoSGNbNYTjy9jx0margt1fCZy3kn0UXF+ziYhJ3mjzAWhhWugj6wJ7PLy40ZAONufz7umzL0fPhS4CPIjnUae8PejoQ2s6tDv1AJW7Q94lX90kZFlYtYrAleAjOfffCaZwCv6WSw0ag9W2FGxOrFW6OUG796X1W4SL5TVXoMtTjV48uQGkyQ3EKw/q5DMf+sgg95nHwW8vFe+y5/PNU4CXUpkJh2eWdRVGxD91RCPpcoDEb2JENmKrR2rgErmMvKx3ZIO/D0B2O3+WUWD6P7PgpFBqGXhZ7klWLGxoa+HjDUJrHOxQlLtALzhXANdZeg3f4Vh4ieycvkMNw7rsfLsNUBMyVCsDRGgb60potoJd3CFu24ntXw9m0BC/9aAHKkhnvzK6bx3D87SVwm65DwFLO3xey5/D3yH6C1pWRrg7dcfpAz8HPhv8vCQg1ZMNrKENP81q0H3mRx/B9Abd6twsGwsphD9I4gIjm0Awugn7evHnc0icnJ/MCrkNpDu9QFR36AUIv3p/J7xD8vbYc+O058JNrZQ37+eJCUFwf+j6b2B/NuXz/HkcJThjmoOv0r/igVYh6NgE/QjQ9UXtsgsLCazbxsiSyrB9BL0t1a8uV6NJXdOgHBD1FgOj92cLFseci4BBKINMFELCQu5Qt9uP7iu30updgN2fAt7cIrr1lOG68AS2Hn1JGhkW6A+/TBH0g9rm1D4oENcrn73T6sG//ATzxxBN8Di9BT9aelvXR5ZNFh36A0KsujLUIAXshgrZC4eeTFbemA5YUwJIMmKlNQ9CWyYHvdRSg11EEpykfTmMB/B+MxLGGWXCeeREIUAqES4lUeTn4PJKj9Pm9wRBe+s3/YM2GrSguqVA7sJmZmdzSE/TUB9KTzi4tOvQDgJ58dB4hsor3yqgR/36rhD5Z1ZAlDQFbNnd9PPYSeGylwJ4qBGxlaGsoRlfzKrQe+jnPJwr628OpBwEvh76n149XXn0dt93+eaRlFvHMT5aQwq081dokv/6NN97g0Rx+5PSO7CVFh35A0Ocg4MiC35HOLTgHnVwYk6LmLMBK2zP56xx4Hi4tRMBUgpCpmH93wJgLr2E0uqzrcGbPk0CAEt4o+cyHUNDLZ2/97N+fwpzaOjCWiMyMXDCWgpTULP6c1sL6+te/zpfhkTJUFowYyqJDP0Dog44MBOypwqpTjN+UpQAvfHm1Yys7t9ShNRUChhLAWMj3J/i9jVNxsWErPjb/DAiehc/Xjta2FsyePQs1NVVISGVIyUwFS6Aa9GkoKizD9u2344MPDqKnp4e7MhJ0aeF1S39pGdLQi0xDOoHyJB5B99770Gua/rdDT9Y4CnoxmlqN7sbFHPryFIaiJIYNtQzH3qyHxzyeDyaJDipBmw5YKQyZBRgyEDJlwk8RnT0F8Dhy0G3KQHBfMXzWXLibMkSMvikPMOQAe0tx/p1COBuX4dyur+LAjl/ivTf+C/d/+W5Uj6hCcnIiEpMZGGkKQ3Z2Jn76xL+i2bGbB/C1fns09NGPtRLL37+W+gI69AOAXkRjaESX3BmCP0tcCPY8+K3ZcJsF7E5zJjz2ArjJ33dUImAqQ6ChFO6GSlzYOQq+gzfh/K678PNvL8DWldNRkp+J/MIcPnElIYEhLT0RFSMLcNd9d+JPf/qT5liJ4/HFL36Rr3x48803Y/Xq1diwYQMOHDgQ4eLIuH10ff1rBfD+RId+ANAT4P6mFO6z02M+AGUrRshOiWfF8Bhz4DXlwkPx+d0VPGWiyzACTtNE9FpvQLd9FZpfX4efPjgey69jqE5mKM1J5pGY1KwUZOZloLZ2Hpoad/D0YpqXyweolAPk84l5BxMmTFDLidN7ZfjyoYce4gNXsuisekQV4OX2WNa9v22fJRl20HftuXdIQE/5OkGKuZsz4bXk8XwcUuwp56C7mwoQso+Es2kUXJbp6Nm9Aid3rsDxhi24byPDliUpvM9QkcBQmsSQQsCnp2Dx8nrsP9iM7q42PkUxqCThyWmF/MiExOATQU+QZ2Rk8EKzFLak53Qh0KLKTU1N4cOpSDTQ0c+vBdGhHwD0lLAW2l0Mn6MQbmsevPY8eGy5cJky4TRmwGnIg9dSg2DzDTj33hxcMGzGm79Ygvs25mBmNUNFKkMBY6hKYRiTxTClkmHrzUvx/175LXxBF4IhkWEqU6u5g0JTCf3SXRF59hMnToyw8F/+8pdRU1PDH8uL4e/+7u94BWZaflMCHg169PPPugwb6Pl5CR3m0PcYp8UXejPlwxeil1pHIVevoxie3eXotY+Cf88N6LHdiNamjfjLL+vwk6+MxYR8hqIEhvwEhsIEhjLGMKOE4Z71eXjtxbtxcM+r8AcoRk+ui8gwpb+bBqY8fsBLm5VjJSapA1OmTOFwZ2dnc0tP/rzBYOD19Cl+T9vp9dGjR+P3v/+96t/318mN5ep8FkWHfgDQ81waayHcjVl8JLbXmAu3pQre5uk48ZfZOPj6Sjz7yBQsGsswqYChJJGhJpehIouhKJVhciXDPesY9ry6AWdMG3Go8Q4c2/s8z70JensF2NQqNT7VFDLKuPSJkVqquDZ27FjuytBq4QQ3lRcnoY7sK6+8gvLycvUukJuby2P6lJdDcEf7+5fy8T9rEhfoSQYKfWfzPQJ6NfGLVAKvTBBRNcaFwAeTMkSyGJ/4UaROMKHU4s6mRfjVo3UoS2EoJOjnMxx5awl6zZPhM1MefzHgGAnXrlL4bNehyzgZHeZFOPzWcvz06yXYvphhZAZDEWP8M0rpcxjDoskMX7u9BDt/tw6tpo043zgbbZapOO9YjY7jL/A4PZ9DwL0X+ru1ZfyC8HmpBArlJYhkNOnTk6anp6OxsTGifj6tm/Xtb39bTT2mli6Exx57jLs70RmZOvSDLOJExoZenOwo6HGUW3qayxqwlCpD/jK9twAwFyFoLg2rpURAzfPelQxHpYWNBpYyOfB+YzECBsqKLEbQXgmnox7/+cQC5Ccx5CcybKxNw7G3V6LHdD28tlFwGirhslyPTusCnDeuxv4/rcevf1KPW5dkoTKNIZ+JGVclqQL6WxYwPPnNCth/X482wxp0m+rQa5wIn3UUeiwj0GpdjI6jz4lyJNRJjeBO26dRhObMBwKYPHmyCj1Z9OPHj0fsRhcA7ffMM89wF4eiPKTk9syaNQv79u1TUxekRIc0eT0g5XH0RTJcZUhDT5GLmNBbS8RoKA33K24Kt9gcdFJ6LCdy9LX0QcqLsWUhZC0WqQGWMsBO4cUynNk1Fc/8aAYqMhkKExnWzk7BsXfWo3XXTDgtc9Bpq8dZ4wa8/eI8PPS5DMysYKhIYqhMFcBXZTCMyWdYOYvhB/cU4NA7G+DdtxG91rlwNYxF0DwKQWMx/26fpQRt1oVh6GUZFHWaJP2ngKg9PqEQJk2apIYryYpfvEi1dfp2TAlccmsojj9ixAh+gdCdgd533333ob29vd/0BbobSNF+5nCHf5hCP5knfMGWwnNbeC4MDfVzzUbAnsnTBII2yo1R7gRmSgcmpcc0qJSOoDENfjNNFyyCx1oCl6mYz1l1Ni/Cfzw6B+WJDJXJDLcuLMJHb23E2cZl6Nx9F3b9dgMe/MIIzBgjOqfkuoxIZqhmDFNzGb61uRCvPjkLf31jMc43zUGPYyraG6rQa66Cz1SNnp2FCBqL/iboScaPHx8RppQ5OP2lIxDUBPGePXtUP5/6AtQBXrhwIQ4ePMhh1nZ2+7t4ou8Mw1GGKfRk6YsUSy8mZfDcGQ58OgKOFIQcqQjy3BiZEKZAz2cvyaQwYfl95jx4bSXw7amG2zESrcZa/NcTizAmk6E0gWHVrCIY/vvzeOXntXj48xUYn8+Ql8BQnMpQkS6s/MJRDA9vK8cbT9bBZf8cLu6shdM0GU5DObC3guffeGlQy1IIOMr4vFkJfbttETqPUUf2yqAfN26cCj2BLC09ida3lyBLiDs7O/H444+jsrJSjfDk5eVhy5Ytak5+dIRHa937uysMJxme0BumI2AayX140VFV0nl5Sm+aUCXLMZztqIycWop4yBEOisBkigQxPoKaj15TGVymcWgzLsMLP5iNsgSGbMYwtjQH21ZOxrhC4auTC1OaKOLsk4oYvrSe4c1nZ/HiUR2W+egyTESPcRQC1hr4jdS3KOJ3FPoNIbtyB6LUhU8RemrJWmslGk55Icj26NGj2L59O4/n02dQmJM+87XXXot4jxb4gSw0N9RkGEM/GjCX8ho2wlcngKmigZLxqPXflQ4suT9+WxFXH/UDaL+mXIQMRbwD62uegk7LEpzYeRt++tACVGYzZCVTjXqGwhSGXMZQnMwwvpChfgzDL74zHc3/swnHd6xDi2EO2i1j4WmugdtWiIBd+OyUWUkaMFIyWioCtmRxF1Kgp9o5A4Weojdk4cmvp5aiN3w/zXq38nF/bom05ocOHUJVVRX388nlIat/0003cV+fJPpiGe4yTKGXqcVKaJLApwxGOfGa57WLxxRT185yIuCpE+xupAkfFYC5Gt7GKrjs1+OsZTH++GwdvnXXeMycnMNrWfIsxwSGLOqgJjGsmsrw1D+MwtE/rYDTuAK9loXoMU+H234dus3FcJqy4d9dwEdnPeTOWHOFW0MuVjOlJKchYE37VKAnn17689TSHFlt2DE6EkMi589Gv3b+/Hk8/fTT6ufRhTRmzBg8+eSTER1aAj/a9RluMjyhlyFLTagSxmJefkPUs5F57QQ9hSIL+f6kvDKZpRoB20S4m6bA0zgHzqalsPx+Dn74QD7mT2JIp9z1RIaEJIakDIbsTIbZoxh+/p067H9lEy42rkJ343SErBMRsIyCq6GIVzlDcwl6yaLTPFkHwU4TSKhzLebHes0Z8NI0wt10l8mJgL7r4xeuGPrrrrsuAnqy9BLi/sKM0a+REMBaiF999VXesaU7B7lMZPnvuusumM1mdZ/hLsMGeiFK7o15KjymIqBZWHCfkdoiwEbbCpREsAxuXXmUx1HOR1Kpehn1BXoNk9FmWIxT792ExmeX4rG7RmF0FkNVDkMaY8jJYHy9qaxUhqwUhtUL0vDhu3/P0wq6GhfCZ54Jr3ksvNZKXgeHgKe7iAibagfF5ICZeKyOFZCackTpP1sZWs11Yeh5CfBPhp7AlYNTMmxJdW8+Lbn//vsxatQoDr6M7b/55pvc6mujQ/LOIi8urQtEd5Xou4L2ThQvGXbQ89Ri81QE7eU809FjyAQcZGUreDqv2yjcCo8lE147uRmF6GyqgNMwAV5bHTobFsBl24a3nluErfUMS0YzjM9gKFUGlMqzGbITGUozhUtTmSlGZD/402L02GfDZxmP3sZyBGwV8NlLFXdJA7saGo1SFXzRhoxU23LoQk+dYIrkUMdWG+KkimrNzc19/Hv5vL/yI/JuEm/YpQxb6N3GAu4mUNGlgDGbzzfl0/EclbyQqtOQD9/ekXA6xqFr91y022+G6TfL8JP7R2HlFMZHW4vSBexVjGFkCsOGWSl48I4CvP78Fvz8kc24jqw/Y9g8JwGH314El2MinOYyXsvSZy9WqyCIok4yvUEpEUgda66RI8Ywlwg1FQ5p6KVQ7P/ll1/GzJkz1UgRfd+mTZv4cj8yl0eKtOwS/uiBLN3SiwdXDL3bMk3xzTPhNqTycCAB5G0qhM9YBVfjKHQbJqOlYSZazavR+PJ8PPP9KdgwR4QZqVRfIdWpTGUoT2BYPJbhn+6swF/fuIPXvT9ruB0vPbYS1YkMFYxhS20yPn5vMVy7x8JlLYKb17/Ulu0TwIcsGbzyAakaQpXjBNLV4eAXDRvoJaCUx/O1r32NR3ak5aeEtz/84Q98ri6JBD76LhBvyKNlWEJP+fS8lqU9nyvltpNfzTMdbVPRaViA0++ug+Xl9fiHzaWYlM0wIk24LwR6bjLDyDyG2nEMzz4yESff24w2w41oa5qGHsd0tNqW4/kfz0dNHkNFNsP6OoaDb81Fp2kkfPYyUbhVjRQJyy5BpwExisPzQTIaGaYRY+nH88oJykVgorqZQxd6bRamhJlcnq6uLp7+QPDTdxYWFuIrX/kKLly4oFp1+V4JPz3Wuj3xvgiGHfQ8tdg8E87GMt6Z7TGXods8Ap3mieiw1eJ0wyqYfrsCD24pQF2VSA2opvz1BJEmTOm9i6YxPP3PE9Hw0ly0mdbC27yIJ5H5HeXwOEbgomUBnn50FvJTGDITGTbUM5zcuRTdpjHwmosBK1UfzuE1KSX0osRfuOSHjNiQhoFPVxLdqIJCtgr9BVPtkINeSrTVJqHw5ve+9z11NJfi+xTe/O53v/uJA1n0u6M7t1dbhg303DgoqcW0ConXOgYucmXs09C7fwX2vl6Pf/vHGmxZkoDrisRAEo2c0qIK1SkM82oYHticgdd+UYfm125Eh3UFLjZNR491GlymsTz3xmMqhM8+GhdNS/Hcj+t5p7Ysk2HTIoYjbyyE1zQRQUuV4qaEy/UJDac2UygynPQmR42VATTp9gwD6GV8XoKqtfxkuSlL88477+T5OxQ2pXbr1q2w2WyqZdda9egR4nhJ3KBXLXg/0CuHVhwwZSPPvg8dwsU9X8VF4yJ0WOrQ7bgRpxrX4rWnZuK2ZQzl6QL2AvLZyY0h4Ana+Qz7X9+GDut2XGy6EU7TDXAZRsNnq4HXVsNrzvttBTwS02OoQad5BV78X0t4bXry/2+uYzj02gLAMQOwVvNOMy/9oWp+pL8uO6tcCXp6TUmXkB1cjXsTAb2M08vjECfota5K9LZooZqa2k4uteTrR5cm6S+sGQ+JK/R+v3bpSDqRtM6qsp4sPadjQy9x9qmS6Yc4vvc7OG69A0cNfw/DK7fjvs2FmF4p5pxWZoRTBUbmMmxcwPDv/1iC5j/MRJexFkHrTMAwCaHGGp7CwHNiLFSXhiIwonNKWZBdhiW8Pn1ZUrg+/fG3l8JtmhAu4KpNVVYt/aU0nBbBWw49DVwpPv1xyrJsCVt6zcUvVx7RQk8SPSJL0ZSrKdo7wXPPPcfDm/Rb6AKoqKjAAw88gLNnaUmhSNCvWZ/e55EhLeHCBGkVYn6iaalk5TZImwLqRCEgdA7vvfItvPTkKiydKSAfkcVQksBQQlY9jWF6BcP2JYk40ngvXymw07EYvbunwW8biRDlzTcWILSLRm0FhLyqmSVfTUjjFc4M9f1UOPsk6K9QBwR9pC8cT+i1aQxaV4bCmwQ8/R5yd3JyctRpjLHuFFdb4gY992ykW6O4MW6XWDyTlA9oKBcE3z0I7DbbsXzaKIzLYBxIbtUZQw1VFUhneOIrI/DWL6bhXNNydNnmw2mZhC5TDZyGMrgtSlx9dx5CPMNSKZ+tQz9gkb699jmdS0pdphQJCm3Sb/vRj34UsV9/A1hXU+IKvXBbFGvPSRdLzvjUO6EfRuP7eOrpf0P9wlUoz6lCJUvisXMaVBqbx7BqBsO3txXg/RcWoqVhFXrtdXAax8BrKueuCyWXUQEm8tmpVIfbngWPPYMPahF8BL06MZyqEZvpItGhH4hIt4WgphQG+k0EPs3THUoSN+hpUj+dVX9Q8eHpAlAWSyY9e7YFzzz7FFLTGVgiQ3ZWPlLJb6eSFkkMa6czPP/oOFhfXYwW62q0WeZwy04d0ZC5BjCVA6YygCZx04Rvcw58lix4KJxIlt4m4IuohqBDf9mi9cv7SzGgVGVZpeGb3/xmxGvxdnPiBj2dUeGr0wn1CVcmBFxo7cDGzbToQBnSM5J5piOBn5qWiOxkhmVTUvCrH9bhr2+tQat9Cbr31MLpmAyXtRo+yocxF4lJ3rvyEGzIRagxh08SIdBo6Uye9UhRFB36T0WiY+4EP0VtZE0eAp/m4ZLQHSDekRuSuEGvlqiDD66eDuz4y1u4/0t3YdKUyWBJiUjLSEdSSiKSUxgyshi+8Y27sfOdp9H87gM4Y7wFnaZ56GoajR7LGLTvLIKziSIwpYCjGH7Kf3HQHFptPowmpk6PlamCOvQDF611J+utteBUfU2mK1D6glbiHa+PG/QkdOUbzQbcuHQR8rLSkZGSyEGniRuJyQlISUvGD/7le3j9jT8gEOgEcBAfGr6IC7ZFcJlHI2Qr5znylGAGeylPSSAr7rekw2NM4S0Hn9KL5fxYCX8/0FN6gQ795UusMCQ9njp1qurTE/TRd4R4yqBBLw+CNrRFQqB3d3fjz2+9ifl1tUhKSkFSQjKfkpeSkMhnKY2fMgEbNq7FR4cP8hPt8VC1L/KFDuGU48voaK6Hh68YrtSzURK+CNxwghfBJebERpQFURLEQpZ+Kpwp0ZvupkVXFXo+ODUMob+UXH/99epAFcXr5fmnNtr/v9oyaNCTyNud9o+k/Ay69RUWF3HAExOTkZKUioykNIyuquHl6I6ePMaL2YlUBPFeKmMH3yH0HH0ELYYbVOhFwSfN8L4mq1HWwqEIjpgqSKOuYiaTDv3gCkFPv4nAp3KCUuINPMmgQq+18nSLk/XU+UlKYEhKTkVaWgbuvP1zeO2//4Cgm2baKGFMfqpD8ErnnzZ6j+Cs435cMMyFxzJWhCP5bCQlu1FT8kOb9isSv7Lht5OKJXF06AdXtNB/4xvfULcPBTdnUKEnn4+Ap8QkKjNBJ4fKTLDEBCQkJmPW3Hl4+OFHxNmlg+HzqaOvbn9I1GXnOThy2eyjaD/wNTh3z4fHOlJxVwh6ym6kwk5i4TMBcBh2WQCKlMCn5zr0gyvTpk3jv0l2ZKPd3XjKoEGv9d2oqhblY2RlZXHoZ8y8AedaLsKjdPZpJT3war1+AT2FMzn45OKIkCZ4eeoDaN37BZxvHAOvrUgDuKxuJidhK6CrKb7h+anhLEdKB9ahHyyZMWNGvz79Zxp6+cfRMjD79+/nkw3klX/D7LnodfuFC0N3A4LeLxYioCQz2k7qCQUQgAchULVeH+Dfh9Y9n4N3/ww+/1WW7eNuDMGrgd5vzeJKCyiI5eqpMoJSrZgmfPRXqluH/lMTsvQSeq2lHwoyaNBre+tk6WXBUF47sX4Rup098KnHQSyzEejt5Q9pEQJu6UNuvuYST7flzv5RdO27D60Nk+GxVaqQc2C1s5Lkuq68ZqWc4USznZQZT5pceB36wRGZ9ky/jTqy1wT0WiGfnhYFoCufdO78ebyDSqtskIToAcV81VFaae19CNIiY7QcDe0bOAbXvq+hxzIbXstIsUQ9uS5qqFIzEbsP9Fr4w/F6HfrBEW3uDUGvdWvifQFcFej37t3L/Xk6CAT9vNr56HH3ipNK/ynKD4Z8rJxstUY9335MLJ5smgG/uUYtxx0TQjVe34/q7s2gCqUXSyMXPSJ7DUPvioReOa1hUU62dsVwHOHQi+V3aCKIMitJW2BJnc2kuDmxVId+UEWH/mpBT9P2dOiHhOjQDwL0QUuNmjYcYeklVNGQR6sO/aCKDv0gQB+yjuAr/KmqQE9hSR6ajIY8WnXoB1V06AcLeirYqoFexuJ16OMvOvSDAD13bzjwVH5DujaXgFGH/qqKDv0gQB8wV0f58jr0OvSXJ4MOvRyRldCTDhj60GERp1dXIokG/hLwDzXozTRLK59DHzGJJLrY0xVCT8c73lCR6NDr0PdVHfq4yfCFnsNHAEXDHq0KZJ9B6KOX39GhvzzRof+MQT9URId+UKGXGg17FPRSdeiviujQ69D3VR36uIkOvQ79oIgOfRT08+cPFeiVqgl8umE2h99nGoHOpht5qe7SZIaiVIa18xiOvSOgp7WuaOJKn88dgBL0tJxPGHqqT6+UKQ8fFs1zOg5h8KOh37Vrl+Yd8ZVrGnqS6MEpCT2XGNDTCVZz6TXQ8+V3aHCqD/RXoBx8gl5ZIMEqFjz22kp4lYU24wo891gdijIZ0pMZVtcJ6L32Sei25MCzW0xT7PO5V6K2HPQ0pfOVCtusC9F9/EUg1CqK8oenFfD5wupjfhzomIjjQgudycUQCHwZvbkaEitKJLdXVlaqRi565lS858kOaej7rDn1aUGvQMeBV9aLIksvoW83LsNLTyzha8nmpDHctCABJ/68DAHTJPTS6oKODF5JTeb59Kd9vi9KaWVEL1/vtgxtpnq0HPy5svxOFPQR4EtXh5aq90es8UrwS0t/NQqkSrj7UxIq4Ernmi5GWfdGvtbfxXI15ZqFnlwa/phPK8zic2x5MSiqT9+0BL95bCEqkhhKExm2zE3G2VeXA+9fD5iq+ZpSVALwUkqfH1tz+EXjM9NauGPRbl6GzqPP8UUnQFMjea0fqfJ4qIeJC1lLGpwi6OmY0tzjd955JwKswdRPEnJvpKUn94beE28LL+Wahp6DT3NmzWJiOfnqfhOtLr4QL/9wPmqSGKqSGLbMTsG5P65HYMdMeBvHwGeugs9SAh8t3RNDg/ay2OoogduUx618V8MIuHZvwrkD/w7gNODvUmBXJsQrnVh5qLTHi6Cn40ngk6XfsWOHevwGWyT8fPEMjcrtWveGSoDI9wwFuWahF6pAb8oVa7/asuEjEI0L8B/fny0WWk5iWDcnGcfevBk91sVot05Dl308eu1Ue2dUTHVbRsTUXlrgbR+tZj4KHeapON6wFic/fAp+32EABD2VPfFyRYjUJ9bjImg0h4MqDsjOIh3b999/P3z8+rHOn6ZeSuh1gl7ehbQdWXlhxFOuYeiVSsbGMPRU/Yysb6dpAV744Q2oTBerFK6Ym4eG327Gsfc34tDOFTi0ox7H/lKLE+/Mw4l3+m9PvbsAp96tVdvT7y3E6ffqeHvq/Tr89c/TcGpnPY68vQwf7bwb++y/hDd4EkF0IRDs4VUgxGIVEvoQQvJQUMWUILhPT8eUXBuy9L/73e/Q0dHBV/cebD1z5gxfRO3cuXP8ObX0nLafPn0a+fn56vn+6le/Gj6vcQae5BqFnoAvEFbeWMihD1gzOPRuaxkumubj1z+ZjfIMhnTGUJHLsKkuF1sXJuGWeoY1cxhuqWPYXBtbb5kf1ujXttYy3DqX4Y66ZHxxUQY21eVjzZqZWL9tDTbddhPW3rIKa25ahXUbVmP9htXYsH4t1q/bhPVrb8WGNduwYe2tWLvmJn5MCXhp6WVtIRnCHGyVHVWtyt/CyzcqJUC00A8FuYahL0LIRMCHoffZsuC2lqDDPB2/eXw0RuUwlKYzlKYx1CSLpX+uy2WoSWPc9alKZqhOvryWFoOjRZypJR2byjAmkWFcIsPIdIb0DAZGSw0lM7A0pU0SIFEp88SEDCSyLCRxzeAlzul40nGlfahWqFzNj4AbbKUVRrTP6YKTSr+FtslSjnL5nctxja6GDBr08o8jH46KPWVmZqrhtbq6usuCXtSxFNCLjzvCoe9/cOrylXdilbr1YiIKxe7FEvdUyrvHNhoHXpuA//1Vhs+vZLhnPcMDaxnuW8pw73KGe1Yy3EvbV8Vu71nB8CV6HKO9by3DvasZ7lrKcNf6fGzbNhOfu2cT1t+yEpu3b8GmLbdh8+Y7sGXzbbj1ltt4u2Xzdty6eQtu3XILtmzZwgtoSWv64x//WI2OXI2Q5XCWQYeeWqplSVf8UIKeRl8pRBmucS+UXvNay+FtnopzjTNxatcynG/aiNadG9DVtBEu80a07lqNDtNNaDfdHFM7zJsuoRtxpmE52u2bcHbXVhx8914caH4BQZyh6p/KcRPK/3xN3F7G6ekFCguSNSULT9DzV4fAmk5DXa4K9GTp5W2YoK+trY0v9LxWfSb8DlHeW5QDFC4PadBcCrehnC/x47FPh9s6E71NU+E1Xo+gfRL81glwGkgnxdTupomX0PHoMU+A1z4TrqaFOLNzK47veQoInQaCLvEnk7FWMjB40IYHbuioUBRHWHJZOo9UWwNel0vLVYGefPrs7Gy1kzNv3rz4Q++gFIBUBXoaoKKObYlQgt9GK5gU8RAmxeX9pip4GovgbsyCz5QNOMoRclQA9qp+26C1gieT9dcGrWXwGQvh3lUKT+MkuKxb0PXRC4D3JOBziYV0FQsvDwk1hLrcRMsYUd+I7p6kDz74oOozD5VBoKEqgwa9FDoJlHBGHSxplS4Xem1HVkB/FN177/tUoJcLNYgcGiWao1RMI5enx5DEVxYPOQrgoVXFraXA7gpgdz6C9hz4jLnwmnLhM+b32/pNBfCZKWuzb0sTwkPGAgSbSuBvHIfOhrVo/+AZwH9WlCyngraUjqD9+6OgJxk5cqR6TGlZI921uTwZdOhJmpub1arF5OIMOHqjQP+3R2+U8t58hUFKRwgDz7Mu6U5gSQV2U3pCNnoNGfCYcxGg1Qv5a+mAPQ+wF8TU6LQErYryg/RdpQiax6CtaTk6//o84DsnFp/gy8graQgaS68FnowJjciSP0/6rW99Sx66IREhGcpyVaB3OBxqpIGgv1yffjCh5y4NtdyPV1waJZLDrT/VvTdnImjKAmwFQHMBt/ABUwp8hqTw+2NodAKaVinvpqcpFd2GTHSbSvki0K4z/xlOLeYdV6rYLKs1y6NCxyHckZ01axY/ptSZlWFB3bX5ZBlU6GU+hs1mU90bael7e6OhJ8jDobZI6OU+tCjDPXCar4ffUqla6oG0Qil0WcI7rhx87tqI16laWtAk9qfVTDymDHhMYk0r2LLUCyKWRoMeDX3IkYdAczFcjnKcNtei/QQlnLWI0VeONf1T3DqVY+n20DJFXp6GIIf6tZZel0sLIyi3b9+ORx55BI8//jieeuop3lLH6I477sDWrVtx55138vbWW2/l27Zt24bNmzfj9ttv50rP6fW7774bTz75JL7whS/wz6RY8m233cYhp8EKOWJHz709LmHR6Dxyg0bL8XgQCIj4XICW4tEsqSkiGYfRsu8utNqmwG2tgN8qltbRtuQv++SMKFqwob/WKmdLFSJkLxGLLztotXFaiLmoXw06hJKPT9o3c/LyVeT80HKfJeixV+OMeSGcPJ/+PIIBD/9TveiFl44Hd1fk6VIOFpkHn19dwY/0oYceEnvolv4ThVt6uj3KyApZDhpto2iLPKByooJ8nVptohMp+ZXUEtxym3yvdmia3r9owUJ0t7epVp7320AWzhvhzdCFQJcC91Fpp8BhnDvwdbTsXgCX7Tp4rZXc4vfXek3lcJvLY7ZSPZYqeCwVaus2V/LtvaYK9JrKYrZecylXn6n/1mssgcdU0m9LGjSU8qhQh20kjhnr0XXseWHp4UMAQfjhgh+9/UAfdndoEok87mRQKN+Fzlv0aKmukcqhp9FSOmh0sKIhlzkVEnj5GoFMB1xeBBSH5x+o5IDQftHvlY/nz52Hiy3nRfBZ4TlIi6nJjltAGbLmyJOLQ4tQ0WJUJ3By77/ghOlmtJnmwmmaCJdxYr9tr3kyeiyTY7Zu2/VcKQ7vsU+F2zaNP++1TlVeF8/7az3W64XaJsNnpfWv+rZeyyS4rZNitBPQYx+H7j0T0bJ3Kj6yrUTb8WcBnALg4slmATgRgGZKpYRejWaF+HRBOmekNPRP50QOVkmjdK2qZK8//f8E7lJqJqfbMwAAAABJRU5ErkJggg==" alt="The original Rakeez mark, raster"></div>
+      <p class="mcap"><b>logo.webp / logo.svg on dark</b> &mdash; the raster carries its ground with it
+        and the SVG carries a baked <code>#fefefe</code> rectangle, so both paint a box. Neither
+        inverts.</p>
+    </div>
+    <div class="mcell">
+      <div class="mstage band"><span class="mkbox dark-mk" data-mark></span></div>
+      <p class="mcap"><b>Redrawn</b> &mdash; strokes are <code>currentColor</code>, so the glyph
+        becomes near-white on the dark ground on its own. The amber block does not move: it is legal
+        on both grounds because it is a shape, not text.</p>
+    </div>
+    <div class="mcell">
+      <div class="mstage"><span class="mkbox" data-mark></span></div>
+      <p class="mcap"><b>Five stroked paths and one filled rect</b>, measured off the original at
+        189&times;117. <code>logo.svg</code> is a 60-path auto-trace with 46 fills, several of them
+        pure neutral greys the audit bans.</p>
+    </div>
+  </div>
+
+  <div class="secbar">
+    <h2 class="display">Lockup</h2>
+    <span class="note apparatus">One decision, separate from the four</span>
+  </div>
+  <p class="lede">The logo's own type is not Archivo, so setting the wordmark from the artwork would
+    put a third face on a two-face page. These use the glyph with the wordmark reset in Archivo,
+    which is the only way to keep both.</p>
+  <div class="lockups" id="lockups"></div>
+
+  <div class="secbar">
+    <h2 class="display">The four, adjacent</h2>
+    <span class="note apparatus">Frozen on portfolio</span>
+  </div>
+  <div class="compare" id="compare"></div>
+
+  <div id="panes"></div>
+
+  <div class="secbar">
+    <h2 class="display">Ledger</h2>
+    <span class="note apparatus">What each one costs</span>
+  </div>
+  <div class="tablewrap">
+    <table class="ledger">
+      <thead>
+        <tr><th>&nbsp;</th><th>01 As built</th><th>02 Tick</th><th>03 Quiet</th><th>04 Ruled</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Height</td><td>46px</td><td>46px</td><td>46px</td><td class="no">56px</td></tr>
+        <tr><td>Current mark</td><td>2px underline</td><td>Amber tick</td><td>Amber tick</td><td>Full-height rule</td></tr>
+        <tr><td>Rules near the ink rule</td><td class="no">Two</td><td class="yes">One</td><td class="yes">One</td><td class="yes">One</td></tr>
+        <tr><td>Fore-edge rows</td><td class="no">Two</td><td class="yes">One</td><td class="yes">One</td><td class="yes">One</td></tr>
+        <tr><td>Objects in the strip</td><td class="no">Ten</td><td>Eight</td><td class="yes">Seven</td><td>Eight</td></tr>
+        <tr><td>Theme control</td><td class="no">Three words</td><td>One cycling word</td><td class="yes">Moved to colophon</td><td>Segmented cell</td></tr>
+        <tr><td>Wordmark</td><td class="no">Drifts with rail</td><td class="no">Drifts with rail</td><td class="yes">Pinned to c1</td><td class="no">Drifts with rail</td></tr>
+        <tr><td>Alignment</td><td>Four centres</td><td>Four centres</td><td>Four centres</td><td class="yes">One baseline</td></tr>
+        <tr><td>Keeps the hero scale jump</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">Weakens it</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="secbar">
+    <h2 class="display">Four things I found</h2>
+    <span class="note apparatus">Independent of the pick</span>
+  </div>
+
+  <div class="finding">
+    <h4>Both logo files were copied into the new app and neither was ever used</h4>
+    <p><code>my-app/public/brand/logo.svg</code> and <code>logo.webp</code> have been sitting there
+      since the 25th, and no component references either &mdash; the header prints
+      <code>dict.hero.title</code> as type instead. Neither file can ship in the chrome as it stands:
+      the webp is raster, so it will not invert for dark mode and softens at 26px, and the SVG is a
+      60-path auto-trace of that same raster, carrying a baked <code>#fefefe</code> background rect
+      and 46 fills &mdash; including <code>#808080</code>, <code>#707070</code> and
+      <code>#c2c2c2</code>, pure neutral greys from anti-aliasing that <code>scripts/audit.mjs</code>
+      exists to reject. The redraw above is five stroked paths and one filled rect.</p>
+  </div>
+
+  <div class="finding">
+    <h4>The nav is not in document order, so the marker will bounce</h4>
+    <p><code>data/nav.ts</code> lists <code>home, services, about, portfolio, contact</code>, but the
+      document runs <code>hero, about, services…</code> &mdash; <code>about</code> is &sect;&nbsp;01 and
+      <code>services</code> is &sect;&nbsp;02. The moment the nav starts tracking scroll, the marker
+      jumps to the third item, back to the second, then forward again. Every pane on this page uses
+      document order instead. Swapping those two entries is a one-line change and it has to land with
+      whichever variant you choose.</p>
+  </div>
+
+  <div class="finding">
+    <h4>Five nav items, eight landmarks &mdash; pricing and faq have no destination</h4>
+    <p>Scrolling through &sect;&nbsp;04 PRICING and &sect;&nbsp;05 FAQ leaves the marker on PORTFOLIO.
+      That is correct behaviour, not a gap: the nav is coarse and the guide word is exact, so the nav
+      names the <em>region</em> and the guide word names the <em>section</em>. Watch a pane through
+      those two &mdash; the nav holds while the guide word keeps counting. They never contradict each
+      other, which is the outcome <code>NavBar.tsx</code> froze the nav to guarantee; tracking gets
+      there without going dead.</p>
+  </div>
+
+  <div class="finding">
+    <h4>Below 980px all four are the same bar</h4>
+    <p>Narrow this window past the galley breakpoint and every variant collapses to an identical
+      wordmark-plus-MENU strip. Only variant 03 changes anything behind it, by moving the theme
+      control out of the panel footer and into the colophon.</p>
+  </div>
+
+</div>
+
+<script>
+/* ==========================================================================
+   Data mirrors data/nav.ts and data/sections.ts, with ONE deliberate change:
+   NAV is in document order here. See the first finding.
+   ========================================================================== */
+var NAV = [
+  {id:"home",      label:"HOME"},
+  {id:"about",     label:"ABOUT"},
+  {id:"services",  label:"SERVICES"},
+  {id:"portfolio", label:"PORTFOLIO"},
+  {id:"contact",   label:"CONTACT"}
+];
+
+/* `nav` is the nearest PRECEDING nav destination. Pricing and faq have none of
+   their own, so they hold the marker on portfolio. */
+var LANDMARKS = [
+  {id:"hero",      n:0, name:"HERO",      nav:"home",      note:"FRONT MATTER"},
+  {id:"about",     n:1, name:"ABOUT",     nav:"about",     note:"EST. 2019"},
+  {id:"services",  n:2, name:"SERVICES",  nav:"services",  note:"7 PRACTICES"},
+  {id:"portfolio", n:3, name:"PORTFOLIO", nav:"portfolio", note:"24 PROJECTS"},
+  {id:"pricing",   n:4, name:"PRICING",   nav:"portfolio", note:"3 TIERS"},
+  {id:"faq",       n:5, name:"FAQ",       nav:"portfolio", note:"11 ANSWERS"},
+  {id:"contact",   n:6, name:"CONTACT",   nav:"contact",   note:"RIYADH"},
+  {id:"footer",    n:7, name:"COLOPHON",  nav:"contact",   note:"SET IN ARCHIVO"}
+];
+
+var VARIANTS = [
+  {
+    key:"v1", n:"01", title:"As built, made live", fore:"stack",
+    blurb:"The bar you have now, with two changes that are not style choices: the marker follows the scroll instead of the fragment, and hover inks the 2px slot that is already reserved and sitting empty. Nothing else moves. This is the control — read it first to see how much of the problem was only the dead marker.",
+    cost:"What stays: the 2px amber underline sitting ten pixels above the header's own ink rule, and LIGHT / DARK / SYSTEM spelled out across two rows at the fore-edge."
+  },
+  {
+    key:"v2", n:"02", title:"The tick", fore:"cycle",
+    blurb:"The underline becomes a vertical amber stroke leading the label. A vertical mark cannot be read as a second horizontal rule, so the collision just above the ink rule disappears and the strip reads as one object again. The fore-edge drops to a single row: the theme prints only the mode it is in, and cycles on click.",
+    cost:"Cost: the current mode is the only one visible, so the other two states are discoverable by clicking rather than by looking. aria-label carries the full state for anyone who cannot see it."
+  },
+  {
+    key:"v3", n:"03", title:"The quiet strip", fore:"locale",
+    blurb:"The most subtractive option. Theme leaves the header for the colophon, where a stored preference belongs, so the fore-edge carries the other edition and nothing else. The wordmark stops floating in a rail that grows from 88px at the breakpoint to 220px on a wide display, and stands on c1 — with a hairline down the rail's inner edge declaring the margin the empty track only implied.",
+    cost:"Seven objects in the strip instead of ten. If the header's job is to get out of the way of a 138px hero, this is the one that does it."
+  },
+  {
+    key:"v4", n:"04", title:"The ruled bar", fore:"seg",
+    blurb:"The structural option, and the only one that changes the frame. 56px rather than 46, aligned on one baseline instead of four independent optical centres, and the current item carries a full-height amber rule at its fore-edge — a printed section marker rather than an underline. Theme becomes a single segmented cell, filled on the active state at 11.87:1.",
+    cost:"Cost, and it is real: the header comment argues that 46px and a rule is what lets the hero's display land as a twelve-fold scale jump across one line. 56px softens that, and the filled amber cell spends boldness in the chrome rather than in the page."
+  }
+];
+
+/* --------------------------------------------------------------------------
+   THE MARK, redrawn.
+
+   public/brand/logo.svg cannot be used: it is a 60-path auto-trace of the
+   raster carrying a baked #fefefe background rect and 46 fills, among them
+   pure neutral greys (#808080, #707070, #c2c2c2) that are anti-aliasing
+   artefacts and that globals.css bans outright — every neutral on this site
+   sits at hue 40-46. Dropped into a dark header it paints a white box.
+   public/brand/logo.webp is raster, so it neither inverts nor stays sharp.
+
+   So the geometry is redrawn: five stroked paths and one filled block,
+   measured off the original at 189x117. Strokes are currentColor, the block
+   is the brand yellow. Nothing else.
+   -------------------------------------------------------------------------- */
+var MARK =
+  '<svg class="mk" viewBox="0 0 190 118" aria-hidden="true" focusable="false">' +
+    '<rect x="43.5" y="27" width="54" height="91" fill="var(--mark)"/>' +
+    '<path d="M108 104.5 L71 104.5 L71 0 L115.5 0 L115.5 37.5"/>' +
+    '<path d="M115 37.5 L26.5 76.5 L26.5 115.5 L0 115.5"/>' +
+    '<path d="M112.5 115.5 L112.5 42.5 L153 66.75 L153 104.5 L112.5 104.5"/>' +
+    '<path d="M108 115.5 L189 115.5"/>' +
+  '</svg>';
+
+function el(html){var d=document.createElement("div");d.innerHTML=html.trim();return d.firstChild;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function folio(n){return String(n).padStart(2,"0");}
+
+/* --- one theme store, every control on the page subscribed to it --------- */
+var mode = "system";
+var themeListeners = [];
+function applyMode(next){
+  mode = next;
+  if(next === "system") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", next);
+  for(var i=0;i<themeListeners.length;i++) themeListeners[i]();
+}
+function wireThemeButtons(root){
+  var btns = root.querySelectorAll("[data-mode]");
+  if(!btns.length) return;
+  function paint(){
+    for(var i=0;i<btns.length;i++){
+      var b = btns[i];
+      if(b.hasAttribute("data-cycle")){
+        b.textContent = mode.toUpperCase();
+        b.setAttribute("aria-label", "Ink: " + mode + ". Activate to change.");
+      } else {
+        b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false");
+      }
+    }
+  }
+  for(var j=0;j<btns.length;j++){
+    (function(b){
+      b.addEventListener("click", function(){
+        if(b.hasAttribute("data-cycle")){
+          var order = ["light","dark","system"];
+          applyMode(order[(order.indexOf(mode) + 1) % 3]);
+        } else {
+          applyMode(b.getAttribute("data-mode"));
+        }
+      });
+    })(btns[j]);
+  }
+  themeListeners.push(paint);
+  paint();
+}
+
+/* --- fore-edge, per variant --------------------------------------------- */
+var LOCALE = '<a href="#" class="fe-locale" lang="ar" hreflang="ar"><bdi>عربي</bdi></a>';
+var MODES = ["light","dark","system"];
+
+function foreEdge(kind){
+  var i, out;
+  if(kind === "stack"){
+    out = "";
+    for(i=0;i<MODES.length;i++)
+      out += '<button class="tbtn" data-mode="' + MODES[i] + '">' + MODES[i].toUpperCase() + '</button>';
+    return '<div class="hb-fore"><div class="fe-stack">' + LOCALE +
+           '<div class="fe-modes">' + out + '</div></div></div>';
+  }
+  if(kind === "cycle"){
+    return '<div class="hb-fore"><div class="fe-row">' + LOCALE + '<i class="sep"></i>' +
+           '<button class="tbtn" data-cycle data-mode="cycle">SYSTEM</button></div></div>';
+  }
+  if(kind === "locale"){
+    return '<div class="hb-fore"><div class="fe-row">' + LOCALE + '</div></div>';
+  }
+  out = "";
+  for(i=0;i<MODES.length;i++)
+    out += '<button class="tbtn" data-mode="' + MODES[i] + '">' +
+           MODES[i].charAt(0).toUpperCase() + '</button>';
+  return '<div class="hb-fore"><div class="fe-row">' + LOCALE +
+         '<div class="seg">' + out + '</div></div></div>';
+}
+
+/* --- the bar ------------------------------------------------------------- */
+function bar(v){
+  var links = "", i;
+  for(i=0;i<NAV.length;i++)
+    links += '<a class="hb-link apparatus" href="#" data-nav="' + NAV[i].id + '">' + NAV[i].label + '</a>';
+
+  /* 03 pins the wordmark to c1/c3 and has room for the full lockup; the other
+     three stand in the rail, where only the glyph fits at the breakpoint. */
+  var lockup = MARK + (v.key === "v3" ? '<span class="hb-word display">Rakeez</span>' : '');
+
+  return '<div class="hb">' +
+    '<div class="sheet">' +
+      '<a class="hb-mark" href="#" aria-label="Rakeez Solutions, home">' + lockup + '</a>' +
+      '<nav class="hb-nav" aria-label="Sections">' + links + '</nav>' +
+      '<div class="hb-guide"><span class="guidefade" data-guide>' +
+        '<span class="code" data-folio>00</span><i class="sep"></i>' +
+        '<span class="apparatus" data-name>HERO</span>' +
+      '</span></div>' +
+      foreEdge(v.fore) +
+      '<button class="hb-menu apparatus">MENU</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function mockBody(){
+  var out = "", i, l;
+  for(i=0;i<LANDMARKS.length;i++){
+    l = LANDMARKS[i];
+    out += '<section class="sheet mock" data-landmark="' + l.id + '">' +
+      '<div class="mock-bar">' +
+        '<span class="l apparatus"><span class="code">' + folio(l.n) + '</span>' +
+        '<i class="sep"></i>' + l.name + '</span>' +
+        '<span class="r apparatus">' + l.note + '</span>' +
+      '</div>' +
+      '<h3 class="mock-h display">' + l.name + '</h3>' +
+      '<div class="mock-lines"><i></i><i></i><i></i><i></i></div>' +
+      '<div class="mock-side"><i></i><i></i><i></i></div>' +
+    '</section>';
+  }
+  return out;
+}
+
+/* --- mark the current destination --------------------------------------- */
+function setCurrent(root, landmark){
+  var links = root.querySelectorAll(".hb-link"), i;
+  for(i=0;i<links.length;i++){
+    if(links[i].getAttribute("data-nav") === landmark.nav) links[i].setAttribute("aria-current","page");
+    else links[i].removeAttribute("aria-current");
+  }
+  var wrap = root.querySelector("[data-guide]");
+  var folioEl = root.querySelector("[data-folio]");
+  var nameEl = root.querySelector("[data-name]");
+  if(!wrap || nameEl.textContent === landmark.name) return;
+  folioEl.textContent = folio(landmark.n);
+  nameEl.textContent = landmark.name;
+  /* replay the 140ms cross-fade the way a React key change does */
+  wrap.style.animation = "none";
+  void wrap.offsetWidth;
+  wrap.style.animation = "";
+}
+
+/* --------------------------------------------------------------------------
+   The observation band: the chrome's height plus its rule down to 45% of the
+   pane, and the LAST landmark intersecting it wins — so a long section whose
+   head has already passed the rule keeps the guide word until the next head
+   crosses. Same rule as GuideWord.tsx, measured against the pane.
+   -------------------------------------------------------------------------- */
+function trackPane(pane, root, barHeight){
+  var sections = pane.querySelectorAll("[data-landmark]");
+  var queued = false;
+  function read(){
+    queued = false;
+    var box = pane.getBoundingClientRect();
+    var top = barHeight + 1;
+    var bottom = box.height * 0.45;
+    var hit = LANDMARKS[0], i, j, r, t, b, id;
+    for(i=0;i<sections.length;i++){
+      r = sections[i].getBoundingClientRect();
+      t = r.top - box.top;
+      b = r.bottom - box.top;
+      if(t < bottom && b > top){
+        id = sections[i].getAttribute("data-landmark");
+        for(j=0;j<LANDMARKS.length;j++) if(LANDMARKS[j].id === id) hit = LANDMARKS[j];
+      }
+    }
+    setCurrent(root, hit);
+  }
+  pane.addEventListener("scroll", function(){
+    if(queued) return;
+    queued = true;
+    requestAnimationFrame(read);
+  }, {passive:true});
+  read();
+}
+
+/* --- the mark stages and the lockup options ----------------------------- */
+var stages = document.querySelectorAll("[data-mark]");
+for(var s=0;s<stages.length;s++) stages[s].innerHTML = MARK;
+
+var LOCKUPS = [
+  {inner: MARK, title:"Glyph alone",
+   why:"The only option that fits the rail at the 980px breakpoint, where the track is 88px. It also kills the drift the text wordmark has: a fixed-height glyph does not grow with the rail the way an 18px nowrap word does. Recognition rests entirely on the mark."},
+  {inner: MARK + '<span class="w display">Rakeez</span>', title:"Glyph and wordmark",
+   why:"Needs c1 to stand on, so it only works with variant 03. Reads fastest for a first-time visitor, and the wordmark is reset in Archivo rather than lifted from the artwork, so the page keeps two faces."},
+  {inner: '<span class="w display">Rakeez</span>', title:"Wordmark alone",
+   why:"What ships today. Nothing is wrong with it except that the brand asset exists and is a better fit for this grid than type is — and at the breakpoint the word very nearly fills the rail it stands in."}
+];
+
+var lockups = document.getElementById("lockups");
+for(var q=0;q<LOCKUPS.length;q++){
+  var lk = LOCKUPS[q];
+  lockups.appendChild(el(
+    '<div class="lockrow">' +
+      '<div class="cap"><span class="n">' + String(q+1).padStart(2,"0") + '</span>' +
+      '<span class="t apparatus">' + esc(lk.title) + '</span></div>' +
+      '<div class="lbar">' + lk.inner + '</div>' +
+      '<p>' + esc(lk.why) + '</p>' +
+    '</div>'
+  ));
+}
+
+/* --- the compare strip: four bars adjacent, frozen on one destination ---- */
+var compare = document.getElementById("compare");
+for(var a=0;a<VARIANTS.length;a++){
+  var v = VARIANTS[a];
+  var block = el(
+    '<div>' +
+      '<div class="cap"><span class="n">' + v.n + '</span>' +
+      '<span class="t apparatus">' + esc(v.title) + '</span></div>' +
+      '<div class="frame ' + v.key + '">' + bar(v) + '</div>' +
+    '</div>'
+  );
+  compare.appendChild(block);
+  setCurrent(block, LANDMARKS[3]);
+  wireThemeButtons(block);
+}
+
+/* --- the live panes ------------------------------------------------------ */
+var panes = document.getElementById("panes");
+for(var c=0;c<VARIANTS.length;c++){
+  var vv = VARIANTS[c];
+  var wrap = el(
+    '<div class="variant">' +
+      '<div class="hdr">' +
+        '<h3 class="display">' + esc(vv.title) + '</h3>' +
+        '<span class="n">Variant ' + vv.n + '</span>' +
+      '</div>' +
+      '<p class="why">' + esc(vv.blurb) + '</p>' +
+      '<p class="cost">' + esc(vv.cost) + '</p>' +
+      '<div class="frame ' + vv.key + '"><div class="pane">' + bar(vv) + mockBody() + '</div></div>' +
+      '<p class="hint">Scroll inside the pane — the marker and the guide word move together.</p>' +
+    '</div>'
+  );
+  panes.appendChild(wrap);
+  wireThemeButtons(wrap);
+  trackPane(wrap.querySelector(".pane"), wrap, vv.key === "v4" ? 56 : 46);
+}
+
+wireThemeButtons(document.querySelector(".themebox"));
+</script>
+</body>
+</html>

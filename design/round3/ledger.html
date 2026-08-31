@@ -1,0 +1,1187 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rakeez Solutions — Statement of Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RAKEEZ SOLUTIONS — THE LEDGER
+   The company set as its own statement of account.
+   ============================================================ */
+
+/* ---------- palette: light ---------- */
+:root{
+  color-scheme:light;
+  --ground:#FBFAF7;
+  --band:#F2F0E9;
+  --band-2:#EAE7DD;
+  --deep:#16140E;
+  --deep-2:#221F16;
+  --ink:#16140E;
+  --ink-2:#4A463B;
+  --ink-3:#6D6656;
+  --on-deep:#F4F1E7;
+  --on-deep-2:#A9A290;
+  --rule:#D6D1C2;
+  --rule-2:#BAB3A0;
+  --rule-ink:#16140E;
+  --amber:#F59E0B;
+  --amber-text:#9A5507;
+  --amber-on-deep:#F5A81C;
+  --sel:#F59E0B33;
+
+  --f-display:"Bodoni Moda","Bodoni 72",Didot,Georgia,"Times New Roman",serif;
+  --f-text:"Archivo","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  --f-fig:"Archivo","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  --lh-display:0.94;
+  --lh-text:1.6;
+  --lh-tight:1.25;
+
+  --wrap:1300px;
+  --pad:clamp(18px,4.2vw,60px);
+  --gutter:clamp(18px,2.6vw,44px);
+}
+
+/* ---------- palette: dark (designed, not inverted) ---------- */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#13110C;
+  --band:#1B1811;
+  --band-2:#232016;
+  --deep:#0A0906;
+  --deep-2:#141109;
+  --ink:#F1EDE2;
+  --ink-2:#B9B3A2;
+  --ink-3:#8B8473;
+  --on-deep:#F1EDE2;
+  --on-deep-2:#9A9382;
+  --rule:#332E21;
+  --rule-2:#4A4331;
+  --rule-ink:#EFEADE;
+  --amber:#F59E0B;
+  --amber-text:#F0A82A;
+  --amber-on-deep:#F5A81C;
+  --sel:#F59E0B3D;
+}
+
+/* ---------- arabic ---------- */
+html[lang="ar"]{
+  --f-display:"Tajawal","Segoe UI",Tahoma,sans-serif;
+  --f-text:"Tajawal","Segoe UI",Tahoma,sans-serif;
+  --f-fig:"Archivo","Segoe UI",Tahoma,sans-serif;
+  --lh-display:1.34;
+  --lh-text:1.95;
+  --lh-tight:1.62;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:var(--sel)}
+
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--f-text);
+  font-size:16px;
+  line-height:var(--lh-text);
+  font-variant-numeric:tabular-nums slashed-zero;
+  font-feature-settings:"tnum" 1,"zero" 1;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4,p,figure,ul,ol,dl{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
+
+/* ---------- shared apparatus ---------- */
+.label{
+  font-family:var(--f-text);
+  font-size:.6875rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-variation-settings:"wdth" 92;
+  color:var(--ink-3);
+  line-height:1.4;
+}
+[dir="rtl"] .label{letter-spacing:0;text-transform:none;font-variation-settings:normal;font-size:.8125rem}
+
+/* Figures are their own bidi island: without this, a trailing "+" or "%"
+   is a neutral character and the RTL algorithm renders "50+" as "+50". */
+.fig,.counter{
+  font-family:var(--f-fig);
+  font-variant-numeric:tabular-nums slashed-zero;
+  font-feature-settings:"tnum" 1,"zero" 1;
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+bdi{font-family:var(--f-fig);font-variant-numeric:tabular-nums slashed-zero;font-feature-settings:"tnum" 1,"zero" 1}
+
+/* superscript note references — figures, so they get their own bidi island too */
+.nref{
+  font-family:var(--f-fig);font-size:.625rem;font-weight:700;color:var(--amber-text);
+  vertical-align:super;text-decoration:none;margin-inline-start:.22em;
+  direction:ltr;unicode-bidi:isolate;
+}
+.nref:hover{text-decoration:underline}
+/* on the dark bands the light-mode amber-text is too dark to clear 4.5:1 */
+.narrative .nref,.balance .nref,.foot .nref{color:var(--amber-on-deep)}
+
+/* the accountant's double rule — the page uses it exactly once */
+.double{border:0;height:12px;background:transparent;position:relative;overflow:hidden}
+.double::before,.double::after{content:"";position:absolute;inset-inline:0;height:3px;background:var(--amber)}
+.double::before{inset-block-start:0}
+.double::after{inset-block-end:0}
+
+/* ---------- skip link ---------- */
+.skip{
+  position:absolute;inset-block-start:-200px;inset-inline-start:var(--pad);z-index:99;
+  background:var(--amber);color:#16140E;padding:.6rem 1rem;font-weight:700;font-size:.8125rem;
+  text-decoration:none;
+}
+.skip:focus,.skip:focus-visible{inset-block-start:.5rem}
+
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+main:focus{outline:none}
+main:focus-visible{outline:2px solid var(--amber);outline-offset:-4px}
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.topbar{
+  position:sticky;inset-block-start:0;z-index:40;
+  background:var(--ground);
+  border-block-end:2px solid var(--rule-ink);
+}
+.topbar-in{display:flex;align-items:center;gap:var(--gutter);min-height:56px}
+.mark{
+  display:inline-flex;align-items:baseline;gap:.45rem;text-decoration:none;
+  font-family:var(--f-display);font-size:1.0625rem;font-weight:700;line-height:1;white-space:nowrap;
+}
+html[lang="ar"] .mark{font-family:var(--f-text);font-weight:800}
+.mark-no{font-family:var(--f-fig);font-size:.625rem;font-weight:700;letter-spacing:.14em;color:var(--ink-3)}
+[dir="rtl"] .mark-no{letter-spacing:0}
+
+.nav{display:flex;align-items:center;gap:clamp(10px,1.7vw,26px);margin-inline-start:auto}
+.nav a{
+  text-decoration:none;font-size:.8125rem;font-weight:600;color:var(--ink-2);
+  padding-block:6px;border-block-end:2px solid transparent;font-variation-settings:"wdth" 94;
+}
+.nav a:hover{color:var(--ink);border-block-end-color:var(--amber)}
+[dir="rtl"] .nav a{font-size:.9375rem;font-variation-settings:normal}
+
+.tools{display:flex;align-items:center;gap:6px;margin-inline-start:var(--gutter)}
+.tool{
+  font-family:var(--f-text);font-size:.625rem;font-weight:700;letter-spacing:.1em;
+  background:transparent;color:var(--ink-3);border:1px solid var(--ink-3);
+  padding:5px 8px;cursor:pointer;line-height:1;
+}
+.tool:hover{color:var(--ink);border-color:var(--ink)}
+[dir="rtl"] .tool{letter-spacing:0}
+
+/* small screens: the nav does not vanish — it drops to a scrollable second line */
+@media (max-width:880px){
+  .topbar-in{flex-wrap:wrap;gap:12px;padding-block-start:8px}
+  .tools{margin-inline-start:auto}
+  .nav{
+    order:3;flex-basis:100%;margin-inline-start:0;
+    gap:18px;overflow-x:auto;scrollbar-width:none;
+    padding-block-end:2px;border-block-start:1px solid var(--rule);padding-block-start:6px;
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap}
+}
+
+/* ============================================================
+   HERO — the statement head. Left-set, asymmetric.
+   ============================================================ */
+.hero{padding-block:clamp(38px,7vw,86px) clamp(30px,5vw,58px)}
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(220px,296px);
+  column-gap:var(--gutter);
+  align-items:start;
+}
+.hero-eyebrow{grid-column:1;margin-block-end:clamp(12px,2vw,24px)}
+.hero-title{
+  grid-column:1;
+  font-family:var(--f-display);font-optical-sizing:auto;font-weight:700;
+  font-size:clamp(2.55rem,6.6vw,5.5rem);
+  line-height:var(--lh-display);letter-spacing:-.021em;
+  margin-block-end:clamp(16px,2.4vw,28px);
+}
+html[lang="ar"] .hero-title{font-weight:800;letter-spacing:0}
+.hero-rule{grid-column:1/-1;margin-block-end:clamp(18px,2.6vw,30px)}
+.hero-rule .bar{height:4px;background:var(--rule-ink);width:100%}
+.hero-body{grid-column:1;max-width:58ch}
+.hero-sub{
+  font-family:var(--f-display);font-size:clamp(1.15rem,2.2vw,1.65rem);
+  font-weight:500;font-style:italic;line-height:var(--lh-tight);margin-block-end:.9rem;
+}
+html[lang="ar"] .hero-sub{font-family:var(--f-text);font-style:normal;font-weight:500}
+.hero-desc{color:var(--ink-2);max-width:52ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:clamp(20px,3vw,34px)}
+
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-text);
+  font-size:.875rem;font-weight:700;letter-spacing:.02em;padding:.85rem 1.4rem;
+  text-decoration:none;cursor:pointer;border:2px solid var(--rule-ink);
+  background:transparent;color:var(--ink);
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:#16140E}
+.btn-primary:hover{background:#D98A06;border-color:#D98A06}
+.btn-ghost:hover{background:var(--rule-ink);color:var(--ground)}
+[dir="rtl"] .btn{letter-spacing:0}
+.arrow{display:inline-block;line-height:1}
+[dir="rtl"] .arrow{scale:-1 1}
+
+.particulars{grid-column:2;grid-row:1/4;border-block-start:3px solid var(--rule-ink);padding-block-start:10px}
+.prow{
+  display:grid;grid-template-columns:1fr auto;gap:.8rem;align-items:baseline;
+  padding-block:9px;border-block-end:1px solid var(--rule);
+}
+.prow dt{
+  font-size:.6875rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);font-variation-settings:"wdth" 90;
+}
+[dir="rtl"] .prow dt{letter-spacing:0;text-transform:none;font-size:.8125rem;font-variation-settings:normal}
+.prow dd{margin:0;font-size:.8125rem;font-weight:600;text-align:end;color:var(--ink)}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-eyebrow,.hero-title,.hero-body,.hero-rule{grid-column:1}
+  .particulars{grid-column:1;grid-row:auto;margin-block-start:clamp(26px,5vw,44px)}
+}
+
+/* ============================================================
+   SCHEDULE 1 — SERVICES. The ledger body.
+   ============================================================ */
+.schedule{padding-block:clamp(34px,5vw,68px) clamp(34px,5vw,72px)}
+.sched-head{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  column-gap:var(--gutter);row-gap:14px;align-items:end;
+  margin-block-end:clamp(22px,3.4vw,40px);
+}
+.sched-title{
+  font-family:var(--f-display);font-weight:600;font-size:clamp(1.9rem,4vw,3.1rem);
+  line-height:var(--lh-display);letter-spacing:-.015em;
+}
+html[lang="ar"] .sched-title{font-weight:700;letter-spacing:0}
+.sched-note{color:var(--ink-2);font-size:.9375rem;max-width:46ch;align-self:end}
+
+@media (max-width:820px){.sched-head{grid-template-columns:minmax(0,1fr)}}
+
+/* column head row — the classic ledger head: hair above, heavy below */
+.colhead{
+  display:grid;
+  grid-template-columns:5.5rem minmax(0,1.02fr) minmax(0,1.5fr) 3.2rem;
+  column-gap:var(--gutter);
+  border-block-start:1px solid var(--rule-2);
+  border-block-end:3px solid var(--rule-ink);
+  padding-block:8px;
+}
+.colhead span:last-child{text-align:end}
+
+.entry{
+  display:grid;
+  grid-template-columns:5.5rem minmax(0,1.02fr) minmax(0,1.5fr) 3.2rem;
+  column-gap:var(--gutter);
+  align-items:start;
+  padding-block:clamp(20px,2.4vw,30px);
+  border-block-end:1px solid var(--rule);
+  transition:background .2s ease;
+}
+.entry:nth-of-type(even){background:var(--band)}
+.entry:hover{background:var(--band-2)}
+.entry:last-of-type{border-block-end:3px solid var(--rule-ink)}
+.entry-code{
+  font-family:var(--f-fig);font-size:1rem;font-weight:700;color:var(--amber-text);
+  letter-spacing:.02em;padding-block-start:.35rem;
+}
+.entry-name{
+  font-family:var(--f-display);font-weight:600;
+  font-size:clamp(1.35rem,2.5vw,2.05rem);line-height:var(--lh-tight);letter-spacing:-.012em;
+}
+html[lang="ar"] .entry-name{font-weight:700;letter-spacing:0}
+.entry-desc{color:var(--ink-2);font-size:.9375rem;padding-block-start:.3rem;max-width:48ch}
+.entry-note{text-align:end;padding-block-start:.5rem}
+.entry-note .nref{vertical-align:baseline;font-size:.75rem}
+
+/* the ledger's vertical column ruling, on the reference column */
+.entry-note,.colhead span:last-child{
+  border-inline-start:2px solid var(--amber);
+  padding-inline-start:.6rem;
+  margin-inline-start:calc(var(--gutter) * -0.5);
+}
+
+@media (max-width:820px){
+  .colhead{display:none}
+  .entry{
+    grid-template-columns:minmax(0,1fr) auto;
+    column-gap:14px;row-gap:8px;
+    padding-inline:12px;
+  }
+  .entry-code{grid-column:1;grid-row:1;font-size:.8125rem;padding-block-start:0}
+  .entry-note{grid-column:2;grid-row:1;padding-block-start:0;margin-inline-start:0;border-inline-start:2px solid var(--amber)}
+  .entry-name{grid-column:1/-1;grid-row:2}
+  .entry-desc{grid-column:1/-1;grid-row:3;max-width:none}
+}
+
+/* ============================================================
+   NOTE TO THE STATEMENT — the region that breaks the table
+   ============================================================ */
+.narrative{background:var(--deep);color:var(--on-deep);padding-block:clamp(52px,8vw,110px)}
+:root[data-theme="dark"] .narrative{background:#221E15;border-block:3px solid var(--amber)}
+.narrative .label{color:var(--amber-on-deep)}
+.narr-in{max-width:min(100%,1040px);margin-inline:auto}
+.narr-title{
+  font-family:var(--f-display);font-weight:500;font-style:italic;
+  font-size:clamp(1.85rem,4.6vw,3.6rem);line-height:1.08;letter-spacing:-.015em;
+  margin-block:clamp(16px,2.4vw,26px) clamp(24px,3.4vw,40px);
+  max-width:22ch;
+}
+html[lang="ar"] .narr-title{font-family:var(--f-text);font-style:normal;font-weight:700;letter-spacing:0;line-height:1.42;max-width:24ch}
+.narr-body{
+  color:var(--on-deep-2);font-size:1.0625rem;line-height:1.75;
+  columns:2;column-gap:clamp(28px,4vw,64px);column-rule:1px solid rgba(245,158,11,.32);
+  max-width:none;
+}
+html[lang="ar"] .narr-body{line-height:2.05}
+:root[data-theme="dark"] .narr-body{color:var(--ink-2)}
+@media (max-width:760px){.narr-body{columns:1}}
+
+/* ============================================================
+   THE FOOTING — the four stats as a statement that resolves
+   ============================================================ */
+.footing{padding-block:clamp(44px,6vw,84px) 0}
+.footing-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.9rem 1.4rem;
+  margin-block-end:clamp(20px,3vw,34px);
+}
+.footing-title{
+  font-family:var(--f-display);font-weight:600;font-size:clamp(1.6rem,3.2vw,2.5rem);
+  line-height:var(--lh-tight);letter-spacing:-.015em;
+}
+html[lang="ar"] .footing-title{font-weight:700;letter-spacing:0}
+
+.stmt{border-block-start:3px solid var(--rule-ink)}
+.srow{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 3.4rem clamp(7rem,15vw,11.5rem);
+  column-gap:var(--gutter);align-items:baseline;
+  padding-block:clamp(14px,1.7vw,20px);
+  border-block-end:1px solid var(--rule);
+}
+.srow-particular{font-size:clamp(1rem,1.7vw,1.25rem);font-weight:500}
+.srow-note{text-align:end}
+.srow-note .nref{vertical-align:baseline;font-size:.75rem;margin-inline-start:0}
+.srow-fig{
+  text-align:end;font-family:var(--f-fig);font-weight:700;
+  font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1;letter-spacing:-.02em;
+  border-inline-start:2px solid var(--amber);padding-inline-start:.7rem;
+  font-variant-numeric:tabular-nums slashed-zero;
+}
+.srow-sub{border-block-end:0}
+.srow-sub .srow-particular{color:var(--ink-2);font-size:.9375rem;font-weight:600}
+/* the working shown, so the ruled-off figure is visibly derived and not a sum */
+.working{
+  color:var(--ink-3);font-family:var(--f-fig);font-weight:700;font-size:.8125rem;
+  margin-inline-start:.55em;font-variant-numeric:tabular-nums slashed-zero;white-space:nowrap;
+}
+.srow-sub .srow-fig{font-size:clamp(1.15rem,2.2vw,1.6rem);color:var(--ink-2);font-weight:600}
+.subrule{
+  display:grid;grid-template-columns:minmax(0,1fr) 3.4rem clamp(7rem,15vw,11.5rem);
+  column-gap:var(--gutter);
+}
+.subrule i{grid-column:3;height:2px;background:var(--rule-ink);display:block}
+
+@media (max-width:640px){
+  .srow,.subrule{grid-template-columns:minmax(0,1fr) 2.2rem minmax(4.5rem,auto)}
+}
+
+/* ---- the closing balance: full-bleed, one oversized figure, double rule ---- */
+.balance{
+  background:var(--deep);color:var(--on-deep);
+  margin-block-start:clamp(38px,5vw,72px);
+  padding-block:clamp(38px,5.5vw,72px) clamp(30px,4vw,54px);
+}
+.balance .label{color:var(--amber-on-deep)}
+.bal-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  column-gap:var(--gutter);align-items:end;
+}
+.bal-left{padding-block-end:clamp(6px,1vw,14px)}
+.bal-word{
+  font-family:var(--f-display);font-weight:600;font-style:italic;
+  font-size:clamp(1.5rem,3.4vw,2.7rem);line-height:1.1;margin-block-start:.5rem;
+}
+html[lang="ar"] .bal-word{font-family:var(--f-text);font-style:normal;font-weight:700;line-height:1.45}
+.bal-fig{
+  font-family:var(--f-fig);font-weight:800;
+  font-size:clamp(5.5rem,17vw,13rem);line-height:.8;letter-spacing:-.045em;
+  color:var(--amber-on-deep);text-align:end;
+  font-variant-numeric:tabular-nums slashed-zero;
+  font-variation-settings:"wdth" 100;
+}
+.balance .double{margin-block-start:clamp(14px,1.8vw,22px)}
+.bal-foot{
+  display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:space-between;
+  margin-block-start:clamp(14px,2vw,22px);color:var(--on-deep-2);font-size:.8125rem;
+}
+:root[data-theme="dark"] .bal-foot{color:var(--ink-3)}
+@media (max-width:620px){
+  .bal-grid{grid-template-columns:minmax(0,1fr)}
+  .bal-fig{text-align:start;margin-block-start:.4rem}
+}
+
+/* ============================================================
+   PORTFOLIO — the tally. No table at all.
+   ============================================================ */
+.tally-sec{padding-block:clamp(48px,7vw,96px)}
+.tally-head{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  column-gap:var(--gutter);row-gap:18px;align-items:end;
+  padding-block-end:clamp(18px,2.4vw,28px);border-block-end:3px solid var(--rule-ink);
+}
+.tally-title{
+  font-family:var(--f-display);font-weight:600;font-size:clamp(2rem,5vw,3.6rem);
+  line-height:var(--lh-display);letter-spacing:-.02em;
+}
+html[lang="ar"] .tally-title{font-weight:800;letter-spacing:0}
+.tally-sub{color:var(--ink-2);margin-block-start:.5rem;max-width:44ch}
+@media (max-width:700px){.tally-head{grid-template-columns:minmax(0,1fr)}}
+
+.tally{
+  display:flex;flex-wrap:wrap;gap:clamp(12px,2.2vw,30px);
+  padding-block:clamp(26px,4vw,48px);align-items:flex-end;
+}
+.tally-g{display:block;color:var(--ink);flex:0 0 auto}
+.tally-g svg{display:block;height:clamp(38px,5.4vw,62px);width:auto;overflow:visible}
+[dir="rtl"] .tally-g svg{scale:-1 1}
+.tally-plus{
+  font-family:var(--f-fig);font-weight:800;font-size:clamp(2rem,4.4vw,3.4rem);
+  line-height:.8;color:var(--amber-text);align-self:flex-end;
+}
+.tally-foot{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;
+  border-block-start:1px solid var(--rule);padding-block-start:clamp(16px,2.2vw,24px);
+}
+.tally-legend{color:var(--ink-2);font-size:.875rem;max-width:46ch}
+.tally-count{text-align:end;line-height:1.15}
+.tally-count .fig{
+  font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:800;letter-spacing:-.03em;
+  color:var(--ink);display:inline-block;
+}
+.textlink{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:700;
+  text-decoration:none;border-block-end:2px solid var(--amber);padding-block-end:3px;white-space:nowrap;
+}
+.textlink:hover{color:var(--amber-text)}
+@media (max-width:700px){.tally-count{text-align:start}}
+
+/* ============================================================
+   CONTACT — remittance advice, dot leaders
+   ============================================================ */
+.contact{
+  background:var(--band);
+  border-block-start:3px solid var(--rule-ink);
+  padding-block:clamp(44px,6.5vw,88px);
+}
+:root[data-theme="dark"] .contact{background:var(--band)}
+.contact-grid{
+  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);
+  column-gap:clamp(28px,5vw,88px);row-gap:clamp(28px,4vw,48px);align-items:start;
+}
+@media (max-width:880px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+.contact-title{
+  font-family:var(--f-display);font-weight:600;font-size:clamp(2rem,4.6vw,3.4rem);
+  line-height:var(--lh-display);letter-spacing:-.02em;margin-block:clamp(10px,1.6vw,18px) clamp(14px,2vw,22px);
+}
+html[lang="ar"] .contact-title{font-weight:800;letter-spacing:0}
+.contact-cta-text{color:var(--ink-2);max-width:34ch;margin-block-end:clamp(20px,3vw,30px)}
+
+.leaders{border-block-start:2px solid var(--rule-2)}
+.leader{
+  display:flex;align-items:baseline;gap:.7rem;
+  padding-block:clamp(11px,1.5vw,15px);border-block-end:1px solid var(--rule);
+}
+.leader-k{
+  flex:0 0 auto;font-size:.6875rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);font-variation-settings:"wdth" 90;
+}
+[dir="rtl"] .leader-k{letter-spacing:0;text-transform:none;font-size:.8125rem;font-variation-settings:normal}
+.leader-fill{flex:1 1 auto;min-width:1.5rem;border-block-end:1px dotted var(--rule-2);translate:0 -.28em}
+.leader-v{flex:0 0 auto;font-size:.9375rem;font-weight:600;text-align:end;text-decoration:none}
+a.leader-v:hover{color:var(--amber-text);text-decoration:underline}
+
+/* ============================================================
+   FOOTER — notes to the statement + registration
+   ============================================================ */
+.foot{background:var(--deep-2);color:var(--on-deep);padding-block:clamp(44px,6vw,80px) clamp(28px,4vw,44px)}
+:root[data-theme="dark"] .foot{background:var(--deep);border-block-start:1px solid var(--rule)}
+.foot .label{color:var(--amber-on-deep)}
+.foot-grid{
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  column-gap:clamp(28px,5vw,80px);row-gap:clamp(30px,4vw,48px);align-items:start;
+}
+@media (max-width:880px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
+
+.notes{margin-block-start:14px;border-block-start:1px solid rgba(245,158,11,.34)}
+.note{
+  display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:.9rem;
+  padding-block:9px;border-block-end:1px solid rgba(255,255,255,.09);
+  font-size:.875rem;color:var(--on-deep-2);line-height:1.6;
+}
+.note-body{min-width:0}
+:root[data-theme="dark"] .note{border-block-end-color:var(--rule);color:var(--ink-2)}
+html[lang="ar"] .note{line-height:1.95}
+.note-id{
+  font-family:var(--f-fig);font-weight:700;color:var(--amber-on-deep);font-size:.8125rem;
+  unicode-bidi:isolate;text-align:start;white-space:nowrap;
+}
+html[lang="ar"] .note-id{font-family:var(--f-text)}
+
+.reg{border-block-start:1px solid rgba(245,158,11,.34);margin-block-start:14px}
+.reg-row{padding-block:clamp(12px,1.6vw,16px);border-block-end:1px solid rgba(255,255,255,.09)}
+:root[data-theme="dark"] .reg-row{border-block-end-color:var(--rule)}
+.reg-k{font-size:.6875rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--on-deep-2);display:block;margin-block-end:4px}
+[dir="rtl"] .reg-k{letter-spacing:0;text-transform:none;font-size:.8125rem}
+:root[data-theme="dark"] .reg-k{color:var(--ink-3)}
+.reg-v{
+  font-family:var(--f-fig);font-weight:700;font-size:clamp(1.15rem,2.6vw,1.75rem);
+  letter-spacing:.01em;line-height:1.15;font-variant-numeric:tabular-nums slashed-zero;
+  display:block;
+}
+
+.foot-mark{
+  font-family:var(--f-display);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.5rem);
+  line-height:1.05;letter-spacing:-.02em;
+}
+html[lang="ar"] .foot-mark{font-family:var(--f-text);font-weight:800;letter-spacing:0;line-height:1.4}
+.foot-tag{color:var(--on-deep-2);margin-block-start:.5rem;font-size:.9375rem}
+:root[data-theme="dark"] .foot-tag{color:var(--ink-2)}
+.foot-end{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;
+  margin-block-start:clamp(30px,4vw,46px);padding-block-start:16px;
+  border-block-start:1px solid rgba(255,255,255,.12);
+  font-size:.75rem;color:var(--on-deep-2);
+}
+:root[data-theme="dark"] .foot-end{border-block-start-color:var(--rule);color:var(--ink-3)}
+
+/* ============================================================
+   MOTION — one orchestrated moment: the footing tots up
+   ============================================================ */
+.hero-rule .bar{width:0;animation:draw 900ms cubic-bezier(.22,.61,.36,1) 180ms forwards}
+@keyframes draw{to{width:100%}}
+
+.double::before,.double::after{width:0}
+.balance.is-in .double::before,.balance.is-in .double::after{animation:drawi 760ms cubic-bezier(.22,.61,.36,1) 320ms forwards}
+@keyframes drawi{to{width:100%}}
+
+.reveal{opacity:0;translate:0 14px;transition:opacity .6s ease,translate .6s cubic-bezier(.22,.61,.36,1)}
+.balance.is-in .reveal{opacity:1;translate:0 0}
+.balance.is-in .reveal.d1{transition-delay:.08s}
+.balance.is-in .reveal.d2{transition-delay:.16s}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-rule .bar{width:100%;animation:none}
+  .double::before,.double::after{width:100%;animation:none}
+  .reveal{opacity:1;translate:none;transition:none}
+  .entry,.btn,.nav a{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to statement</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="mark" href="#home">
+      <span data-t="brand">Rakeez</span>
+      <span class="mark-no" data-t="brandNo">SOLUTIONS</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#home" data-t="navHome">Home</a>
+      <a href="#services" data-t="navServices">Services</a>
+      <a href="#about" data-t="navAbout">About</a>
+      <a href="#portfolio" data-t="navPortfolio">Portfolio</a>
+      <a href="#contact" data-t="navContact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="tool" id="langBtn" type="button" aria-label="Switch to Arabic">العربية</button>
+      <button class="tool" id="themeBtn" type="button" aria-label="Switch to dark theme" data-t="themeDark">DARK</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero wrap" id="home">
+    <div class="hero-grid">
+      <p class="label hero-eyebrow" data-t="stmtLabel">Statement of Account</p>
+      <h1 class="hero-title" data-t="heroTitle">Rakeez Solutions</h1>
+      <div class="hero-rule"><div class="bar"></div></div>
+      <div class="hero-body">
+        <p class="hero-sub" data-t="heroSub">Your Partner in Digital Excellence</p>
+        <p class="hero-desc" data-t="heroDesc">We transform ideas into powerful digital solutions. Professional website development and custom software services tailored to your business needs.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact"><span data-t="ctaPrimary">Get Started</span> <span class="arrow" aria-hidden="true">&#8594;</span></a>
+          <a class="btn btn-ghost" href="#portfolio" data-t="ctaSecondary">View Our Work</a>
+        </div>
+      </div>
+      <aside class="particulars" aria-label="Statement particulars">
+        <dl>
+          <div class="prow"><dt data-t="pAccount">Account name</dt><dd data-t="pAccountV">Rakeez Solutions</dd></div>
+          <div class="prow"><dt data-t="pLocation">Location</dt><dd data-t="pLocationV">Riyadh, Saudi Arabia</dd></div>
+          <div class="prow"><dt data-t="pPeriod">Period</dt><dd><span class="fig">3+</span> <span data-t="pPeriodV">years</span><a class="nref" href="#n3">3</a></dd></div>
+          <div class="prow"><dt data-t="pReg">Registration</dt><dd><span data-t="crShort">CR</span> <bdi dir="ltr">7051048473</bdi></dd></div>
+          <div class="prow"><dt data-t="pHours">Service hours</dt><dd><bdi dir="ltr">48</bdi> <span data-t="pHoursV">hrs / week</span><a class="nref" href="#n6">6</a></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== SCHEDULE 1 — SERVICES ==================== -->
+  <section class="schedule wrap" id="services" aria-labelledby="schedTitle">
+    <div class="sched-head">
+      <div>
+        <p class="label" style="margin-block-end:10px" data-t="sched1">Schedule 1 — Services</p>
+        <h2 class="sched-title" id="schedTitle" data-t="servicesSub">Digital Solutions</h2>
+      </div>
+      <p class="sched-note" data-t="servicesDesc">We offer end-to-end digital services to help your business thrive in the modern world</p>
+    </div>
+
+    <div class="colhead label" aria-hidden="true">
+      <span data-t="colAccount">Account</span>
+      <span data-t="colParticulars">Particulars</span>
+      <span data-t="colScope">Scope</span>
+      <span data-t="colNote">Note</span>
+    </div>
+
+    <article class="entry">
+      <div class="entry-code fig">4100</div>
+      <h3 class="entry-name" data-t="s1Name">Website Development</h3>
+      <p class="entry-desc" data-t="s1Desc">Modern, responsive websites built with cutting-edge technologies to establish your online presence.</p>
+      <div class="entry-note"><a class="nref" href="#n1">1</a></div>
+    </article>
+
+    <article class="entry">
+      <div class="entry-code fig">4200</div>
+      <h3 class="entry-name" data-t="s2Name">Software Development</h3>
+      <p class="entry-desc" data-t="s2Desc">Tailored software solutions designed to streamline operations and boost productivity.</p>
+      <div class="entry-note"><a class="nref" href="#n1">1</a></div>
+    </article>
+
+    <article class="entry">
+      <div class="entry-code fig">4300</div>
+      <h3 class="entry-name" data-t="s3Name">Financial Consulting</h3>
+      <p class="entry-desc" data-t="s3Desc">Improving Cash Flow: Preparing a Financial Plan for Your Project, Analyzing Your Company&#8217;s Financial Performance</p>
+      <div class="entry-note"><a class="nref" href="#n2">2</a></div>
+    </article>
+
+    <article class="entry">
+      <div class="entry-code fig">4400</div>
+      <h3 class="entry-name" data-t="s4Name">Cloud Solutions</h3>
+      <p class="entry-desc" data-t="s4Desc">Scalable cloud infrastructure and migration services for modern businesses.</p>
+      <div class="entry-note"><a class="nref" href="#n1">1</a></div>
+    </article>
+  </section>
+
+  <!-- ==================== NOTE TO THE STATEMENT (breaks the table) ==================== -->
+  <section class="narrative" id="about" aria-labelledby="narrTitle">
+    <div class="wrap">
+      <div class="narr-in">
+        <p class="label" data-t="narrLabel">Note to the statement</p>
+        <h2 class="narr-title" id="narrTitle" data-t="aboutSub">Building Digital Excellence Since Day One</h2>
+        <p class="narr-body" data-t="aboutDesc">We are a team of passionate developers, designers, and digital strategists committed to delivering exceptional results. Our mission is to help businesses thrive in the digital age through innovative technology solutions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== THE FOOTING ==================== -->
+  <section class="footing" aria-labelledby="footTitle">
+    <div class="wrap">
+      <div class="footing-head">
+        <h2 class="footing-title" id="footTitle" data-t="footingTitle">Summary of the account</h2>
+        <p class="label" data-t="footingAs">As reported to date</p>
+      </div>
+
+      <div class="stmt">
+        <div class="srow">
+          <div class="srow-particular" data-t="st1">Projects Completed</div>
+          <div class="srow-note"><a class="nref" href="#n1" id="n1ref">1</a></div>
+          <div class="srow-fig"><span class="counter" data-count="50" data-suffix="+">50+</span></div>
+        </div>
+        <div class="srow">
+          <div class="srow-particular" data-t="st2">Happy Clients</div>
+          <div class="srow-note"><a class="nref" href="#n2">2</a></div>
+          <div class="srow-fig"><span class="counter" data-count="50" data-suffix="+">50+</span></div>
+        </div>
+        <div class="srow">
+          <div class="srow-particular" data-t="st3">Years of Experience</div>
+          <div class="srow-note"><a class="nref" href="#n3">3</a></div>
+          <div class="srow-fig"><span class="counter" data-count="3" data-suffix="+">3+</span></div>
+        </div>
+        <div class="subrule" aria-hidden="true"><i></i></div>
+        <div class="srow srow-sub">
+          <div class="srow-particular"><span data-t="st4">Average projects per year</span><span class="working"><bdi dir="ltr">50 &#247; 3</bdi></span></div>
+          <div class="srow-note"><a class="nref" href="#n4">4</a></div>
+          <div class="srow-fig"><span class="counter" data-count="16.7" data-dec="1">16.7</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- closing balance — the one loud moment on the page -->
+    <div class="balance" id="balance">
+      <div class="wrap">
+        <div class="bal-grid">
+          <div class="bal-left">
+            <p class="label reveal" data-t="balLabel">Closing balance</p>
+            <p class="bal-word reveal d1" data-t="st5">Client Satisfaction</p>
+          </div>
+          <div class="bal-fig reveal d2"><span class="counter" data-count="100" data-suffix="%">100%</span></div>
+        </div>
+      </div>
+      <!-- the accountant's double underline, run edge to edge of the page -->
+      <div class="double" role="presentation"></div>
+      <div class="wrap">
+        <div class="bal-foot">
+          <span><span data-t="balNote">Nothing outstanding on the account.</span><a class="nref" href="#n5">5</a></span>
+          <span data-t="balRef">Statement of account &#183; Riyadh, Saudi Arabia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PORTFOLIO — the tally ==================== -->
+  <section class="tally-sec wrap" id="portfolio" aria-labelledby="tallyTitle">
+    <div class="tally-head">
+      <div>
+        <p class="label" style="margin-block-end:12px" data-t="sched2">Schedule 2 — Work delivered</p>
+        <h2 class="tally-title" id="tallyTitle" data-t="portTitle">Our Work</h2>
+        <p class="tally-sub" data-t="portSub">Discover our latest projects and success stories</p>
+      </div>
+      <p class="tally-count"><span class="fig">50+</span><br><span class="label" data-t="tallyCount">entries posted</span></p>
+    </div>
+
+    <div class="tally" id="tally" role="img" aria-label="Fifty projects completed"></div>
+
+    <div class="tally-foot">
+      <p class="tally-legend"><span data-t="tallyLegend">One stroke, one project delivered. Fifty posted to date; the account is still open.</span><a class="nref" href="#n1">1</a></p>
+      <a class="textlink" href="#contact"><span data-t="ctaPrimary3">Get Started</span> <span class="arrow" aria-hidden="true">&#8594;</span></a>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="label" data-t="remittance">Remittance details</p>
+        <h2 class="contact-title" id="contactTitle" data-t="contactTitle">Get In Touch</h2>
+        <p class="contact-cta-text" data-t="servicesCta">Ready to transform your business? Let&#8217;s discuss your project</p>
+        <a class="btn btn-primary" href="mailto:it@rakeezsolutions.sa"><span data-t="ctaPrimary2">Get Started</span> <span class="arrow" aria-hidden="true">&#8594;</span></a>
+      </div>
+
+      <div class="leaders">
+        <div class="leader">
+          <span class="leader-k" data-t="lEmail">Email</span>
+          <span class="leader-fill" aria-hidden="true"></span>
+          <a class="leader-v" href="mailto:it@rakeezsolutions.sa"><bdi dir="ltr">it@rakeezsolutions.sa</bdi></a>
+        </div>
+        <div class="leader">
+          <span class="leader-k" data-t="lPhone">Telephone</span>
+          <span class="leader-fill" aria-hidden="true"></span>
+          <a class="leader-v" href="tel:+966536499916"><bdi dir="ltr">+966 53 649 9916</bdi></a>
+        </div>
+        <div class="leader">
+          <span class="leader-k" data-t="lAddress">Address</span>
+          <span class="leader-fill" aria-hidden="true"></span>
+          <span class="leader-v" data-t="lAddressV">Riyadh, Saudi Arabia</span>
+        </div>
+        <div class="leader">
+          <span class="leader-k" data-t="lShort">Short address</span>
+          <span class="leader-fill" aria-hidden="true"></span>
+          <span class="leader-v"><bdi dir="ltr">RUQA4308</bdi></span>
+        </div>
+        <div class="leader">
+          <span class="leader-k" data-t="lHours">Hours</span>
+          <span class="leader-fill" aria-hidden="true"></span>
+          <span class="leader-v"><span data-t="lHoursV">Sat&#8211;Thu</span> <bdi dir="ltr">9AM&#8211;5PM</bdi></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <section aria-labelledby="notesTitle">
+      <p class="label" id="notesTitle" data-t="notesTitle">Notes to the statement</p>
+      <div class="notes">
+        <div class="note" id="n1"><span class="note-id">n.1</span><span class="note-body"><span data-t="note1">Projects delivered to date, across all service accounts.</span></span></div>
+        <div class="note" id="n2"><span class="note-id">n.2</span><span class="note-body"><span data-t="note2">Distinct clients served.</span></span></div>
+        <div class="note" id="n3"><span class="note-id">n.3</span><span class="note-body"><span data-t="note3">Years in continuous operation.</span></span></div>
+        <div class="note" id="n4"><span class="note-id">n.4</span><span class="note-body"><span data-t="note4a">Projects per year, being</span> <bdi dir="ltr">50 &#247; 3</bdi><span data-t="note4b">, rounded.</span></span></div>
+        <div class="note" id="n5"><span class="note-id">n.5</span><span class="note-body"><span data-t="note5">Client satisfaction as reported at handover; the account is settled in full.</span></span></div>
+        <div class="note" id="n6"><span class="note-id">n.6</span><span class="note-body"><span data-t="note6a">Service hours per week: Saturday to Thursday,</span> <bdi dir="ltr">9AM&#8211;5PM</bdi><span data-t="note6b">.</span></span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="regTitle">
+      <p class="foot-mark" data-t="heroTitle2">Rakeez Solutions</p>
+      <p class="foot-tag" data-t="footTag">Your Partner in Digital Excellence</p>
+      <p class="label" id="regTitle" style="margin-block-start:clamp(24px,3vw,36px)" data-t="regTitle">Registration</p>
+      <div class="reg">
+        <div class="reg-row">
+          <span class="reg-k" data-t="crLong">Commercial registration</span>
+          <span class="reg-v"><bdi dir="ltr">7051048473</bdi></span>
+        </div>
+        <div class="reg-row">
+          <span class="reg-k" data-t="vatLong">VAT registration</span>
+          <span class="reg-v"><bdi dir="ltr">314093078100003</bdi></span>
+        </div>
+        <div class="reg-row">
+          <span class="reg-k" data-t="lShort2">Short address</span>
+          <span class="reg-v"><bdi dir="ltr">RUQA4308</bdi></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <div class="foot-end">
+      <span data-t="copy">&#169; 2026 Rakeez Solutions. Riyadh, Saudi Arabia.</span>
+      <span data-t="endMark">End of statement</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------
+     STRINGS
+     ------------------------------------------------------------------ */
+  var EN = {
+    skip:"Skip to statement",
+    brand:"Rakeez", brandNo:"SOLUTIONS",
+    navHome:"Home", navServices:"Services", navAbout:"About",
+    navPortfolio:"Portfolio", navContact:"Contact",
+    themeDark:"DARK", themeLight:"LIGHT",
+
+    stmtLabel:"Statement of Account",
+    heroTitle:"Rakeez Solutions", heroTitle2:"Rakeez Solutions",
+    heroSub:"Your Partner in Digital Excellence",
+    heroDesc:"We transform ideas into powerful digital solutions. Professional website development and custom software services tailored to your business needs.",
+    ctaPrimary:"Get Started", ctaPrimary2:"Get Started", ctaPrimary3:"Get Started",
+    ctaSecondary:"View Our Work",
+
+    pAccount:"Account name", pAccountV:"Rakeez Solutions",
+    pLocation:"Location", pLocationV:"Riyadh, Saudi Arabia",
+    pPeriod:"Period", pPeriodV:"years",
+    pReg:"Registration", crShort:"CR",
+    pHours:"Service hours", pHoursV:"hrs / week",
+
+    sched1:"Schedule 1 — Services",
+    servicesSub:"Digital Solutions",
+    servicesDesc:"We offer end-to-end digital services to help your business thrive in the modern world",
+    colAccount:"Account", colParticulars:"Particulars", colScope:"Scope", colNote:"Note",
+    s1Name:"Website Development",
+    s1Desc:"Modern, responsive websites built with cutting-edge technologies to establish your online presence.",
+    s2Name:"Software Development",
+    s2Desc:"Tailored software solutions designed to streamline operations and boost productivity.",
+    s3Name:"Financial Consulting",
+    s3Desc:"Improving Cash Flow: Preparing a Financial Plan for Your Project, Analyzing Your Company’s Financial Performance",
+    s4Name:"Cloud Solutions",
+    s4Desc:"Scalable cloud infrastructure and migration services for modern businesses.",
+
+    narrLabel:"Note to the statement",
+    aboutSub:"Building Digital Excellence Since Day One",
+    aboutDesc:"We are a team of passionate developers, designers, and digital strategists committed to delivering exceptional results. Our mission is to help businesses thrive in the digital age through innovative technology solutions.",
+
+    footingTitle:"Summary of the account",
+    footingAs:"As reported to date",
+    st1:"Projects Completed", st2:"Happy Clients", st3:"Years of Experience",
+    st4:"Average projects per year", st5:"Client Satisfaction",
+    balLabel:"Closing balance",
+    balNote:"Nothing outstanding on the account.",
+    balRef:"Statement of account · Riyadh, Saudi Arabia",
+
+    sched2:"Schedule 2 — Work delivered",
+    portTitle:"Our Work",
+    portSub:"Discover our latest projects and success stories",
+    tallyLegend:"One stroke, one project delivered. Fifty posted to date; the account is still open.",
+    tallyCount:"entries posted",
+
+    remittance:"Remittance details",
+    contactTitle:"Get In Touch",
+    servicesCta:"Ready to transform your business? Let’s discuss your project",
+    lEmail:"Email", lPhone:"Telephone", lAddress:"Address", lAddressV:"Riyadh, Saudi Arabia",
+    lShort:"Short address", lShort2:"Short address", lHours:"Hours", lHoursV:"Sat–Thu",
+
+    notesTitle:"Notes to the statement",
+    note1:"Projects delivered to date, across all service accounts.",
+    note2:"Distinct clients served.",
+    note3:"Years in continuous operation.",
+    note4a:"Projects per year, being", note4b:", rounded.",
+    note5:"Client satisfaction as reported at handover; the account is settled in full.",
+    note6a:"Service hours per week: Saturday to Thursday,", note6b:".",
+
+    regTitle:"Registration",
+    crLong:"Commercial registration", vatLong:"VAT registration",
+    footTag:"Your Partner in Digital Excellence",
+    copy:"© 2026 Rakeez Solutions. Riyadh, Saudi Arabia.",
+    endMark:"End of statement",
+    docTitle:"Rakeez Solutions — Statement of Account",
+    notePrefix:"n."
+  };
+
+  var AR = {
+    skip:"تخطَّ إلى الكشف",
+    brand:"ركيز", brandNo:"للحلول",
+    navHome:"الرئيسية", navServices:"الخدمات", navAbout:"من نحن",
+    navPortfolio:"أعمالنا", navContact:"اتصل بنا",
+    themeDark:"داكن", themeLight:"فاتح",
+
+    stmtLabel:"كشف حساب",
+    heroTitle:"حلول ركيز", heroTitle2:"حلول ركيز",
+    heroSub:"شريكك في التميز الرقمي",
+    heroDesc:"نحول الأفكار إلى حلول رقمية قوية. خدمات تطوير مواقع احترافية وحلول برمجية مخصصة تناسب احتياجات عملك.",
+    ctaPrimary:"ابدأ الآن", ctaPrimary2:"ابدأ الآن", ctaPrimary3:"ابدأ الآن",
+    ctaSecondary:"شاهد أعمالنا",
+
+    pAccount:"اسم الحساب", pAccountV:"حلول ركيز",
+    pLocation:"الموقع", pLocationV:"الرياض، المملكة العربية السعودية",
+    pPeriod:"الفترة", pPeriodV:"سنوات",
+    pReg:"التسجيل", crShort:"س.ت",
+    pHours:"ساعات العمل", pHoursV:"ساعة أسبوعياً",
+
+    sched1:"الجدول الأول — الخدمات",
+    servicesSub:"الحلول الرقمية",
+    servicesDesc:"نقدم خدمات رقمية متكاملة لمساعدة عملك على الازدهار في العالم الحديث",
+    colAccount:"رقم الحساب", colParticulars:"البيان", colScope:"النطاق", colNote:"إيضاح",
+    s1Name:"تطوير المواقع",
+    s1Desc:"مواقع حديثة ومتجاوبة مبنية بأحدث التقنيات لتأسيس تواجدك الرقمي.",
+    s2Name:"تطوير البرمجيات",
+    s2Desc:"حلول برمجية مخصصة مصممة لتبسيط العمليات وتعزيز الإنتاجية.",
+    s3Name:"الاستشارات المالية",
+    s3Desc:"وتحسين التدفق النقدي إعداد خطة مالية لمشروعك، تحليل الأداء المالي لشركتك",
+    s4Name:"الحلول السحابية",
+    s4Desc:"بنية تحتية سحابية قابلة للتطوير وخدمات الترحيل للشركات الحديثة.",
+
+    narrLabel:"إيضاح مرفق بالكشف",
+    aboutSub:"نبني التميز الرقمي منذ اليوم الأول",
+    aboutDesc:"نحن فريق من المطورين والمصممين والاستراتيجيين الرقميين المتحمسين الملتزمين بتقديم نتائج استثنائية. مهمتنا هي مساعدة الشركات على الازدهار في العصر الرقمي من خلال حلول تقنية مبتكرة.",
+
+    footingTitle:"ملخص الحساب",
+    footingAs:"وفق المسجَّل حتى تاريخه",
+    st1:"مشروع مكتمل", st2:"عميل راضٍ", st3:"سنوات خبرة",
+    st4:"متوسط المشاريع سنوياً", st5:"رضا العملاء",
+    balLabel:"الرصيد الختامي",
+    balNote:"لا يوجد أي مستحق على الحساب.",
+    balRef:"كشف حساب · الرياض، المملكة العربية السعودية",
+
+    sched2:"الجدول الثاني — الأعمال المنجزة",
+    portTitle:"أعمالنا",
+    portSub:"اكتشف أحدث مشاريعنا وقصص نجاحنا",
+    tallyLegend:"كل علامة تمثل مشروعاً منجزاً. خمسون قيداً حتى تاريخه، والحساب لا يزال مفتوحاً.",
+    tallyCount:"قيداً مسجّلاً",
+
+    remittance:"بيانات التواصل",
+    contactTitle:"تواصل معنا",
+    servicesCta:"هل أنت مستعد لتحويل عملك؟ دعنا نناقش مشروعك",
+    lEmail:"البريد الإلكتروني", lPhone:"الهاتف", lAddress:"العنوان",
+    lAddressV:"الرياض، المملكة العربية السعودية",
+    lShort:"العنوان المختصر", lShort2:"العنوان المختصر", lHours:"أوقات العمل", lHoursV:"السبت – الخميس",
+
+    notesTitle:"إيضاحات مرفقة بالكشف",
+    note1:"المشاريع المنجزة حتى تاريخه عبر جميع حسابات الخدمات.",
+    note2:"عدد العملاء المتعاملين.",
+    note3:"سنوات العمل المتواصل.",
+    note4a:"المشاريع سنوياً، أي", note4b:" بعد التقريب.",
+    note5:"رضا العملاء المسجَّل عند التسليم؛ الحساب مسدَّد بالكامل.",
+    note6a:"ساعات العمل أسبوعياً: من السبت إلى الخميس،", note6b:".",
+
+    regTitle:"التسجيل",
+    crLong:"السجل التجاري", vatLong:"الرقم الضريبي",
+    footTag:"شريكك في التميز الرقمي",
+    copy:"© 2026 حلول ركيز. الرياض، المملكة العربية السعودية.",
+    endMark:"نهاية الكشف",
+    docTitle:"حلول ركيز — كشف حساب",
+    notePrefix:"إ."
+  };
+
+  var doc = document.documentElement;
+  var langBtn = document.getElementById("langBtn");
+  var themeBtn = document.getElementById("themeBtn");
+  var lang = "en";
+  var theme = "light";
+
+  /* ------------------------------------------------------------------
+     TALLY — 50 strokes, ten groups of five. Authored inline, no assets.
+     ------------------------------------------------------------------ */
+  (function buildTally() {
+    var host = document.getElementById("tally");
+    if (!host) return;
+    var NS = "http://www.w3.org/2000/svg";
+    for (var g = 0; g < 10; g++) {
+      var span = document.createElement("span");
+      span.className = "tally-g";
+      var svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", "0 0 24 30");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2.4");
+      svg.setAttribute("stroke-linecap", "square");
+      var xs = [3, 8.5, 14, 19.5];
+      for (var i = 0; i < xs.length; i++) {
+        var l = document.createElementNS(NS, "line");
+        l.setAttribute("x1", xs[i]); l.setAttribute("y1", 2);
+        l.setAttribute("x2", xs[i] - 1.1); l.setAttribute("y2", 28);
+        svg.appendChild(l);
+      }
+      var d = document.createElementNS(NS, "line");
+      d.setAttribute("x1", 0.5); d.setAttribute("y1", 25);
+      d.setAttribute("x2", 23);  d.setAttribute("y2", 5);
+      svg.appendChild(d);
+      span.appendChild(svg);
+      host.appendChild(span);
+    }
+    var plus = document.createElement("span");
+    plus.className = "tally-plus";
+    plus.setAttribute("aria-hidden", "true");
+    plus.textContent = "+";
+    host.appendChild(plus);
+  })();
+
+  /* ------------------------------------------------------------------
+     TRANSLATE
+     ------------------------------------------------------------------ */
+  function applyLang(next) {
+    lang = next;
+    var dict = lang === "ar" ? AR : EN;
+    var nodes = document.querySelectorAll("[data-t]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-t");
+      if (key === "themeDark") continue;
+      if (dict[key] !== undefined) nodes[i].textContent = dict[key];
+    }
+    doc.setAttribute("lang", lang);
+    doc.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    langBtn.textContent = lang === "ar" ? "EN" : "العربية";
+    langBtn.setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    syncThemeLabel();
+
+    document.title = dict.docTitle;
+
+    /* note markers carry a language prefix, so no Latin is left in the AR pass */
+    var ids = document.querySelectorAll(".note-id");
+    for (var k = 0; k < ids.length; k++) ids[k].textContent = dict.notePrefix + (k + 1);
+
+    var tallyImg = document.querySelector('.tally[role="img"]');
+    if (tallyImg) {
+      tallyImg.setAttribute(
+        "aria-label", lang === "ar" ? "خمسون مشروعاً منجزاً" : "Fifty projects completed"
+      );
+    }
+  }
+
+  function syncThemeLabel() {
+    var dict = lang === "ar" ? AR : EN;
+    themeBtn.textContent = theme === "dark" ? dict.themeLight : dict.themeDark;
+    themeBtn.setAttribute(
+      "aria-label",
+      theme === "dark"
+        ? (lang === "ar" ? "التبديل إلى الوضع الفاتح" : "Switch to light theme")
+        : (lang === "ar" ? "التبديل إلى الوضع الداكن" : "Switch to dark theme")
+    );
+  }
+
+  function applyTheme(next) {
+    theme = next;
+    doc.setAttribute("data-theme", theme);
+    syncThemeLabel();
+  }
+
+  langBtn.addEventListener("click", function () { applyLang(lang === "ar" ? "en" : "ar"); });
+  themeBtn.addEventListener("click", function () { applyTheme(theme === "dark" ? "light" : "dark"); });
+
+  /* review convenience: ?lang=ar&theme=dark opens a variant directly */
+  var q = new URLSearchParams(window.location.search);
+  applyLang(q.get("lang") === "ar" ? "ar" : "en");
+  applyTheme(q.get("theme") === "dark" ? "dark" : "light");
+
+  /* ------------------------------------------------------------------
+     MOTION — one moment: the footing tots up as the balance arrives
+     ------------------------------------------------------------------ */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var balance = document.getElementById("balance");
+  var stmt = document.querySelector(".stmt");
+
+  function tot(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    var start = null;
+    var dur = 1000;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(dec) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toFixed(dec) + suffix;
+    }
+    el.textContent = (0).toFixed(dec) + suffix;
+    requestAnimationFrame(step);
+  }
+
+  /* the statement tots up when it comes into view; the balance resolves
+     a beat later, when the closing band arrives. Two triggers, one moment. */
+  function once(target, threshold, run) {
+    if (!target) return;
+    var fired = false;
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting && !fired) {
+          fired = true;
+          run();
+          io.disconnect();
+        }
+      }
+    }, { threshold: threshold, rootMargin: "0px 0px -6% 0px" });
+    io.observe(target);
+  }
+
+  function totAll(root) {
+    var c = root.querySelectorAll(".counter");
+    for (var i = 0; i < c.length; i++) tot(c[i]);
+  }
+
+  if (!reduce && "IntersectionObserver" in window) {
+    once(stmt, 0.3, function () { totAll(stmt); });
+    once(balance, 0.3, function () {
+      balance.classList.add("is-in");
+      totAll(balance);
+    });
+  } else if (balance) {
+    balance.classList.add("is-in");
+  }
+})();
+</script>
+</body>
+</html>

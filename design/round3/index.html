@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rakeez — Round 3 Directions</title>
+<style>
+/* Deliberately plain instrument styling. Nothing here may compete with or
+   bias any of the three directions — this page is a contact sheet, not a
+   design. */
+:root{
+  color-scheme: light dark;
+  --bg:light-dark(#FBFBF9,#0A0A0A);
+  --fg:light-dark(#151513,#F2F2EF);
+  --mut:light-dark(#78766E,#97958C);
+  --line:light-dark(#E3E2DC,#272725);
+  --amber:#F59E0B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--fg);
+  font:16px/1.6 -apple-system,"Segoe UI",system-ui,sans-serif;
+  padding:clamp(28px,6vw,80px);
+}
+.wrap{max-width:960px;margin-inline:auto}
+h1{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.02em;font-weight:600}
+.intro{color:var(--mut);margin-block-start:14px;max-width:66ch}
+.intro b{color:var(--fg);font-weight:600}
+ol{list-style:none;margin-block-start:clamp(30px,5vw,52px);display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+li{background:var(--bg);padding:clamp(20px,3vw,30px)}
+.row{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.n{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mut);letter-spacing:.1em}
+a.t{font-size:clamp(19px,2.4vw,26px);font-weight:600;letter-spacing:-.015em;text-decoration:none;color:inherit}
+a.t:hover{color:var(--amber)}
+.d{color:var(--mut);margin-block-start:10px;max-width:70ch;font-size:15px}
+.meta{margin-block-start:12px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mut)}
+.sig{margin-block-start:12px;font-size:14px;padding-inline-start:14px;border-inline-start:2px solid var(--amber)}
+.note{margin-block-start:clamp(30px,5vw,52px);padding-block-start:20px;border-block-start:1px solid var(--line);color:var(--mut);font-size:14px;max-width:70ch}
+kbd{font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1px solid var(--line);padding:1px 5px;color:var(--fg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Rakeez — three new directions</h1>
+  <p class="intro">
+    Round three. The built site (<b>Galley Proof</b>) is untouched and still runs from
+    <b>my-app/</b>. These three take only its discipline — real copy, one bold move per
+    region, both themes designed, RTL correct from the start — and go somewhere else
+    entirely. Each is one self-contained HTML file: open it directly, no build step.
+  </p>
+  <p class="intro" style="margin-block-start:12px">
+    Every page has two controls, top corner: <kbd>العربية</kbd> swaps the whole page to
+    Arabic and flips it to RTL, and <kbd>Dark</kbd>/<kbd>Light</kbd> switches theme.
+    <b>Please judge all four states</b> — a direction that only works in English light
+    is not finished.
+  </p>
+
+  <ol>
+    <li>
+      <div class="row"><span class="n">A</span><a class="t" href="ledger.html">Closing Balance</a></div>
+      <p class="d">
+        Rakeez set as its own statement of account. A document head, then the four
+        services posted as ledger entries against chart-of-accounts codes, then a
+        footing that actually totals — with notes explaining where every number comes
+        from, so the figures are accountable rather than decorative.
+      </p>
+      <p class="sig">The closing balance: <b>100%</b> at full display size with the
+        accountant's double rule drawn edge-to-edge beneath it. That rule means
+        "final total, and it balances", and it appears exactly once on the page.</p>
+      <p class="meta">Bodoni Moda · Archivo · Tajawal — light default</p>
+    </li>
+
+    <li>
+      <div class="row"><span class="n">B</span><a class="t" href="signage.html">Fingerpost</a></div>
+      <p class="d">
+        The page run as a building's signage programme. Levels 00–04, sign types A–F,
+        so the numbering means something: services are directory entries, contact is a
+        door plate, and the footer is the statutory plate — which is exactly the sign
+        that legally carries a CR and VAT number. Scale does all the work: 11px plate
+        text beside 250px condensed display.
+      </p>
+      <p class="sig">A cascade of solid arrow-shaped sign blades stepping down from
+        the giant wordmark — pointing right in English, mirrored to point left in
+        Arabic — plus a fixed lift indicator tracking which level you are on.</p>
+      <p class="meta">Antonio · Barlow · Noto Kufi Arabic — light default</p>
+    </li>
+
+    <li>
+      <div class="row"><span class="n">C</span><a class="t" href="board.html">Split Flap</a></div>
+      <p class="d">
+        A live operations board — the kind that hangs in a hall and is read across a
+        room. Institutional and calm rather than "developer terminal": no window
+        chrome, no prompts, no glow, no green, and monospace confined to figures and
+        status. A placard carries the Riyadh clock and whether the desk is open right
+        now, computed from the real timezone.
+      </p>
+      <p class="sig">The name set in physical split-flap cards, each with a hairline
+        seam ruled across its middle, clattering into place on load. In Arabic it
+        flips word by word instead — splitting a joined Arabic word would break the
+        letterforms.</p>
+      <p class="meta">Archivo · DM Mono · Cairo — dark default</p>
+    </li>
+  </ol>
+
+  <p class="note">
+    All three use the real copy, the real figures (50+ / 50+ / 3+ / 100%) and the real
+    registration details. Nothing is invented marketing text. Round two's directions —
+    Galley Proof, Screen Proof, Drawing Set, Running Bond — are in
+    <kbd>../directions.html</kbd> and none of their territories are reused here.
+  </p>
+</div>
+</body>
+</html>

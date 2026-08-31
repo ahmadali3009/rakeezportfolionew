@@ -1,0 +1,42 @@
+<div class="ov-mock dir dir-d md">
+  <div class="md-nav"><b>Rakeez</b><span>Riyadh</span><span class="md-code">Set RKZ&middot;2026</span></div>
+  <div class="md-idx"><span>A&middot;01 Cover</span><span>A&middot;02</span><span>A&middot;03</span><span>A&middot;04</span></div>
+  <div class="md-body">
+    <div>
+      <div class="md-eye">Sheet A&middot;01 &mdash; cover</div>
+      <div class="md-h">Your partner in digital <em>excellence</em></div>
+      <div class="md-btns"><i></i><i></i></div>
+    </div>
+    <svg class="md-dwg" viewBox="0 0 96 100" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="md-h45" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="md-p" x1="0" y1="0" x2="0" y2="5"></line></pattern>
+        <pattern id="md-hv" width="5" height="5" patternUnits="userSpaceOnUse"><line class="md-p" x1="0" y1="0" x2="0" y2="5"></line></pattern>
+        <pattern id="md-hd" width="4" height="4" patternUnits="userSpaceOnUse"><circle class="md-pd" cx="2" cy="2" r="0.7"></circle></pattern>
+      </defs>
+      <line class="md-cl" x1="44" y1="4" x2="44" y2="76"></line>
+      <rect class="md-f" x="22" y="10" width="44" height="13" fill="url(#md-hd)"></rect>
+      <rect class="md-g" x="22" y="10" width="44" height="13"></rect>
+      <rect class="md-f" x="30" y="23" width="28" height="28" fill="url(#md-hv)"></rect>
+      <rect class="md-g" x="30" y="23" width="28" height="28"></rect>
+      <rect class="md-f" x="19" y="51" width="50" height="17" fill="url(#md-h45)"></rect>
+      <rect class="md-g" x="19" y="51" width="50" height="17"></rect>
+      <rect class="md-f" x="16" y="68.5" width="56" height="5" fill="url(#md-h45)"></rect>
+      <line class="md-g2" x1="6" y1="68" x2="82" y2="68"></line>
+      <path class="md-l" d="M22,16 L16,10 L2,10"></path>
+      <circle class="md-n" cx="22" cy="16" r="1.7"></circle>
+      <circle class="md-n" cx="30" cy="37" r="1.7"></circle>
+      <circle class="md-n" cx="19" cy="60" r="1.7"></circle>
+      <line class="md-e" x1="66" y1="10" x2="86" y2="10"></line>
+      <line class="md-e" x1="58" y1="23" x2="86" y2="23"></line>
+      <line class="md-e" x1="69" y1="51" x2="86" y2="51"></line>
+      <line class="md-e" x1="69" y1="68" x2="86" y2="68"></line>
+      <line class="md-d" x1="80" y1="10" x2="80" y2="68"></line>
+      <line class="md-d" x1="77" y1="12" x2="83" y2="8"></line>
+      <line class="md-d" x1="77" y1="25" x2="83" y2="21"></line>
+      <line class="md-d" x1="77" y1="53" x2="83" y2="49"></line>
+      <line class="md-d" x1="77" y1="70" x2="83" y2="66"></line>
+      <text class="md-t" x="0" y="88">ELEVATION &middot; 1:50</text>
+      <text class="md-t" x="0" y="97">SVC 01&ndash;03 &middot; 2700</text>
+    </svg>
+  </div>
+</div>

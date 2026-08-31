@@ -1,0 +1,303 @@
+<div class="dir dir-d">
+  <div class="w">
+
+    <header class="d-nav">
+      <a class="d-mark" href="#">
+        <svg class="d-glyph" width="15" height="18" viewBox="0 0 15 18" aria-hidden="true" focusable="false">
+          <rect x="0.5" y="2.5" width="14" height="3.4" fill="none"></rect>
+          <rect x="3.5" y="5.9" width="8" height="6.2" fill="none"></rect>
+          <rect x="0.5" y="12.1" width="14" height="3.4" fill="none"></rect>
+        </svg>Rakeez</a>
+      <nav class="d-links" aria-label="Primary">
+        <a href="#">Services</a><a href="#">About</a><a href="#">Portfolio</a><a href="#">Pricing</a><a href="#">Contact</a>
+      </nav>
+      <button class="d-btn" type="button">Get Started</button>
+    </header>
+
+    <div class="d-index">
+      <span class="d-set">Set RKZ&middot;2026 &middot; four sheets</span>
+      <ol class="d-sheets">
+        <li><a href="#" aria-current="page"><b>A&middot;01</b> Cover</a></li>
+        <li><a href="#"><b>A&middot;02</b> Arrangement</a></li>
+        <li><a href="#"><b>A&middot;03</b> Schedule</a></li>
+        <li><a href="#"><b>A&middot;04</b> Title block</a></li>
+      </ol>
+      <span class="d-revtag">Rev C</span>
+    </div>
+
+    <!-- ============ SHEET A-01 : COVER ============ -->
+    <section class="d-sheet">
+      <div class="d-shead">
+        <span class="d-code">A&middot;01</span>
+        <h2 class="d-stitle">Cover</h2>
+        <span class="d-line" aria-hidden="true"><i></i></span>
+        <span class="d-meta">Datum &plusmn;0.00</span>
+        <span class="d-meta">Scale 1:50</span>
+      </div>
+      <div class="d-hero">
+        <div class="d-vdim" aria-hidden="true">
+          <i class="d-tick"></i>
+          <span class="d-vfig">1620</span>
+          <i class="d-tick"></i>
+        </div>
+        <div>
+          <p class="d-eyebrow"><i aria-hidden="true"></i>Riyadh, Saudi Arabia - Est. 2020</p>
+          <h1 class="d-h1">Your partner in digital <em class="d-u">excellence</em></h1>
+          <p class="d-lede">We transform ideas into powerful digital solutions. Professional website development and custom software services tailored to your business needs.</p>
+          <div class="d-btns">
+            <button class="d-btn" type="button">Get Started</button>
+            <button class="d-btn d-btn--ghost" type="button">View our work</button>
+          </div>
+        </div>
+        <aside class="d-revblk">
+          <div class="d-rbh"><span>Revisions</span><span>This sheet</span></div>
+          <div class="d-rbr d-rbr--now"><b>C</b><span>2026&middot;08</span><span>Issued &mdash; current</span></div>
+          <div class="d-rbr"><b>B</b><span>2026&middot;03</span><span>Scope revised</span></div>
+          <div class="d-rbr"><b>A</b><span>2025&middot;11</span><span>Issued for review</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ SHEET A-02 : GENERAL ARRANGEMENT ============ -->
+    <section class="d-sheet">
+      <div class="d-shead">
+        <span class="d-code">A&middot;02</span>
+        <h2 class="d-stitle">General arrangement &mdash; delivery stack</h2>
+        <span class="d-line" aria-hidden="true"><i></i></span>
+        <span class="d-meta">Elevation &amp; plan</span>
+        <span class="d-meta">Datum +2700</span>
+      </div>
+      <div class="d-ga">
+        <i class="d-reg d-reg--a" aria-hidden="true"></i>
+        <i class="d-reg d-reg--b" aria-hidden="true"></i>
+        <i class="d-reg d-reg--c" aria-hidden="true"></i>
+        <i class="d-reg d-reg--d" aria-hidden="true"></i>
+
+        <div class="d-dwgwrap">
+          <svg class="d-dwg" viewBox="0 0 660 596" role="img" aria-labelledby="d-dwgt d-dwgd">
+            <title id="d-dwgt">Elevation and foundation plan of the Rakeez delivery stack</title>
+            <desc id="d-dwgd">A three-layer structure drawn as a pillar: cloud infrastructure is the foundation, software development the load-bearing structure, and website development the facade that people see. Dimension lines measure each layer; a section line cuts the foundation and is shown in plan below.</desc>
+            <defs>
+              <pattern id="d-h45" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line class="d-pl" x1="0" y1="0" x2="0" y2="9"></line>
+              </pattern>
+              <pattern id="d-hv" width="8" height="8" patternUnits="userSpaceOnUse">
+                <line class="d-pl" x1="0" y1="0" x2="0" y2="8"></line>
+              </pattern>
+              <pattern id="d-hd" width="7" height="7" patternUnits="userSpaceOnUse">
+                <circle class="d-pd" cx="3.5" cy="3.5" r="0.9"></circle>
+              </pattern>
+            </defs>
+
+            <text class="d-svgcap" x="24" y="30">ELEVATION &mdash; RAKEEZ DELIVERY STACK</text>
+            <text class="d-svgcap" x="636" y="30" text-anchor="end">DWG RKZ&middot;GA&middot;01</text>
+
+            <line class="d-cl" x1="340" y1="62" x2="340" y2="422"></line>
+
+            <rect class="d-fill" x="215" y="110" width="250" height="60" fill="url(#d-hd)"></rect>
+            <rect class="d-geo" x="215" y="110" width="250" height="60"></rect>
+            <rect class="d-fill" x="245" y="170" width="190" height="130" fill="url(#d-hv)"></rect>
+            <rect class="d-geo" x="245" y="170" width="190" height="130"></rect>
+            <rect class="d-fill" x="210" y="300" width="260" height="80" fill="url(#d-h45)"></rect>
+            <rect class="d-geo" x="210" y="300" width="260" height="80"></rect>
+
+            <rect class="d-fill" x="150" y="381" width="380" height="11" fill="url(#d-h45)"></rect>
+            <line class="d-geo2" x1="96" y1="380" x2="604" y2="380"></line>
+            <text class="d-svgcap" x="96" y="373">DATUM &plusmn;0.00</text>
+
+            <path class="d-lead" d="M215,140 L187,112 L28,112"></path>
+            <circle class="d-node" cx="215" cy="140" r="2.9"></circle>
+            <text class="d-svgcode" x="28" y="94">SVC&middot;01</text>
+            <text class="d-svgname" x="28" y="107">Website development</text>
+            <text class="d-svgsub" x="28" y="124">LAYER 03 &middot; PRESENTATION</text>
+
+            <path class="d-lead" d="M245,235 L217,207 L28,207"></path>
+            <circle class="d-node" cx="245" cy="235" r="2.9"></circle>
+            <text class="d-svgcode" x="28" y="189">SVC&middot;02</text>
+            <text class="d-svgname" x="28" y="202">Software development</text>
+            <text class="d-svgsub" x="28" y="219">LAYER 02 &middot; LOGIC</text>
+
+            <path class="d-lead" d="M210,340 L182,312 L28,312"></path>
+            <circle class="d-node" cx="210" cy="340" r="2.9"></circle>
+            <text class="d-svgcode" x="28" y="294">SVC&middot;03</text>
+            <text class="d-svgname" x="28" y="307">Cloud solutions</text>
+            <text class="d-svgsub" x="28" y="324">LAYER 01 &middot; INFRASTRUCTURE</text>
+
+            <circle class="d-geo" cx="140" cy="356" r="12"></circle>
+            <text class="d-svgbub" x="140" y="360" text-anchor="middle">A</text>
+            <line class="d-geo" x1="152" y1="356" x2="178" y2="356"></line>
+            <path class="d-solid" d="M158,362 L172,362 L165,374 Z"></path>
+            <line class="d-cut" x1="178" y1="356" x2="462" y2="356"></line>
+            <line class="d-geo" x1="462" y1="356" x2="488" y2="356"></line>
+            <path class="d-solid" d="M468,362 L482,362 L475,374 Z"></path>
+            <circle class="d-geo" cx="500" cy="356" r="12"></circle>
+            <text class="d-svgbub" x="500" y="360" text-anchor="middle">A</text>
+
+            <line class="d-ext" x1="470" y1="110" x2="612" y2="110"></line>
+            <line class="d-ext" x1="440" y1="170" x2="553" y2="170"></line>
+            <line class="d-ext" x1="475" y1="300" x2="553" y2="300"></line>
+            <line class="d-ext" x1="475" y1="380" x2="612" y2="380"></line>
+
+            <line class="d-dim d-anim" x1="545" y1="110" x2="545" y2="380"></line>
+            <line class="d-tk" x1="539" y1="115" x2="551" y2="105"></line>
+            <line class="d-tk" x1="539" y1="175" x2="551" y2="165"></line>
+            <line class="d-tk" x1="539" y1="305" x2="551" y2="295"></line>
+            <line class="d-tk" x1="539" y1="385" x2="551" y2="375"></line>
+            <text class="d-svgnum" x="557" y="144">0600</text>
+            <text class="d-svgnum" x="557" y="239">1300</text>
+            <text class="d-svgnum" x="557" y="344">0800</text>
+
+            <line class="d-dim d-anim" x1="604" y1="110" x2="604" y2="380"></line>
+            <line class="d-tk" x1="598" y1="115" x2="610" y2="105"></line>
+            <line class="d-tk" x1="598" y1="385" x2="610" y2="375"></line>
+            <rect class="d-mask" x="608" y="236" width="30" height="14"></rect>
+            <text class="d-svgnum" x="612" y="248">2700</text>
+
+            <line class="d-ext" x1="210" y1="384" x2="210" y2="414"></line>
+            <line class="d-ext" x1="470" y1="384" x2="470" y2="414"></line>
+            <line class="d-dim d-anim" x1="210" y1="406" x2="470" y2="406"></line>
+            <line class="d-tk" x1="204" y1="411" x2="216" y2="401"></line>
+            <line class="d-tk" x1="464" y1="411" x2="476" y2="401"></line>
+            <rect class="d-mask" x="316" y="390" width="48" height="14"></rect>
+            <text class="d-svgnum" x="340" y="401" text-anchor="middle">2600</text>
+
+            <line class="d-ext" x1="24" y1="436" x2="636" y2="436"></line>
+
+            <text class="d-svgcap" x="24" y="458">SECTION A&ndash;A &mdash; PLAN AT FOUNDATION</text>
+            <line class="d-cl" x1="48" y1="522" x2="176" y2="522"></line>
+            <line class="d-cl" x1="112" y1="462" x2="112" y2="580"></line>
+            <rect class="d-fill" x="64" y="474" width="96" height="96" fill="url(#d-h45)"></rect>
+            <rect class="d-geo" x="64" y="474" width="96" height="96"></rect>
+            <rect class="d-mask" x="77" y="487" width="70" height="70"></rect>
+            <rect class="d-fill" x="77" y="487" width="70" height="70" fill="url(#d-hv)"></rect>
+            <rect class="d-geo" x="77" y="487" width="70" height="70"></rect>
+            <text class="d-svgnote" x="24" y="592">FOOTPRINT 2600 &times; 2600</text>
+
+            <text class="d-svgcap" x="250" y="458">KEY</text>
+            <rect class="d-fill" x="250" y="472" width="32" height="15" fill="url(#d-hd)"></rect>
+            <rect class="d-geo" x="250" y="472" width="32" height="15"></rect>
+            <text class="d-svgleg" x="294" y="484">SVC&middot;01 PRESENTATION</text>
+            <rect class="d-fill" x="250" y="498" width="32" height="15" fill="url(#d-hv)"></rect>
+            <rect class="d-geo" x="250" y="498" width="32" height="15"></rect>
+            <text class="d-svgleg" x="294" y="510">SVC&middot;02 LOGIC</text>
+            <rect class="d-fill" x="250" y="524" width="32" height="15" fill="url(#d-h45)"></rect>
+            <rect class="d-geo" x="250" y="524" width="32" height="15"></rect>
+            <text class="d-svgleg" x="294" y="536">SVC&middot;03 INFRASTRUCTURE</text>
+
+            <text class="d-svgcap" x="250" y="562">SCALE BAR &mdash; METRES</text>
+            <rect class="d-accf" x="250" y="570" width="44" height="8"></rect>
+            <rect class="d-solid" x="338" y="570" width="44" height="8"></rect>
+            <rect class="d-solid" x="426" y="570" width="44" height="8"></rect>
+            <rect class="d-geo" x="250" y="570" width="220" height="8"></rect>
+            <text class="d-svgnote" x="250" y="590" text-anchor="middle">0</text>
+            <text class="d-svgnote" x="294" y="590" text-anchor="middle">10</text>
+            <text class="d-svgnote" x="338" y="590" text-anchor="middle">20</text>
+            <text class="d-svgnote" x="382" y="590" text-anchor="middle">30</text>
+            <text class="d-svgnote" x="426" y="590" text-anchor="middle">40</text>
+            <text class="d-svgnote" x="470" y="590" text-anchor="middle">50</text>
+
+            <text class="d-svgcap" x="512" y="458">NOTES</text>
+            <text class="d-svgnote" x="512" y="478">1 &mdash; DIMENSIONS IN MM.</text>
+            <text class="d-svgnote" x="512" y="498">2 &mdash; THREE LAYERS ARE</text>
+            <text class="d-svgnote" x="524" y="510">ISSUED AS ONE SYSTEM.</text>
+            <text class="d-svgnote" x="512" y="530">3 &mdash; FOUNDATION DENOTES</text>
+            <text class="d-svgnote" x="524" y="542">CLOUD INFRASTRUCTURE.</text>
+            <text class="d-svgnote" x="512" y="562">4 &mdash; RAKEEZ MEANS PILLARS.</text>
+          </svg>
+        </div>
+
+        <div class="d-sched">
+          <div class="d-schh">Schedule of quantities</div>
+          <div class="d-schrow"><span>Projects completed</span><i aria-hidden="true"></i><b>50+</b></div>
+          <div class="d-schrow"><span>Happy clients</span><i aria-hidden="true"></i><b>50+</b></div>
+          <div class="d-schrow"><span>Years of experience</span><i aria-hidden="true"></i><b>3+</b></div>
+          <div class="d-schrow"><span>Client satisfaction</span><i aria-hidden="true"></i><b>100%</b></div>
+          <p class="d-schnote">Quantities recorded at issue of Rev C. Figures verified against delivery records held in Riyadh.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SHEET A-03 : SCHEDULE OF SERVICES ============ -->
+    <section class="d-sheet">
+      <div class="d-shead">
+        <span class="d-code">A&middot;03</span>
+        <h2 class="d-stitle">Schedule of services</h2>
+        <span class="d-line" aria-hidden="true"><i></i></span>
+        <span class="d-meta">Keyed to A&middot;02</span>
+        <span class="d-meta">3 items</span>
+      </div>
+      <div class="d-tab">
+        <div class="d-thead">
+          <span>Ref</span><span>Key</span><span>Service</span><span>Scope</span><span>Layer</span>
+        </div>
+        <a class="d-row" href="#">
+          <span class="d-ref">SVC&middot;01</span>
+          <span class="d-key d-key--a" aria-hidden="true"></span>
+          <h3>Website Development</h3>
+          <p>Modern, responsive websites built with cutting-edge technologies to establish your online presence.</p>
+          <span class="d-tier">03 Presentation</span>
+        </a>
+        <a class="d-row" href="#">
+          <span class="d-ref">SVC&middot;02</span>
+          <span class="d-key d-key--b" aria-hidden="true"></span>
+          <h3>Software Development</h3>
+          <p>Tailored software solutions designed to streamline operations and boost productivity.</p>
+          <span class="d-tier">02 Logic</span>
+        </a>
+        <a class="d-row" href="#">
+          <span class="d-ref">SVC&middot;03</span>
+          <span class="d-key d-key--c" aria-hidden="true"></span>
+          <h3>Cloud Solutions</h3>
+          <p>Scalable cloud infrastructure and migration services for modern businesses.</p>
+          <span class="d-tier">01 Infrastructure</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ SHEET A-04 : TITLE BLOCK ============ -->
+    <section class="d-sheet">
+      <div class="d-shead">
+        <span class="d-code">A&middot;04</span>
+        <h2 class="d-stitle">Title block &amp; issue</h2>
+        <span class="d-line" aria-hidden="true"><i></i></span>
+        <span class="d-meta">End of set</span>
+      </div>
+      <div class="d-tb">
+        <div class="d-tbc d-tbc--stmt">
+          <h2>Ready to transform your business? Let&rsquo;s discuss your project.</h2>
+          <div class="d-btns"><button class="d-btn" type="button">Request a quote</button></div>
+        </div>
+        <div class="d-tbc d-w5">
+          <span class="d-tbl">Drawing title</span>
+          <span class="d-tbv">Rakeez &mdash; digital delivery, elevation &amp; plan</span>
+        </div>
+        <div class="d-tbc d-w2">
+          <span class="d-tbl">Scale</span>
+          <div class="d-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="d-barx" aria-hidden="true"><span>0</span><span>50 M</span></div>
+        </div>
+        <div class="d-tbc d-w2">
+          <span class="d-tbl">Date</span>
+          <span class="d-tbv">2026&middot;08</span>
+        </div>
+        <div class="d-tbc d-w1">
+          <span class="d-tbl">Rev</span>
+          <span class="d-tbv">C</span>
+        </div>
+        <div class="d-tbc d-w7">
+          <span class="d-tbl">Client &middot; legal entity</span>
+          <span class="d-tbv">Rakeez Solutions Consulting Co. &middot; Riyadh 13248 &middot; CR 7051048473</span>
+        </div>
+        <div class="d-tbc d-w3">
+          <span class="d-tbl">Drawn &middot; checked</span>
+          <span class="d-tbv">RKZ Studio &middot; RKZ Eng.</span>
+        </div>
+        <div class="d-tbc d-w2">
+          <span class="d-tbl">Sheet</span>
+          <span class="d-tbv">A&middot;04 of 04</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>

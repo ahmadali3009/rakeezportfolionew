@@ -1,0 +1,2526 @@
+<title>Rakeez Design Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Archivo:wdth,wght@62..125,100..900&family=Big+Shoulders:opsz,wght@10..72,300..700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Readex+Pro:wght@300..700&display=swap">
+<style>
+/* ============================================================
+   LAB CHROME — deliberately plain instrument styling so it never
+   competes with or biases any of the four directions.
+   Nothing here may be direction-specific.
+   ============================================================ */
+:root{
+  color-scheme: light dark;
+  --lab-bg:    light-dark(#FBFBF9, #0A0A0A);
+  --lab-panel: light-dark(#FFFFFF, #131312);
+  --lab-fg:    light-dark(#151513, #F2F2EF);
+  --lab-muted: light-dark(#78766E, #97958C);
+  --lab-line:  light-dark(#E3E2DC, #272725);
+  --lab-accent:#F59E0B;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+:root[data-theme="light"]{ color-scheme: light; }
+:root[data-theme="dark"]{  color-scheme: dark; }
+
+*{ box-sizing: border-box; }
+body{
+  margin:0;
+  background: var(--lab-bg);
+  color: var(--lab-fg);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+}
+a{ color: inherit; }
+:focus-visible{ outline: 2px solid var(--lab-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+
+.lab{
+  position: sticky; inset-block-start:0; z-index: 60;
+  display:flex; align-items:center; gap:18px;
+  padding-inline: 16px; height:54px;
+  background: color-mix(in oklab, var(--lab-panel) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-block-end:1px solid var(--lab-line);
+  overflow-x:auto; scrollbar-width:none;
+}
+.lab::-webkit-scrollbar{ display:none; }
+.lab-id{
+  display:flex; align-items:center; gap:8px;
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color: var(--lab-muted); white-space:nowrap;
+}
+.lab-id b{ color: var(--lab-fg); font-weight:500; letter-spacing:.14em; }
+.lab-dot{ width:7px; height:7px; background: var(--lab-accent); border-radius:50%; flex:none; }
+.lab-tabs{ display:flex; gap:2px; margin-inline-start:auto; }
+.tab{
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color: var(--lab-muted); background:none; border:1px solid transparent;
+  padding:7px 11px; cursor:pointer; white-space:nowrap; border-radius:3px;
+  transition: color .15s, background .15s, border-color .15s;
+}
+.tab:hover{ color: var(--lab-fg); }
+.tab[aria-selected="true"]{
+  color: var(--lab-fg); border-color: var(--lab-line);
+  background: color-mix(in oklab, var(--lab-accent) 12%, transparent);
+}
+.tab i{ font-style:normal; color: var(--lab-accent); margin-inline-end:6px; }
+.seg{ display:flex; border:1px solid var(--lab-line); border-radius:3px; overflow:hidden; flex:none; }
+.seg button{
+  font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  background:none; border:0; color:var(--lab-muted); padding:7px 9px; cursor:pointer;
+}
+.seg button[aria-pressed="true"]{ background: var(--lab-fg); color: var(--lab-bg); }
+
+.view[hidden]{ display:none; }
+
+/* spec strip above each direction preview */
+.spec{
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px;
+  padding:12px 20px; background: var(--lab-panel);
+  border-block-end:1px solid var(--lab-line);
+  font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--lab-muted);
+}
+.spec b{ color:var(--lab-fg); font-weight:500; }
+.spec .sw{ display:flex; gap:5px; align-items:center; }
+.spec .chip{ width:15px; height:15px; border-radius:3px; border:1px solid var(--lab-line); }
+
+/* ============================================================
+   OVERVIEW GALLERY
+   ============================================================ */
+.ov{ width:min(1240px,92vw); margin-inline:auto; padding-block:56px 80px; }
+.ov-head{ max-width:66ch; margin-block-end:44px; }
+.ov-kicker{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--lab-accent); }
+.ov-head h1{
+  font-family:"Archivo", system-ui, sans-serif; font-weight:800;
+  font-size:clamp(28px,4vw,46px); line-height:1.04; letter-spacing:-.025em;
+  margin-block:14px; text-wrap:balance;
+}
+.ov-head p{ font-size:13.5px; line-height:1.75; color:var(--lab-muted); margin:0; max-width:66ch; }
+.ov-head p b{ color:var(--lab-fg); font-weight:500; }
+.ov-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:20px; }
+.ov-card{
+  border:1px solid var(--lab-line); border-radius:6px; overflow:hidden;
+  background:var(--lab-panel); display:flex; flex-direction:column;
+  transition: border-color .18s, transform .18s;
+}
+.ov-card:hover{ border-color: color-mix(in oklab, var(--lab-accent) 55%, var(--lab-line)); transform: translateY(-2px); }
+.ov-mock{ height:172px; overflow:hidden; position:relative; }
+.ov-mock.dir{ padding:14px 14px 0; }
+.ov-body{ padding:16px 16px 18px; border-block-start:1px solid var(--lab-line); display:flex; flex-direction:column; gap:11px; flex:1; }
+.ov-t{ display:flex; align-items:baseline; gap:9px; }
+.ov-t i{ font-style:normal; color:var(--lab-accent); font-size:11px; }
+.ov-t h2{ margin:0; font-size:15px; font-family:"Archivo",sans-serif; font-weight:700; letter-spacing:-.01em; }
+.ov-desc{ margin:0; font-size:12px; line-height:1.7; color:var(--lab-muted); }
+.ov-sig{ margin:0; font-size:11.5px; line-height:1.65; color:var(--lab-fg); border-inline-start:2px solid var(--lab-accent); padding-inline-start:9px; }
+.ov-meta{ display:flex; flex-wrap:wrap; gap:6px; font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--lab-muted); }
+.ov-meta span{ border:1px solid var(--lab-line); border-radius:3px; padding:3px 6px; }
+.ov-sw{ display:flex; gap:5px; }
+.ov-sw span{ width:22px; height:22px; border-radius:4px; border:1px solid var(--lab-line); }
+.ov-open{
+  margin-block-start:auto; align-self:flex-start;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  background:none; border:0; padding:0; cursor:pointer; color:var(--lab-fg);
+  border-block-end:1px solid var(--lab-accent); padding-block-end:2px;
+}
+
+/* ============================================================
+   SHARED PREVIEW SCAFFOLD — the only globals a direction may use
+   ============================================================ */
+.dir{ background: var(--bg); color: var(--fg); }
+.w{ width:min(1180px,90vw); margin-inline:auto; }
+.dir a{ text-decoration:none; color:inherit; }
+.dir h1,.dir h2,.dir h3{ text-wrap:balance; }
+
+/* ===== 01 Galley Proof — overview thumbnail ===== */
+.ov-mock.dir-a{ padding:13px 13px 0; background:var(--paper); color:var(--ink); font-family:var(--a-disp); overflow:hidden; }
+.ma-head{
+  display:flex; justify-content:space-between; gap:8px;
+  font-family:var(--a-mono); font-variation-settings:'wdth' 78,'wght' 400;
+  font-size:6px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-4);
+  padding-block-end:5px; border-block-end:1px solid var(--rule);
+}
+.ma-nav{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--a-mono); font-variation-settings:'wdth' 78,'wght' 400;
+  font-size:6px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-3);
+  padding-block:6px 7px; border-block-end:1px solid var(--ink);
+}
+.ma-brand{
+  font-family:var(--a-grot); font-variation-settings:'wdth' 76,'wght' 800;
+  font-size:11px; letter-spacing:.005em; text-transform:uppercase; color:var(--ink);
+  margin-inline-end:auto;
+}
+.ma-cta{ color:var(--ink); border-block-end:2px solid var(--mark); padding-block-end:2px; }
+.ma-g{ padding-block-start:3px; }
+.ma-l{
+  display:grid; grid-template-columns:minmax(0,1fr) 44px; column-gap:8px;
+  align-items:stretch; border-block-end:1px solid var(--rule); padding-block:1px 3px;
+}
+.ma-w{
+  align-self:end; display:block;
+  font-family:var(--a-disp); font-variation-settings:'opsz' 144,'wght' 300,'SOFT' 0,'WONK' 1;
+  font-size:23px; line-height:.86; letter-spacing:-.028em;
+}
+.ma-it{ font-style:italic; }
+.ma-m{
+  border-inline-start:1px solid var(--rule); padding-inline-start:7px;
+  display:flex; align-items:flex-end;
+  font-family:var(--a-grot); font-variation-settings:'wdth' 66,'wght' 600;
+  font-size:11px; line-height:1; color:var(--ink-3);
+  font-variant-numeric:tabular-nums slashed-zero;
+}
+.ma-last{ border-block-end:0; }
+.ma-rule{ block-size:2px; background:var(--mark); }
+
+/* ===== 02 Screen Proof — overview thumbnail ===== */
+.ov-mock.dir-b{padding:14px 14px 0;--b-pitch:5px;display:block;overflow:hidden}
+.mb-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-block-end:9px}
+.mb-mark{font-family:var(--b-disp);font-variation-settings:'wdth' 55,'wght' 900;font-size:19px;line-height:1;text-transform:uppercase;color:var(--b-ink)}
+.mb-meta{font-family:var(--b-mono);font-variation-settings:'wdth' 78,'wght' 500;font-size:6.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--b-ink38);white-space:nowrap}
+.mb-rule,.mb-tc{
+  background-image:
+    radial-gradient(circle at 50% 50%,var(--b-dot) 0 var(--b-r),transparent calc(var(--b-r) + .4px)),
+    radial-gradient(circle at 50% 50%,var(--b-dot) 0 var(--b-r),transparent calc(var(--b-r) + .4px));
+  background-size:var(--b-pitch) var(--b-pitch);
+  background-position:0 0,calc(var(--b-pitch)/2) calc(var(--b-pitch)/2);
+}
+.mb-rule{display:block;block-size:5px;inline-size:100%;margin-block-end:8px}
+.mb-t0{--b-r:0px}
+.mb-t1{--b-r:.5px}
+.mb-t2{--b-r:.9px}
+.mb-t3{--b-r:1.25px}
+.mb-t4{--b-r:1.65px}
+.mb-t5{--b-r:2.1px}
+.mb-t6{--b-r:0px;background-color:var(--b-ink)}
+.mb-slab{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;min-block-size:84px;margin-inline:-14px;background-color:var(--b-paper)}
+.mb-wedge{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr)}
+.mb-tc{display:block}
+.mb-h1{position:relative;z-index:1;mix-blend-mode:difference;color:var(--b-knock);font-family:var(--b-disp);font-variation-settings:'wdth' 60,'wght' 900;font-size:29px;line-height:.84;letter-spacing:-.004em;text-transform:uppercase;padding:8px 14px 9px;max-inline-size:9ch}
+.mb-foot{display:flex;justify-content:space-between;gap:8px;font-family:var(--b-mono);font-variation-settings:'wdth' 78,'wght' 500;font-size:6.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--b-ink38);padding-block:9px;font-variant-numeric:tabular-nums slashed-zero}
+
+/* ===== 03 Drawing Set — overview thumbnail ===== */
+.ov-mock.dir-d{ padding:12px 12px 0; overflow:hidden; }
+.md-nav{ display:flex; align-items:baseline; gap:8px; padding-block-end:7px; border-block-end:1px solid var(--ink); font-family:var(--mono-d); font-size:6.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink45); }
+.md-nav b{ font-family:var(--sans-d); font-variation-settings:'wdth' 84,'wght' 800; font-size:12px; letter-spacing:0; text-transform:uppercase; color:var(--ink); }
+.md-code{ margin-inline-start:auto; color:var(--acc-txt); }
+.md-idx{ display:flex; gap:12px; padding-block:5px; border-block-end:1px solid var(--line); font-family:var(--mono-d); font-size:6px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink45); }
+.md-idx span:first-child{ color:var(--acc-txt); }
+.md-body{ display:grid; grid-template-columns:minmax(0,1fr) 96px; gap:12px; padding-block-start:10px; }
+.md-eye{ font-family:var(--mono-d); font-size:6px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink45); }
+.md-h{ margin-block-start:6px; font-family:var(--sans-d); font-variation-settings:'wdth' 78,'wght' 700; font-size:21px; line-height:.95; letter-spacing:-.022em; color:var(--ink); }
+.md-h em{ font-style:normal; box-shadow:inset 0 -.09em 0 var(--acc); }
+.md-btns{ display:flex; gap:5px; margin-block-start:9px; }
+.md-btns i{ display:block; width:42px; height:11px; background:var(--acc); }
+.md-btns i+i{ background:none; border:1px solid var(--ink); }
+.md-dwg{ display:block; width:96px; height:auto; }
+.md-dwg .md-g{ fill:none; stroke:var(--ink); stroke-width:1; }
+.md-dwg .md-g2{ fill:none; stroke:var(--ink); stroke-width:1.6; }
+.md-dwg .md-f{ stroke:none; }
+.md-dwg .md-p{ stroke:var(--ink45); stroke-width:.7; }
+.md-dwg .md-pd{ fill:var(--ink45); }
+.md-dwg .md-cl{ fill:none; stroke:var(--line); stroke-width:.7; stroke-dasharray:7 2 1.5 2; }
+.md-dwg .md-e{ fill:none; stroke:var(--line); stroke-width:.7; }
+.md-dwg .md-d{ fill:none; stroke:var(--ink70); stroke-width:.7; }
+.md-dwg .md-l{ fill:none; stroke:var(--ink45); stroke-width:.7; }
+.md-dwg .md-n{ fill:var(--bg); stroke:var(--acc); stroke-width:1; }
+.md-dwg .md-t{ font-family:var(--mono-d); font-size:5px; letter-spacing:.12em; fill:var(--ink45); }
+
+/* ===== 04 Running Bond — overview thumbnail ===== */
+.ov-mock.dir-e{ padding: 14px 14px 0; }
+.me{
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 25px;
+  gap: 1px;
+  background: var(--joint);
+  align-content: start;
+}
+.me-c{ background: var(--void); min-inline-size: 0; overflow: hidden; }
+.me-m{
+  font-family: var(--meta);
+  font-variation-settings: "wdth" 75, "wght" 400;
+  font-size: 6px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums slashed-zero;
+  color: var(--ink-62);
+  display: block;
+}
+.me-brand{
+  grid-column: span 3;
+  background: var(--ink);
+  color: var(--void);
+  display: flex;
+  align-items: center;
+  padding-inline: 6px;
+  font-family: var(--disp);
+  font-variation-settings: "opsz" 72, "wght" 300;
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+.me-code{ grid-column: span 1; display: flex; align-items: center; padding-inline: 4px; }
+.me-nv{ grid-column: span 5; display: flex; align-items: center; gap: 9px; padding-inline: 6px; }
+.me-cta{
+  grid-column: span 3;
+  background: var(--ink-62);
+  color: var(--void);
+  display: flex;
+  align-items: center;
+  padding-inline: 6px;
+  font-family: var(--body);
+  font-size: 6.5px;
+  font-weight: 500;
+}
+.me-mark{
+  grid-column: span 5;
+  grid-row: span 4;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 6px;
+}
+.me-svg{ block-size: 100%; aspect-ratio: 1; display: block; }
+.me-key{ fill: var(--amber); }
+.me-h{ grid-column: span 1; }
+.me-eb{ grid-column: span 6; display: flex; align-items: center; padding-inline: 6px; }
+.me-h1{
+  grid-column: span 7;
+  grid-row: span 2;
+  display: flex;
+  align-items: center;
+  padding-inline: 6px;
+  font-family: var(--disp);
+  font-variation-settings: "opsz" 72, "wght" 300;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: .92;
+  letter-spacing: -.005em;
+  color: var(--ink);
+}
+.me-b1{
+  grid-column: span 3;
+  background: var(--ink-62);
+  color: var(--void);
+  display: flex;
+  align-items: center;
+  padding-inline: 6px;
+  font-family: var(--body);
+  font-size: 6.5px;
+  font-weight: 500;
+}
+.me-b2{
+  grid-column: span 4;
+  display: flex;
+  align-items: center;
+  padding-inline: 6px;
+  font-family: var(--body);
+  font-size: 6.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.me-st{
+  grid-column: span 3;
+  background: var(--ink);
+  color: var(--void);
+  display: flex;
+  align-items: center;
+  padding-inline: 6px;
+  font-family: var(--disp);
+  font-variation-settings: "opsz" 72, "wght" 300;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* ============================================================
+   01 — GALLEY PROOF
+   The homepage set as a galley proof: the headline is hand-broken onto four visible baselines, each baseline rule carrying one of your figures in a standing margin rail, with amber used only as the proofreader&rsquo;s marking ink.
+   ============================================================ */
+/* ============================================================
+   01 - GALLEY PROOF   paper ground, baseline rules, margin rail
+   ============================================================ */
+.dir-a{
+
+  /* ground + ink ladder (five inks, nothing between them) */
+  --paper:   light-dark(#FBFAF6, #100F0C);
+  --ink:     light-dark(#141410, #F2EFE5);
+  --ink-2:   light-dark(#4F4D44, #B8B4A6);
+  --ink-3:   light-dark(#6B6960, #8F8B7E);
+  --ink-4:   light-dark(#97948A, #6E6B60);
+  --rule:    light-dark(#DEDACD, #2A2823);
+  --field:   light-dark(#E9E5D8, #232119);
+
+  /* amber = marking ink only */
+  --amber:   light-dark(#A85D08, #F0A93B);
+  --mark:    light-dark(#E28A12, #F0A93B);
+
+  /* the inverted beat, designed twice */
+  --band-bg:    light-dark(#14150F, #EDEAE0);
+  --band-fg:    light-dark(#F7F5EE, #14150F);
+  --band-3:     light-dark(#8E8B7E, #63615A);
+  --band-rule:  light-dark(#34332B, #C9C5B7);
+  --band-amber: light-dark(#F0A93B, #A85D08);
+
+  --a-disp:"Fraunces", Georgia, "Times New Roman", serif;
+  --a-grot:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --a-mono:"Martian Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --rail:170px;
+  --gut:92px;
+  --gap:24px;
+
+  --t-1:9.5px; --t-2:11px; --t-3:13px; --t-4:15px; --t-5:18px;
+  --t-6:clamp(24px,3.3vw,38px);
+  --t-7:clamp(44px,10.4vw,138px);
+  --t-8:clamp(28px,4.9vw,62px);
+
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--a-disp);
+  font-optical-sizing:auto;
+  font-synthesis:none;
+  padding-block-end:0;
+}
+.dir-a a{ color:inherit; text-decoration:none; }
+.dir-a a:focus-visible,
+.dir-a button:focus-visible{ outline:2px solid var(--mark); outline-offset:3px; }
+
+/* ---------- running head (full bleed) ---------- */
+.a-runhead{ border-block-end:1px solid var(--rule); }
+.a-runin{ display:flex; justify-content:space-between; gap:18px; padding-block:9px; }
+.a-runin span{
+  font-family:var(--a-mono); font-variation-settings:'wdth' 78,'wght' 400;
+  font-size:var(--t-1); letter-spacing:.04em; text-transform:uppercase; color:var(--ink-4);
+}
+
+/* ---------- masthead / nav ---------- */
+.a-nav{ display:flex; align-items:center; gap:26px; padding-block:20px; flex-wrap:wrap; }
+.a-mark{
+  display:flex; align-items:center; gap:9px;
+  font-family:var(--a-grot); font-variation-settings:'wdth' 76,'wght' 800;
+  font-size:21px; text-transform:uppercase; letter-spacing:.005em; color:var(--ink);
+}
+.a-reg{ inline-size:11px; block-size:11px; display:block; color:var(--mark); overflow:visible; }
+.a-links{ display:flex; gap:20px; margin-inline-start:auto; flex-wrap:wrap; }
+.a-links a{
+  font-family:var(--a-mono); font-variation-settings:'wdth' 80,'wght' 400;
+  font-size:var(--t-1); letter-spacing:.045em; text-transform:uppercase; color:var(--ink-3);
+  padding-block-end:4px; border-block-end:2px solid transparent;
+}
+.a-links a:hover{ color:var(--ink); }
+.a-links .a-on{ color:var(--ink); border-block-end-color:var(--mark); }
+.a-navcta{
+  font-family:var(--a-mono); font-variation-settings:'wdth' 80,'wght' 500;
+  font-size:var(--t-1); letter-spacing:.045em; text-transform:uppercase;
+  border:1px solid var(--ink); border-radius:0; padding:9px 15px; color:var(--ink);
+}
+.a-navcta:hover{ background:var(--ink); color:var(--paper); }
+
+/* ---------- full-bleed section rule (100% ink) ---------- */
+.a-fb{ block-size:1px; background:var(--ink); }
+
+/* ---------- the galley ---------- */
+.a-galley{ position:relative; }
+.a-field{
+  position:absolute; inset-block:0; inset-inline:0; pointer-events:none;
+  background-image:linear-gradient(90deg, var(--field) 0 1px, transparent 1px);
+  background-size:calc(100% / 12) 100%;
+}
+.a-dateline,
+.a-gline{
+  position:relative;
+  display:grid; grid-template-columns:minmax(0,1fr) var(--rail);
+  column-gap:var(--gap); align-items:stretch;
+  border-block-end:1px solid var(--rule);
+}
+.a-dateline{ padding-block:22px 8px; }
+.a-dl,
+.a-dm{
+  font-family:var(--a-mono); font-variation-settings:'wdth' 78,'wght' 400;
+  font-size:var(--t-1); letter-spacing:.045em; text-transform:uppercase; color:var(--ink-3);
+}
+.a-dl{ display:flex; align-items:center; gap:10px; }
+.a-dl s{ inline-size:26px; block-size:2px; background:var(--mark); display:block; text-decoration:none; }
+.a-dm{ border-inline-start:1px solid var(--rule); padding-inline-start:22px; color:var(--amber); }
+
+.a-h1{ margin:0; padding:0; font-weight:300; }
+.a-gw{
+  align-self:end; display:block;
+  font-family:var(--a-disp);
+  font-variation-settings:'opsz' 144,'wght' 300,'SOFT' 0,'WONK' 1;
+  font-size:var(--t-7); line-height:.84; letter-spacing:-.028em;
+  padding-block:20px 10px;
+}
+.a-git{ font-style:italic; }
+.a-gm{
+  border-inline-start:1px solid var(--rule); padding-inline-start:22px;
+  display:flex; flex-direction:column; justify-content:flex-end; gap:3px;
+  padding-block-end:12px;
+}
+.a-gm > b{
+  display:block; font-family:var(--a-grot); font-variation-settings:'wdth' 66,'wght' 600;
+  font-size:27px; line-height:1; letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums slashed-zero; color:var(--ink);
+}
+.a-gm > i{
+  display:block; font-style:normal;
+  font-family:var(--a-mono); font-variation-settings:'wdth' 76,'wght' 400;
+  font-size:var(--t-1); letter-spacing:.04em; text-transform:uppercase; color:var(--ink-3);
+}
+.a-proof{ display:flex; flex-direction:column; gap:2px; margin-block-end:9px; color:var(--amber); }
+.a-caret{ inline-size:13px; block-size:8px; display:block; color:var(--mark); }
+.a-proof i{
+  font-style:normal; font-family:var(--a-mono); font-variation-settings:'wdth' 76,'wght' 400;
+  font-size:var(--t-1); letter-spacing:.04em; text-transform:uppercase;
+}
+.a-glast{ border-block-end:0; }
+.a-mkwrap{ padding-block-end:0; }
+.a-mkrule{ block-size:2px; background:var(--mark); inline-size:100%; margin-inline-end:auto; }
+@supports (animation-timeline: view()){
+  .a-mkrule{
+    animation:a-draw linear both;
+    animation-timeline:view();
+    animation-range:entry 25% cover 38%;
+  }
+}
+@keyframes a-draw{ from{ inline-size:0%; } to{ inline-size:100%; } }
+@supports (text-box-trim: trim-both){
+  .a-gw{ text-box-trim:trim-both; text-box-edge:cap alphabetic; padding-block:30px 12px; }
+}
+
+/* ---------- lede + sidenote (measure narrows to 58ch) ---------- */
+.a-body{
+  display:grid; grid-template-columns:minmax(0,1fr) var(--rail);
+  column-gap:var(--gap); padding-block:46px 54px; align-items:stretch;
+}
+.a-lede{
+  margin:0; max-inline-size:58ch;
+  font-family:var(--a-disp); font-variation-settings:'opsz' 22,'wght' 350,'SOFT' 0,'WONK' 0;
+  font-size:var(--t-5); line-height:1.62; color:var(--ink-2);
+  text-wrap:pretty; hanging-punctuation:first last;
+}
+.a-lede::first-letter{
+  -webkit-initial-letter:3; initial-letter:3;
+  font-family:var(--a-disp); font-variation-settings:'opsz' 144,'wght' 400,'SOFT' 0,'WONK' 1;
+  color:var(--ink); margin-inline-end:.1em;
+}
+@supports not (initial-letter:3){
+  .a-lede::first-letter{
+    font-size:3.4em; line-height:.8; float:inline-start;
+    margin-inline-end:.09em; margin-block-start:.08em;
+  }
+}
+.a-fn{
+  font-family:var(--a-mono); font-variation-settings:'wdth' 76,'wght' 500;
+  font-size:9px; color:var(--amber); vertical-align:super; margin-inline-start:2px;
+}
+.a-cta{ display:flex; align-items:center; gap:26px; flex-wrap:wrap; padding-block-start:34px; }
+.a-b1{
+  font-family:var(--a-mono); font-variation-settings:'wdth' 80,'wght' 500;
+  font-size:var(--t-2); letter-spacing:.045em; text-transform:uppercase;
+  background:var(--ink); color:var(--paper); border:0; border-radius:0;
+  padding:14px 22px; cursor:pointer;
+}
+.a-b1:hover{ background:var(--ink-2); }
+.a-b2{
+  font-family:var(--a-mono); font-variation-settings:'wdth' 80,'wght' 400;
+  font-size:var(--t-2); letter-spacing:.045em; text-transform:uppercase; color:var(--ink);
+  border-block-end:1px solid var(--mark); padding-block-end:5px;
+}
+.a-ref{
+  margin-inline-start:auto;
+  font-family:var(--a-mono); font-variation-settings:'wdth' 76,'wght' 400;
+  font-size:var(--t-1); letter-spacing:.04em; text-transform:uppercase; color:var(--ink-4);
+  font-variant-numeric:tabular-nums slashed-zero;
+}
+.a-side{ border-inline-start:1px solid var(--rule); padding-inline-start:22px; }
+.a-note{
+  margin:0 0 16px;
+  font-family:var(--a-disp); font-style:italic;
+  font-variation-settings:'opsz' 10,'wght' 400,'SOFT' 0,'WONK' 0;
+  font-size:var(--t-3); line-height:1.5; color:var(--ink-3); text-wrap:pretty;
+}
+.a-fnm{
+  font-style:normal; font-family:var(--a-mono); font-variation-settings:'wdth' 76,'wght' 500;
+  font-size:9px; color:var(--amber); vertical-align:super; margin-inline-end:5px;
+}
+.a-note2{
+  font-family:var(--a-mono); font-style:normal; font-variation-settings:'wdth' 76,'wght' 400;
+  font-size:var(--t-1); letter-spacing:.035em; text-transform:uppercase;
+  color:var(--ink-4); line-height:1.7; margin-block-end:0;
+  font-variant-numeric:tabular-nums slashed-zero;
+}
+
+/* ---------- the index (measure widens, columns split) ---------- */
+.a-sechead{
+  display:grid; grid-template-columns:var(--gut) minmax(0,1fr) var(--rail);
+  column-gap:var(--gap); align-items:baseline; padding-block:20px 18px;
+}
+.a-sec{
+  font-family:var(--a-mono); font-variation-settings:'wdth' 78,'wght' 500;
+  font-size:var(--t-1); letter-spacing:.045em; text-transform:uppercase; color:var(--amber);
+  font-variant-numeric:tabular-nums slashed-zero;
+}
+.a-secname{
+  font-family:var(--a-grot); font-variation-settings:'wdth' 68,'wght' 700;
+  font-size:var(--t-2); letter-spacing:.17em; text-transform:uppercase; color:var(--ink);
+}
+.a-rail{
+  font-family:var(--a-mono); font-variation-settings:'wdth' 76,'wght' 400;
+  font-size:var(--t-1); letter-spacing:.04em; text-transform:uppercase; color:var(--ink-4);
+  border-inline-start:1px solid var(--rule); padding-inline-start:22px;
+  font-variant-numeric:tabular-nums slashed-zero;
+}
+.a-index{ list-style:none; margin:0; padding:0; }
+.a-item{ margin:0; }
+.a-row{
+  position:relative; display:grid;
+  grid-template-columns:var(--gut) minmax(0,1.02fr) minmax(0,1.2fr) var(--rail);
+  column-gap:var(--gap); align-items:stretch;
+  padding-block:30px; border-block-end:1px solid var(--rule);
+  transition:opacity .2s ease;
+}
+.a-code{
+  font-family:var(--a-mono); font-variation-settings:'wdth' 78,'wght' 500;
+  font-size:var(--t-1); letter-spacing:.04em; text-transform:uppercase; color:var(--ink-3);
+  padding-block-start:7px; font-variant-numeric:tabular-nums slashed-zero;
+}
+.a-rt{
+  font-family:var(--a-grot); font-variation-settings:'wdth' 92,'wght' 600;
+  font-size:var(--t-6); line-height:1.04; letter-spacing:-.024em; color:var(--ink);
+  text-wrap:balance;
+}
+.a-rd{
+  border-inline-start:1px solid var(--rule); padding-inline-start:22px;
+  font-family:var(--a-disp); font-variation-settings:'opsz' 15,'wght' 400,'SOFT' 0,'WONK' 0;
+  font-size:var(--t-4); line-height:1.58; color:var(--ink-2); max-inline-size:42ch;
+  text-wrap:pretty;
+}
+.a-rown{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding-block-start:7px; }
+.a-arr{ color:var(--ink-4); transition:color .2s ease, margin-inline-start .2s ease; }
+.a-und{
+  position:absolute; inset-block-end:-1px; inset-inline-start:0;
+  block-size:1px; inline-size:0; background:var(--mark);
+  transition:inline-size .38s cubic-bezier(.2,.7,.2,1);
+}
+@media (hover:hover) and (pointer:fine){
+  .a-index:hover .a-row{ opacity:.5; }
+  .a-index:hover .a-row:hover{ opacity:1; }
+  .a-row:hover .a-und{ inline-size:100%; }
+  .a-row:hover .a-code{ color:var(--amber); }
+  .a-row:hover .a-arr{ color:var(--mark); margin-inline-start:8px; }
+}
+
+/* ---------- closing band: furjat edge + ink inversion ---------- */
+.a-closewrap{ margin-block-start:64px; }
+.a-furjat{
+  block-size:13px; background:var(--band-bg);
+  -webkit-mask-image:conic-gradient(from -45deg at 50% 100%, currentColor 0 90deg, transparent 90deg);
+  mask-image:conic-gradient(from -45deg at 50% 100%, currentColor 0 90deg, transparent 90deg);
+  -webkit-mask-size:26px 13px; mask-size:26px 13px;
+  -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
+  -webkit-mask-position:center bottom; mask-position:center bottom;
+}
+.a-close{ background:var(--band-bg); color:var(--band-fg); }
+.a-closein{ padding-block:52px 40px; }
+.a-csec{
+  font-family:var(--a-mono); font-variation-settings:'wdth' 78,'wght' 500;
+  font-size:var(--t-1); letter-spacing:.045em; text-transform:uppercase;
+  color:var(--band-amber); padding-block-end:16px;
+  border-block-end:1px solid var(--band-rule); margin-block-end:34px;
+  font-variant-numeric:tabular-nums slashed-zero;
+}
+.a-cline{
+  margin:0; max-inline-size:21ch;
+  font-family:var(--a-disp); font-variation-settings:'opsz' 144,'wght' 300,'SOFT' 0,'WONK' 1;
+  font-size:var(--t-8); line-height:.98; letter-spacing:-.026em; text-wrap:balance;
+}
+.a-cline em{
+  font-style:italic;
+  background-image:linear-gradient(var(--band-amber), var(--band-amber));
+  background-size:100% 2px; background-repeat:no-repeat; background-position:0 100%;
+  padding-block-end:.06em;
+}
+.a-cfoot{
+  display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap;
+  padding-block-start:46px; margin-block-start:40px; border-block-start:1px solid var(--band-rule);
+}
+.a-b3{
+  font-family:var(--a-mono); font-variation-settings:'wdth' 80,'wght' 500;
+  font-size:var(--t-2); letter-spacing:.045em; text-transform:uppercase;
+  background:var(--band-fg); color:var(--band-bg); border:0; border-radius:0;
+  padding:14px 22px; cursor:pointer;
+}
+.a-b3:hover{ background:var(--band-amber); color:var(--band-bg); }
+.a-colo{
+  font-family:var(--a-mono); font-variation-settings:'wdth' 76,'wght' 400;
+  font-size:var(--t-1); letter-spacing:.04em; text-transform:uppercase; color:var(--band-3);
+  font-variant-numeric:tabular-nums slashed-zero; text-align:end;
+}
+.a-colo i{ font-style:italic; text-transform:none; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px){
+  .dir-a{ --rail:0px; --gut:0px; --gap:0px; }
+  .a-runin span:last-child{ display:none; }
+  .a-nav{ gap:14px; padding-block:16px; }
+  .a-links{ margin-inline-start:0; inline-size:100%; order:3; gap:18px; overflow-x:auto; padding-block-end:2px; flex-wrap:nowrap; }
+  .a-navcta{ margin-inline-start:auto; }
+  .a-field{ display:none; }
+  .a-dateline,
+  .a-gline,
+  .a-body,
+  .a-sechead,
+  .a-row{ grid-template-columns:minmax(0,1fr); }
+  .a-dm,
+  .a-gm,
+  .a-side,
+  .a-rd,
+  .a-rail{ border-inline-start:0; padding-inline-start:0; }
+  .a-dm{ padding-block-start:6px; }
+  .a-gm{
+    flex-direction:row; align-items:baseline; gap:10px;
+    border-block-start:1px solid var(--rule); padding-block:8px 12px;
+  }
+  .a-gm > b{ font-size:20px; }
+  .a-proof{ flex-direction:row; align-items:center; gap:6px; margin-block-end:0; margin-inline-end:6px; }
+  .a-gw{ padding-block:16px 8px; }
+  .a-side{ border-block-start:1px solid var(--rule); padding-block-start:18px; margin-block-start:34px; }
+  .a-body{ padding-block:34px 40px; }
+  .a-sechead{ gap:6px; padding-block:22px 14px; }
+  .a-rail{ padding-block-start:0; }
+  .a-row{ padding-block:24px; gap:10px; }
+  .a-rd{ padding-block-start:8px; max-inline-size:none; }
+  .a-rown{ padding-block-start:10px; }
+  .a-ref{ margin-inline-start:0; }
+  .a-cfoot{ align-items:flex-start; }
+  .a-colo{ text-align:start; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .a-mkrule{ animation:none; inline-size:100%; }
+  .a-row,
+  .a-und,
+  .a-arr{ transition:none; }
+}
+
+/* ============================================================
+   02 — SCREEN PROOF
+   A one-ink press proof: the whole page is printed in black through a 45-degree halftone screen, and the headline is knocked out of a seven-step tone wedge so it inverts from black to white as it crosses the ink.
+   ============================================================ */
+/* ===== 02 - SCREEN PROOF : one ink, black : 45deg screen at 7pt ===== */
+.dir-b{
+  --b-paper:light-dark(#FFFFFF,#070707);
+  --b-ink:light-dark(#000000,#FAFAFA);
+  --b-ink62:light-dark(#4A4A4A,#ADADAD);
+  --b-ink38:light-dark(#767676,#8E8E8E);
+  --b-ghost:light-dark(rgba(0,0,0,.10),rgba(255,255,255,.13));
+  --b-hair:light-dark(rgba(0,0,0,.20),rgba(255,255,255,.24));
+  --b-hairinv:light-dark(rgba(255,255,255,.30),rgba(0,0,0,.34));
+  --b-paper62:light-dark(rgba(255,255,255,.74),rgba(7,7,7,.70));
+  --b-dot:light-dark(rgba(0,0,0,1),rgba(255,255,255,.86));
+  --b-knock:light-dark(#FFFFFF,#FFFFFF);
+  --b-mono:"Martian Mono",ui-monospace,"Courier New",monospace;
+  --b-disp:"Anybody","Arial Narrow",system-ui,sans-serif;
+  --b-pitch:7px;
+  --b-r:1.4px;
+  --b-dur:.16s;
+  background-color:var(--b-paper);
+  color:var(--b-ink);
+  font-family:"Archivo",system-ui,-apple-system,sans-serif;
+  font-variation-settings:'wdth' 100,'wght' 400;
+  font-synthesis:none;
+  font-optical-sizing:auto;
+}
+.b-tone,.b-chip::before,.b-chip::after{
+  background-image:
+    radial-gradient(circle at 50% 50%,var(--b-dot) 0 var(--b-r),transparent calc(var(--b-r) + .5px)),
+    radial-gradient(circle at 50% 50%,var(--b-dot) 0 var(--b-r),transparent calc(var(--b-r) + .5px));
+  background-size:var(--b-pitch) var(--b-pitch);
+  background-position:0 0,calc(var(--b-pitch)/2) calc(var(--b-pitch)/2);
+}
+.b-t0{--b-r:0px}
+.b-t1{--b-r:.7px}
+.b-t2{--b-r:1.2px}
+.b-t3{--b-r:1.75px}
+.b-t4{--b-r:2.3px}
+.b-t5{--b-r:2.9px}
+.b-t6{--b-r:0px;background-color:var(--b-ink)}
+.b-rule{display:block;block-size:7px;inline-size:100%}
+.b-head{display:flex;align-items:center;gap:clamp(12px,2vw,26px);padding-block:20px 18px;flex-wrap:wrap}
+.b-mark{font-family:var(--b-disp);font-variation-settings:'wdth' 55,'wght' 900;font-size:30px;line-height:.9;text-transform:uppercase;color:var(--b-ink);text-decoration:none}
+.b-ident{font-family:var(--b-mono);font-variation-settings:'wdth' 78,'wght' 500;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--b-ink38);align-self:flex-start;padding-block-start:3px;font-variant-numeric:tabular-nums slashed-zero}
+.b-links{display:flex;gap:clamp(10px,1.7vw,22px);margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.b-nl{font-family:var(--b-mono);font-variation-settings:'wdth' 82,'wght' 500;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--b-ink38);text-decoration:none;padding-block:6px;white-space:nowrap;transition:color var(--b-dur)}
+.b-nl:hover{color:var(--b-ink)}
+.b-nl--on{color:var(--b-ink);padding-block-end:10px;background-image:radial-gradient(circle at 50% 50%,var(--b-dot) 0 1.3px,transparent 1.8px);background-size:5px 5px;background-repeat:repeat-x;background-position:0 100%}
+.b-cta,.b-btn{position:relative;display:inline-block;font-family:var(--b-mono);font-variation-settings:'wdth' 85,'wght' 600;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:13px 20px;background-color:var(--b-ink);color:var(--b-paper);overflow:hidden}
+.b-cta::after,.b-btn::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity var(--b-dur);
+  background-image:
+    radial-gradient(circle at 50% 50%,var(--b-paper) 0 1.6px,transparent 2.1px),
+    radial-gradient(circle at 50% 50%,var(--b-paper) 0 1.6px,transparent 2.1px);
+  background-size:6px 6px;background-position:0 0,3px 3px}
+.b-cta:hover::after,.b-btn:hover::after{opacity:1}
+.b-btn--ghost{background-color:transparent;color:var(--b-ink);padding:2px 3px 13px;overflow:visible;background-image:radial-gradient(circle at 50% 50%,var(--b-dot) 0 1.4px,transparent 1.9px);background-size:6px 6px;background-repeat:repeat-x;background-position:0 100%}
+.b-btn--ghost::after{content:none}
+.b-cta:focus-visible,.b-btn:focus-visible,.b-nl:focus-visible,.b-mark:focus-visible,.b-row:focus-visible{outline:2px solid var(--b-ink);outline-offset:3px}
+.b-strip{display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:space-between;padding-block:13px 11px;font-family:var(--b-mono);font-variation-settings:'wdth' 78,'wght' 500;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--b-ink38);font-variant-numeric:tabular-nums slashed-zero}
+.b-slab{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;min-block-size:clamp(300px,47vw,516px);background-color:var(--b-paper)}
+.b-wedge{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr)}
+.b-tc{display:block;animation:b-screen .85s cubic-bezier(.2,.75,.2,1) both}
+.b-tc:nth-child(2){animation-delay:.055s}
+.b-tc:nth-child(3){animation-delay:.11s}
+.b-tc:nth-child(4){animation-delay:.165s}
+.b-tc:nth-child(5){animation-delay:.22s}
+.b-tc:nth-child(6){animation-delay:.275s}
+.b-tc:nth-child(7){animation-delay:.33s}
+@keyframes b-screen{
+  from{background-size:18px 18px;background-position:0 0,9px 9px}
+  to{background-size:var(--b-pitch) var(--b-pitch);background-position:0 0,calc(var(--b-pitch)/2) calc(var(--b-pitch)/2)}
+}
+.b-h1{position:relative;z-index:1;mix-blend-mode:difference;color:var(--b-knock);font-family:var(--b-disp);font-variation-settings:'wdth' 60,'wght' 900;font-size:clamp(44px,10.4vw,140px);line-height:.83;letter-spacing:-.004em;text-transform:uppercase;margin:0;padding:clamp(20px,3.4vw,42px);max-inline-size:17ch;text-wrap:balance}
+@supports (text-box:trim-both cap alphabetic){.b-h1{text-box:trim-both cap alphabetic;padding-block:clamp(26px,4vw,52px)}}
+.b-under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px);gap:clamp(24px,4vw,64px);padding-block:clamp(28px,4.2vw,52px) clamp(40px,6vw,78px);align-items:start}
+.b-lede{margin:0 0 28px;font-size:19px;line-height:1.5;color:var(--b-ink62);max-inline-size:56ch;text-wrap:pretty}
+.b-acts{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.b-spec{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;font-family:var(--b-mono);font-variation-settings:'wdth' 78,'wght' 500;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;border-block-start:1px solid var(--b-hair);padding-block-start:13px}
+.b-k{margin:0;color:var(--b-ink38)}
+.b-v{margin:0;color:var(--b-ink62);font-variant-numeric:tabular-nums slashed-zero}
+.b-fig{--b-dot:light-dark(#FFFFFF,#070707);background-color:var(--b-ink);color:var(--b-paper);padding-block:clamp(34px,5vw,62px)}
+.b-figtop{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--b-mono);font-variation-settings:'wdth' 78,'wght' 500;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--b-paper62);padding-block-end:clamp(22px,3vw,40px);font-variant-numeric:tabular-nums slashed-zero}
+.b-figrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,38px)}
+.b-fc{display:grid;gap:11px;align-content:start;border-block-start:1px solid var(--b-hairinv);padding-block-start:14px}
+.b-fk{font-family:var(--b-mono);font-variation-settings:'wdth' 78,'wght' 500;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--b-paper62);font-variant-numeric:tabular-nums slashed-zero}
+.b-fn{font-weight:400;font-family:var(--b-disp);font-variation-settings:'wdth' 66,'wght' 800;font-size:clamp(42px,7.2vw,102px);line-height:.78;letter-spacing:-.012em;font-variant-numeric:tabular-nums slashed-zero}
+.b-bar{display:block;block-size:11px;border:1px solid var(--b-hairinv)}
+.b-barfill{display:block;block-size:100%}
+.b-bar--50 .b-barfill{inline-size:50%}
+.b-bar--3 .b-barfill{inline-size:3%}
+.b-bar--100 .b-barfill{inline-size:100%}
+.b-fl{font-size:13.5px;line-height:1.35;color:var(--b-paper62);max-inline-size:17ch}
+.b-field{overflow:hidden;padding-block:clamp(26px,4vw,48px);border-block-end:1px solid var(--b-hair)}
+.b-frow{display:flex;gap:.42em;white-space:nowrap;margin:0;font-family:var(--b-disp);font-variation-settings:'wdth' 55,'wght' 800;font-size:clamp(30px,5.5vw,72px);line-height:.95;text-transform:uppercase;color:var(--b-ghost)}
+.b-frow:nth-child(1){margin-inline-start:-1.5ch}
+.b-frow:nth-child(2){margin-inline-start:-6ch}
+.b-frow:nth-child(3){margin-inline-start:-3ch}
+.b-frow:nth-child(4){margin-inline-start:-8ch}
+.b-frow:nth-child(5){margin-inline-start:-2ch}
+.b-on{color:var(--b-ink)}
+.b-svc{padding-block:clamp(12px,1.8vw,22px) clamp(40px,6vw,88px)}
+.b-row{display:grid;grid-template-columns:clamp(70px,9.4vw,142px) 98px minmax(0,1fr) clamp(54px,6.6vw,92px);gap:clamp(14px,2.4vw,40px);align-items:start;padding-block:clamp(22px,3vw,38px);text-decoration:none;color:inherit;transition:opacity var(--b-dur)}
+.b-row + .b-row{border-block-start:1px solid var(--b-hair)}
+.b-num{font-family:var(--b-disp);font-variation-settings:'wdth' 58,'wght' 900;font-size:clamp(56px,9.2vw,136px);line-height:.76;font-variant-numeric:tabular-nums slashed-zero;color:var(--b-ink)}
+.b-code{display:grid;gap:5px;font-family:var(--b-mono);font-variation-settings:'wdth' 78,'wght' 500;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--b-ink38);padding-block-start:7px;font-variant-numeric:tabular-nums slashed-zero}
+.b-st{margin:0 0 9px;font-size:18px;font-variation-settings:'wdth' 92,'wght' 700;text-transform:uppercase;letter-spacing:.004em;line-height:1.12}
+.b-sd{margin:0;font-size:15.5px;line-height:1.55;color:var(--b-ink62);max-inline-size:56ch;text-wrap:pretty}
+.b-chip{position:relative;display:block;inline-size:100%;aspect-ratio:1;justify-self:end;overflow:hidden}
+.b-chip::before,.b-chip::after{content:"";position:absolute;inset:0}
+.b-chip::before{--b-r:1.1px}
+.b-chip::after{--b-r:2.9px;opacity:0;transition:opacity .22s}
+@media (hover:hover){
+  .b-row:hover .b-chip::after{opacity:1}
+  .b-svc:has(.b-row:hover) .b-row:not(:hover){opacity:.36}
+}
+.b-close{padding-block:clamp(56px,8.5vw,116px) clamp(44px,6vw,80px)}
+.b-closehead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--b-mono);font-variation-settings:'wdth' 78,'wght' 500;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--b-ink38);border-block-start:1px solid var(--b-hair);padding-block-start:13px;margin-block-end:clamp(44px,7vw,94px);font-variant-numeric:tabular-nums slashed-zero}
+.b-closeline{margin:0 0 clamp(30px,4vw,50px);font-family:var(--b-disp);font-variation-settings:'wdth' 82,'wght' 300;font-size:clamp(30px,5.1vw,72px);line-height:1.02;letter-spacing:-.012em;max-inline-size:19ch;text-wrap:balance;color:var(--b-ink)}
+.b-closefoot{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-block-start:clamp(66px,11vw,146px);border-block-start:1px solid var(--b-hair);padding-block-start:16px}
+.b-colo{margin:0;font-family:var(--b-mono);font-variation-settings:'wdth' 78,'wght' 500;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--b-ink38);max-inline-size:54ch;line-height:1.95}
+.b-reg{flex:none;color:var(--b-ink38)}
+@media (prefers-reduced-motion:reduce){
+  .b-tc{animation:none}
+  .b-chip::after,.b-row,.b-nl,.b-cta::after,.b-btn::after{transition-duration:.001s}
+}
+@media (max-width:980px){
+  .b-head{gap:14px;padding-block:16px 14px}
+  .b-ident{display:none}
+  .b-mark{font-size:26px}
+  .b-links{order:3;inline-size:100%;margin-inline-start:0;padding-block-start:2px}
+  .b-cta{margin-inline-start:auto}
+  .b-slab{min-block-size:clamp(240px,58vw,380px)}
+  .b-h1{max-inline-size:none;font-size:clamp(38px,11.4vw,86px)}
+  .b-under{grid-template-columns:minmax(0,1fr);gap:30px}
+  .b-lede{font-size:17px}
+  .b-spec{max-inline-size:340px}
+  .b-figrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
+  .b-row{grid-template-columns:clamp(54px,15vw,86px) minmax(0,1fr);gap:12px 18px}
+  .b-num{grid-row:span 2}
+  .b-code{grid-column:2;padding-block-start:0;grid-auto-flow:column;justify-content:start;gap:14px}
+  .b-chip{display:none}
+  .b-closefoot{margin-block-start:clamp(48px,14vw,90px)}
+}
+
+/* ============================================================
+   03 — DRAWING SET
+   The page is an actual four-sheet drawing set: a hand-built SVG elevation-and-plan of Rakeez's delivery stack is the hero, dimension lines measure the things they sit beside, and the closing call to action lives inside a real title block.
+   ============================================================ */
+/* ============================================================
+   03 - DRAWING SET   limestone sheet + cyanotype dark, amber
+   ============================================================ */
+.dir-d{
+  --bg:light-dark(#EFEBE4,#071A2E);
+  --fg:light-dark(#14161A,#DFEBF7);
+  --sheet:light-dark(#F7F5F0,#0A2136);
+  --ink:light-dark(#14161A,#DFEBF7);
+  --ink70:light-dark(#474D55,#A6C3DD);
+  --ink45:light-dark(#62686F,#7FA2C0);
+  --line:light-dark(#C9C4B7,#26506F);
+  --hair:light-dark(#DDD8CD,#17395A);
+  --acc:light-dark(#C2760A,#F5A623);
+  --acc-txt:light-dark(#8A5405,#F5B342);
+  --btn-fg:light-dark(#231602,#06182B);
+  --grid:light-dark(rgba(20,22,26,.055),rgba(150,195,240,.07));
+  --mono-d:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans-d:"Archivo",system-ui,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans-d);
+  font-synthesis:none;
+  font-variant-numeric:tabular-nums slashed-zero;
+  padding-block-end:64px;
+}
+.dir-d :focus-visible{ outline:2px solid var(--acc); outline-offset:3px; }
+
+.d-nav{ display:flex; align-items:center; gap:26px; padding-block:20px 16px; border-block-end:1px solid var(--ink); }
+.d-mark{ display:flex; align-items:center; gap:10px; font-variation-settings:'wdth' 84,'wght' 800; font-size:20px; letter-spacing:-.01em; text-transform:uppercase; }
+.d-glyph{ display:block; flex:none; }
+.d-glyph rect{ stroke:var(--ink); }
+.d-glyph rect:nth-of-type(2){ stroke:var(--acc); }
+.d-links{ display:flex; gap:22px; margin-inline-start:auto; font-family:var(--mono-d); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink45); }
+.d-links a{ padding-block-end:3px; border-block-end:1px solid transparent; transition:color .15s,border-color .15s; }
+.d-links a:hover{ color:var(--ink); border-block-end-color:var(--acc); }
+.d-btn{ font-family:var(--mono-d); font-size:10px; letter-spacing:.14em; text-transform:uppercase; background:var(--acc); color:var(--btn-fg); border:1px solid var(--acc); padding:11px 18px; cursor:pointer; border-radius:0; }
+.d-btn--ghost{ background:none; color:var(--ink); border-color:var(--ink); }
+.d-btn--ghost:hover{ background:var(--ink); color:var(--bg); }
+
+.d-index{ display:flex; align-items:flex-end; gap:0 20px; flex-wrap:wrap; padding-block:9px 0; border-block-end:1px solid var(--line); }
+.d-set{ font-family:var(--mono-d); font-size:9.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink45); padding-block-end:10px; }
+.d-sheets{ display:flex; margin:0; padding:0; list-style:none; margin-inline-start:auto; }
+.d-sheets li{ position:relative; padding:0 18px 10px; }
+.d-sheets li::after{ content:""; position:absolute; inset-block-end:0; inset-inline-start:0; width:1px; height:7px; background:var(--line); }
+.d-sheets a{ display:flex; align-items:baseline; gap:7px; font-family:var(--mono-d); font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink45); }
+.d-sheets a:hover{ color:var(--ink); }
+.d-sheets b{ font-weight:500; }
+.d-sheets [aria-current="page"]{ color:var(--acc-txt); }
+.d-revtag{ font-family:var(--mono-d); font-size:9.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink45); padding-block-end:10px; padding-inline-start:8px; }
+
+.d-sheet{ padding-block-start:52px; }
+.d-shead{ display:flex; align-items:center; gap:16px; padding-block:11px; border-block-start:1px solid var(--ink); }
+.d-code{ font-family:var(--mono-d); font-size:10px; letter-spacing:.16em; color:var(--acc-txt); }
+.d-stitle{ margin:0; font-variation-settings:'wdth' 70,'wght' 700; font-size:14px; letter-spacing:.1em; text-transform:uppercase; }
+.d-line{ flex:1; height:1px; min-width:24px; overflow:hidden; }
+.d-line i{ display:block; height:1px; width:100%; background:var(--line); }
+.d-meta{ font-family:var(--mono-d); font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink45); }
+
+.d-hero{ display:grid; grid-template-columns:54px minmax(0,1fr) 252px; gap:0 42px; padding-block:44px 8px; align-items:start; }
+.d-vdim{ display:flex; flex-direction:column; align-items:center; justify-content:space-between; position:relative; min-height:280px; align-self:stretch; padding-block:4px; }
+.d-vdim::before{ content:""; position:absolute; inset-block:5px; inset-inline-start:calc(50% - .5px); width:1px; background:var(--line); }
+.d-tick{ position:relative; width:20px; height:1px; background:var(--ink70); }
+.d-vfig{ position:relative; writing-mode:vertical-rl; text-orientation:mixed; font-family:var(--mono-d); font-size:9.5px; letter-spacing:.16em; color:var(--ink45); background:var(--bg); padding-block:8px; }
+.d-eyebrow{ display:flex; align-items:center; gap:10px; margin:0 0 22px; font-family:var(--mono-d); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink45); }
+.d-eyebrow i{ display:block; width:22px; height:1px; background:var(--acc); flex:none; }
+.d-h1{ margin:0 0 22px; font-variation-settings:'wdth' 80,'wght' 700; font-size:clamp(40px,6.4vw,84px); line-height:.94; letter-spacing:-.022em; text-wrap:balance; max-inline-size:15ch; }
+.d-u{ font-style:normal; box-shadow:inset 0 -.085em 0 var(--acc); }
+.d-lede{ margin:0 0 28px; font-size:16px; line-height:1.68; color:var(--ink70); max-inline-size:58ch; text-wrap:pretty; }
+.d-btns{ display:flex; gap:10px; flex-wrap:wrap; }
+.d-revblk{ border:1px solid var(--line); background:var(--sheet); }
+.d-rbh{ display:flex; justify-content:space-between; gap:10px; padding:9px 12px; border-block-end:1px solid var(--line); font-family:var(--mono-d); font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink45); }
+.d-rbr{ display:grid; grid-template-columns:20px 54px 1fr; gap:9px; padding:10px 12px; border-block-end:1px solid var(--hair); font-family:var(--mono-d); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink45); }
+.d-rbr:last-child{ border-block-end:0; }
+.d-rbr b{ font-weight:500; color:var(--ink70); }
+.d-rbr--now{ color:var(--acc-txt); }
+.d-rbr--now b{ color:var(--acc-txt); }
+
+.d-ga{ position:relative; display:grid; grid-template-columns:minmax(0,1fr) 268px; background:var(--sheet); border:1px solid var(--line); margin-block-start:22px; background-image:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 88px); }
+.d-reg{ position:absolute; width:13px; height:13px; pointer-events:none; }
+.d-reg::before,.d-reg::after{ content:""; position:absolute; background:var(--ink45); }
+.d-reg::before{ inset-block-start:6px; inset-inline:0; height:1px; }
+.d-reg::after{ inset-inline-start:6px; inset-block:0; width:1px; }
+.d-reg--a{ inset-block-start:-7px; inset-inline-start:-7px; }
+.d-reg--b{ inset-block-start:-7px; inset-inline-end:-7px; }
+.d-reg--c{ inset-block-end:-7px; inset-inline-start:-7px; }
+.d-reg--d{ inset-block-end:-7px; inset-inline-end:-7px; }
+.d-dwgwrap{ overflow-x:auto; padding:26px 24px 20px; }
+.d-dwg{ display:block; width:100%; min-width:560px; height:auto; }
+.d-sched{ border-inline-start:1px solid var(--line); padding:22px 22px 24px; }
+.d-schh{ font-family:var(--mono-d); font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink45); padding-block-end:12px; border-block-end:1px solid var(--ink); }
+.d-schrow{ display:flex; align-items:baseline; gap:8px; padding-block:14px; border-block-end:1px solid var(--hair); }
+.d-schrow span{ font-family:var(--mono-d); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink45); }
+.d-schrow i{ flex:1; border-block-end:1px dotted var(--line); font-style:normal; }
+.d-schrow b{ font-variation-settings:'wdth' 82,'wght' 700; font-size:19px; color:var(--ink); }
+.d-schnote{ margin:18px 0 0; font-family:var(--mono-d); font-size:9px; line-height:1.85; letter-spacing:.08em; text-transform:uppercase; color:var(--ink45); }
+
+.d-tab{ margin-block-start:22px; }
+.d-thead{ display:grid; grid-template-columns:78px 40px minmax(0,1fr) minmax(0,1.62fr) 136px; gap:20px; padding:0 4px 10px; border-block-end:1px solid var(--ink); font-family:var(--mono-d); font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink45); }
+.d-row{ display:grid; grid-template-columns:78px 40px minmax(0,1fr) minmax(0,1.62fr) 136px; gap:20px; padding:22px 4px; border-block-end:1px solid var(--hair); align-items:center; transition:opacity .18s,border-color .18s; }
+.d-row:last-child{ border-block-end:1px solid var(--line); }
+.d-ref{ font-family:var(--mono-d); font-size:10.5px; letter-spacing:.12em; color:var(--acc-txt); }
+.d-key{ width:34px; height:16px; border:1px solid var(--ink70); }
+.d-key--a{ background-image:radial-gradient(var(--ink45) .9px,transparent 1px); background-size:6px 6px; }
+.d-key--b{ background-image:repeating-linear-gradient(90deg,var(--ink45) 0 1px,transparent 1px 7px); }
+.d-key--c{ background-image:repeating-linear-gradient(45deg,var(--ink45) 0 1px,transparent 1px 8px); }
+.d-row h3{ margin:0; font-variation-settings:'wdth' 86,'wght' 700; font-size:19px; letter-spacing:-.008em; }
+.d-row p{ margin:0; font-size:14px; line-height:1.62; color:var(--ink70); text-wrap:pretty; }
+.d-tier{ font-family:var(--mono-d); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink45); text-align:end; }
+.d-row:hover .d-tier{ color:var(--acc-txt); }
+
+.d-tb{ display:grid; grid-template-columns:repeat(12,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-block-start:22px; }
+.d-tbc{ background:var(--sheet); padding:16px 18px; display:flex; flex-direction:column; gap:8px; }
+.d-tbl{ font-family:var(--mono-d); font-size:8.5px; letter-spacing:.17em; text-transform:uppercase; color:var(--ink45); }
+.d-tbv{ font-family:var(--mono-d); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink70); }
+.d-tbc--stmt{ grid-column:span 7; grid-row:span 2; justify-content:space-between; gap:24px; padding:26px 26px 24px; }
+.d-tbc--stmt h2{ margin:0; font-variation-settings:'wdth' 88,'wght' 700; font-size:clamp(21px,2.7vw,33px); line-height:1.14; letter-spacing:-.016em; max-inline-size:21ch; text-wrap:balance; }
+.d-w5{ grid-column:span 5; }
+.d-w3{ grid-column:span 3; }
+.d-w2{ grid-column:span 2; }
+.d-w1{ grid-column:span 1; }
+.d-w7{ grid-column:span 7; }
+.d-bar{ display:flex; height:9px; border:1px solid var(--ink70); }
+.d-bar i{ flex:1; height:100%; }
+.d-bar i:nth-child(1){ background:var(--acc); }
+.d-bar i:nth-child(3){ background:var(--ink70); }
+.d-bar i:nth-child(5){ background:var(--ink70); }
+.d-barx{ display:flex; justify-content:space-between; font-family:var(--mono-d); font-size:8px; letter-spacing:.1em; color:var(--ink45); }
+
+.d-dwg .d-geo{ fill:none; stroke:var(--ink); stroke-width:1.4; }
+.d-dwg .d-geo2{ fill:none; stroke:var(--ink); stroke-width:2.2; }
+.d-dwg .d-fill{ stroke:none; }
+.d-dwg .d-mask{ fill:var(--sheet); stroke:none; }
+.d-dwg .d-solid{ fill:var(--ink); stroke:none; }
+.d-dwg .d-accf{ fill:var(--acc); stroke:none; }
+.d-dwg .d-pl{ stroke:var(--ink45); stroke-width:1; }
+.d-dwg .d-pd{ fill:var(--ink45); }
+.d-dwg .d-cl{ fill:none; stroke:var(--line); stroke-width:1; stroke-dasharray:18 4 3 4; }
+.d-dwg .d-cut{ fill:none; stroke:var(--ink45); stroke-width:1.2; stroke-dasharray:18 5 4 5; }
+.d-dwg .d-ext{ fill:none; stroke:var(--line); stroke-width:1; }
+.d-dwg .d-dim{ fill:none; stroke:var(--ink70); stroke-width:1; }
+.d-dwg .d-tk{ stroke:var(--ink70); stroke-width:1.4; }
+.d-dwg .d-lead{ fill:none; stroke:var(--ink45); stroke-width:1; }
+.d-dwg .d-node{ fill:var(--sheet); stroke:var(--acc); stroke-width:1.7; }
+.d-dwg .d-svgcap{ font-family:var(--mono-d); font-size:9px; letter-spacing:.15em; fill:var(--ink45); }
+.d-dwg .d-svgcode{ font-family:var(--mono-d); font-size:9.5px; letter-spacing:.12em; fill:var(--acc-txt); }
+.d-dwg .d-svgname{ font-variation-settings:'wdth' 88,'wght' 700; font-size:13px; fill:var(--ink); }
+.d-dwg .d-svgsub{ font-family:var(--mono-d); font-size:8.5px; letter-spacing:.13em; fill:var(--ink45); }
+.d-dwg .d-svgnum{ font-family:var(--mono-d); font-size:9.5px; letter-spacing:.1em; fill:var(--ink70); }
+.d-dwg .d-svgleg{ font-family:var(--mono-d); font-size:9.5px; letter-spacing:.1em; fill:var(--ink70); }
+.d-dwg .d-svgnote{ font-family:var(--mono-d); font-size:8.5px; letter-spacing:.07em; fill:var(--ink45); }
+.d-dwg .d-svgbub{ font-family:var(--mono-d); font-size:11px; fill:var(--ink); }
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .dir-d .d-anim{ stroke-dasharray:340; animation:d-draw linear both; animation-timeline:view(); animation-range:entry 14% cover 44%; }
+    .dir-d .d-line i{ animation:d-wipe linear both; animation-timeline:view(); animation-range:entry 4% cover 26%; }
+  }
+}
+@keyframes d-draw{ from{ stroke-dashoffset:340; } to{ stroke-dashoffset:0; } }
+@keyframes d-wipe{ from{ width:0; } to{ width:100%; } }
+
+@media (hover:hover) and (pointer:fine){
+  .d-tab:hover .d-row{ opacity:.4; }
+  .d-tab .d-row:hover{ opacity:1; border-block-end-color:var(--acc); }
+}
+
+@media (max-width:980px){
+  .dir-d{ padding-block-end:44px; }
+  .dir-d .d-nav{ flex-wrap:wrap; gap:14px 18px; }
+  .dir-d .d-links{ display:flex; order:3; width:100%; margin-inline-start:0; overflow-x:auto; gap:18px; padding-block-end:2px; }
+  .dir-d .d-btn{ margin-inline-start:auto; }
+  .dir-d .d-sheets{ margin-inline-start:0; }
+  .dir-d .d-sheets li{ padding-inline:12px; }
+  .dir-d .d-hero{ grid-template-columns:minmax(0,1fr); gap:30px; padding-block-start:32px; }
+  .dir-d .d-vdim{ display:none; }
+  .dir-d .d-h1{ max-inline-size:none; }
+  .dir-d .d-ga{ grid-template-columns:minmax(0,1fr); }
+  .dir-d .d-dwgwrap{ padding:18px 14px; }
+  .dir-d .d-sched{ border-inline-start:0; border-block-start:1px solid var(--line); padding:18px 16px 20px; }
+  .dir-d .d-thead{ display:none; }
+  .dir-d .d-row{ grid-template-columns:78px 40px minmax(0,1fr); gap:10px 16px; padding-block:20px; }
+  .dir-d .d-row h3{ grid-column:3; }
+  .dir-d .d-row p{ grid-column:3; }
+  .dir-d .d-tier{ grid-column:3; text-align:start; }
+  .dir-d .d-tb{ grid-template-columns:repeat(2,1fr); }
+  .dir-d .d-tbc--stmt{ grid-column:span 2; grid-row:auto; padding:22px 18px; }
+  .dir-d .d-w5,.dir-d .d-w7,.dir-d .d-w1{ grid-column:span 2; }
+  .dir-d .d-w3,.dir-d .d-w2{ grid-column:span 1; }
+}
+
+/* ============================================================
+   04 — RUNNING BOND
+   The whole site is one continuous 24-column masonry lattice laid in running bond, where a "section" is just a run of courses and the only lines on the page are the shared 1px mortar joints.
+   ============================================================ */
+/* ---------- RUNNING BOND — one lattice, laid in courses ---------- */
+.dir-e{
+  --void:    light-dark(#E3E3E0, #111211);
+  --ink:     light-dark(#101110, #E9E9E5);
+  --ink-62:  light-dark(#3C3E3C, #A8AAA6);
+  --ink-38:  light-dark(#8C8E8A, #6E706C);
+  --ink-15:  light-dark(#C9C9C4, #2A2B2A);
+  --joint:   light-dark(#C9C9C4, #2A2B2A);
+  --amber:   light-dark(#F59E0B, #FBBF24);
+  --bg:      light-dark(#E3E3E0, #111211);
+  --fg:      light-dark(#101110, #E9E9E5);
+  --ink-8: color-mix(in oklab, var(--ink) 8%, var(--void));
+  --void-62: color-mix(in oklab, var(--void) 62%, var(--ink));
+  --course: clamp(64px, 6.6vw, 92px);
+  --disp: "Big Shoulders", "Big Shoulders Display", Oswald, "Arial Narrow", sans-serif;
+  --body: "Readex Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --meta: "Martian Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--body);
+  font-synthesis: none;
+  font-optical-sizing: auto;
+  padding-block-start: 30px;
+}
+
+/* THE LATTICE — 24 columns, 1px gaps. The grid's own background IS the mortar,
+   so no cell on this page owns a border, radius, shadow or rule of any kind. */
+.dir-e .w{
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  grid-auto-rows: var(--course);
+  gap: 1px;
+  background: var(--joint);
+}
+.dir-e .e-cell{
+  background: var(--void);
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: start;
+  color: inherit;
+  font: inherit;
+}
+
+/* ---------- apparatus: only strings a machine could emit ---------- */
+.dir-e .e-m{
+  font-family: var(--meta);
+  font-variation-settings: "wdth" 75, "wght" 400;
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums slashed-zero;
+  color: var(--ink-62);
+  display: block;
+}
+.dir-e .e-m9{ font-size: 9.5px; }
+/* Arabic has no case, and tracking severs the joins */
+.dir-e .e-m:lang(ar){ letter-spacing: 0; text-transform: none; font-weight: 600; }
+
+/* ---------- COURSE 00 — nav. Not a bar: one course of the wall. ---------- */
+.dir-e .e-brand{
+  grid-column: span 4;
+  background: var(--ink);
+  color: var(--void);
+  display: flex;
+  align-items: center;
+  padding-inline: 15px;
+  font-family: var(--disp);
+  font-variation-settings: "opsz" 72, "wght" 300;
+  font-weight: 300;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+.dir-e .e-code{
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  padding-inline: 10px;
+}
+.dir-e .e-nav{
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  padding-inline: 10px;
+  transition: background 90ms steps(1, end), color 90ms steps(1, end);
+}
+.dir-e .e-nav:hover{ background: var(--ink-15); }
+.dir-e .e-navvoid{ grid-column: span 3; }
+.dir-e .e-navcta{
+  grid-column: span 5;
+  background: var(--ink-62);
+  color: var(--void);
+  display: flex;
+  align-items: center;
+  padding-inline: 15px;
+  cursor: pointer;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 90ms steps(1, end);
+}
+.dir-e .e-navcta:hover{ background: var(--ink); }
+
+/* ---------- COURSES 01–07 — the mark, laid course by course ---------- */
+.dir-e .e-mark{
+  grid-column: span 12;
+  grid-row: span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+.dir-e .e-markbox{
+  flex: 1 1 auto;
+  min-block-size: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.dir-e .e-kufic{
+  inline-size: 100%;
+  inline-size: min(100cqi, 100cqb);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  grid-template-rows: repeat(13, 1fr);
+  gap: 1px;
+  background: var(--joint);
+}
+.dir-e .e-x{ background: var(--void); }
+.dir-e .e-on{
+  animation: e-lay 1ms steps(1, end) both;
+  animation-delay: calc((12 - var(--r)) * 34ms);
+}
+.dir-e .e-k{
+  animation: e-key 1ms steps(1, end) both;
+  animation-delay: 562ms;
+}
+@keyframes e-lay{ 0%{ background: var(--void); } 100%{ background: var(--ink); } }
+@keyframes e-key{ 0%{ background: var(--void); } 100%{ background: var(--amber); } }
+@media (prefers-reduced-motion: reduce){
+  .dir-e .e-on, .dir-e .e-k{ animation-delay: 0s; }
+}
+
+.dir-e .e-half{ grid-column: span 1; }
+.dir-e .e-half2{ grid-row: span 2; }
+.dir-e .e-v{
+  display: flex;
+  align-items: flex-start;
+  padding-block-start: 10px;
+  padding-inline: 11px;
+}
+.dir-e .e-vh1{ grid-column: span 4; }
+.dir-e .e-vh2{ grid-column: span 1; grid-row: span 3; }
+.dir-e .e-vh3{ grid-column: span 3; grid-row: span 2; }
+.dir-e .e-vh4{ grid-column: span 5; }
+.dir-e .e-vs{ grid-column: span 4; }
+.dir-e .e-vu1{ grid-column: span 3; grid-row: span 2; }
+.dir-e .e-vu2{ grid-column: span 2; grid-row: span 2; }
+.dir-e .e-vu3{ grid-column: span 4; grid-row: span 2; }
+.dir-e .e-vq{ grid-column: span 17; }
+
+.dir-e .e-eyebrow{
+  grid-column: span 7;
+  display: flex;
+  align-items: center;
+  padding-inline: 12px;
+}
+.dir-e .e-h1{
+  grid-column: span 11;
+  grid-row: span 3;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: 12px;
+  font-family: var(--disp);
+  font-variation-settings: "opsz" 72, "wght" 300;
+  font-weight: 300;
+  font-size: clamp(40px, 5.4vw, 78px);
+  line-height: .92;
+  letter-spacing: -.005em;
+  text-box: trim-both cap alphabetic;
+}
+.dir-e .e-h1t{ display: block; max-inline-size: 14ch; }
+.dir-e .e-lede{
+  grid-column: span 9;
+  grid-row: span 2;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: 12px;
+  font-size: 17px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.dir-e .e-ledet{ display: block; max-inline-size: 46ch; }
+.dir-e .e-cta1{
+  grid-column: span 3;
+  background: var(--ink-62);
+  color: var(--void);
+  display: flex;
+  align-items: center;
+  padding-inline: 14px;
+  cursor: pointer;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 90ms steps(1, end);
+}
+.dir-e .e-cta1:hover{ background: var(--ink); }
+.dir-e .e-cta2{
+  grid-column: span 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 90ms steps(1, end);
+}
+.dir-e .e-cta2:hover{ background: var(--ink-15); }
+.dir-e .e-arrow{ font-family: var(--meta); font-size: 12px; color: var(--ink-62); }
+
+/* ---------- COURSE 08 — the header course. Reverse polarity, permanent. ---------- */
+.dir-e .e-stat{
+  grid-column: span 6;
+  background: var(--ink);
+  color: var(--void);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding-inline: 15px;
+}
+.dir-e .e-fig{
+  font-family: var(--disp);
+  font-variation-settings: "opsz" 72, "wght" 300;
+  font-weight: 300;
+  font-size: 44px;
+  line-height: .9;
+  letter-spacing: -.005em;
+  font-variant-numeric: tabular-nums slashed-zero;
+  text-box: trim-both cap alphabetic;
+  display: block;
+}
+.dir-e .e-slab{
+  font-family: var(--meta);
+  font-variation-settings: "wdth" 75, "wght" 400;
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums slashed-zero;
+  color: var(--void-62);
+  display: block;
+}
+.dir-e .e-slab:lang(ar){ letter-spacing: 0; text-transform: none; }
+
+/* ---------- COURSE 09 — services head ---------- */
+.dir-e .e-shead{
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px 11px;
+}
+.dir-e .e-sh{
+  font-family: var(--disp);
+  font-variation-settings: "opsz" 72, "wght" 300;
+  font-weight: 300;
+  font-size: 30px;
+  line-height: .92;
+  text-box: trim-both cap alphabetic;
+  display: block;
+}
+.dir-e .e-legend{
+  grid-column: span 12;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px 12px 12px;
+}
+
+/* ---------- COURSES 10–15 — units. Width in modules = engagement size. ---------- */
+.dir-e .e-u{
+  grid-row: span 2;
+  background: var(--ink-15);
+  color: var(--ink);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 11px 13px 12px;
+  transition: background 90ms steps(1, end), color 90ms steps(1, end);
+}
+.dir-e .e-u1{ grid-column: span 8; }
+.dir-e .e-u2{ grid-column: span 12; }
+.dir-e .e-u3{ grid-column: span 6; }
+.dir-e .e-ufoot{
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dir-e .e-uname{
+  font-family: var(--disp);
+  font-variation-settings: "opsz" 72, "wght" 300;
+  font-weight: 300;
+  font-size: 30px;
+  line-height: .92;
+  letter-spacing: -.005em;
+  text-box: trim-both cap alphabetic;
+  display: block;
+}
+.dir-e .e-mod{ flex: none; }
+/* the mortar lights up — an outline drawn into the 1px gap, never a border on the stone */
+.dir-e .e-u:hover, .dir-e .e-u:focus-visible{
+  background: var(--ink);
+  color: var(--void);
+  outline: 2px solid var(--amber);
+  outline-offset: 0;
+}
+.dir-e .e-u:hover .e-m, .dir-e .e-u:focus-visible .e-m{ color: var(--void-62); }
+.dir-e .w:has(.e-u:hover) .e-u:not(:hover),
+.dir-e .w:has(.e-u:focus-visible) .e-u:not(:focus-visible){ background: var(--ink-8); }
+
+.dir-e .e-note{
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 11px;
+  padding: 12px 13px;
+}
+.dir-e .e-n1{ grid-column: span 13; }
+.dir-e .e-n2{ grid-column: span 9; }
+.dir-e .e-n3{ grid-column: span 13; }
+.dir-e .e-ntext{
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  text-wrap: pretty;
+  max-inline-size: 58ch;
+}
+
+/* ---------- COURSES 16–19 — closing, request, footing, base ---------- */
+.dir-e .e-close{
+  grid-column: span 14;
+  grid-row: span 2;
+  background: var(--ink-62);
+  color: var(--void);
+  display: flex;
+  align-items: center;
+  padding-inline: 16px;
+  font-family: var(--disp);
+  font-variation-settings: "opsz" 72, "wght" 300;
+  font-weight: 300;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: .96;
+  letter-spacing: -.005em;
+  text-box: trim-both cap alphabetic;
+}
+.dir-e .e-closet{ display: block; max-inline-size: 26ch; text-wrap: balance; }
+.dir-e .e-contact{
+  grid-column: span 10;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  padding-inline: 14px;
+}
+.dir-e .e-ctext{ margin: 0; font-size: 15px; line-height: 1.7; max-inline-size: 34ch; }
+.dir-e .e-quote{
+  grid-column: span 6;
+  background: var(--ink);
+  color: var(--void);
+  display: flex;
+  align-items: center;
+  padding-inline: 15px;
+  cursor: pointer;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 90ms steps(1, end);
+}
+.dir-e .e-quote:hover{ background: var(--ink-62); }
+.dir-e .e-foot{
+  grid-column: span 24;
+  background: var(--ink-15);
+  display: flex;
+  align-items: center;
+  padding-inline: 13px;
+}
+.dir-e .e-base{ block-size: 3px; background: var(--ink); }
+
+/* ---------- focus: amber, the only other place it is permitted ---------- */
+.dir-e .e-brand:focus-visible,
+.dir-e .e-nav:focus-visible,
+.dir-e .e-navcta:focus-visible,
+.dir-e .e-cta1:focus-visible,
+.dir-e .e-cta2:focus-visible,
+.dir-e .e-quote:focus-visible{
+  outline: 2px solid var(--amber);
+  outline-offset: 0;
+}
+
+/* ---------- collapse the lattice, never the bond ---------- */
+@media (max-width: 980px){
+  .dir-e .w{ grid-template-columns: repeat(16, 1fr); }
+  .dir-e .e-brand{ grid-column: span 6; font-size: 26px; }
+  .dir-e .e-navvoid{ grid-column: span 8; }
+  .dir-e .e-navcta{ grid-column: span 6; }
+  .dir-e .e-mark{ grid-column: span 16; grid-row: span 7; }
+  .dir-e .e-eyebrow{ grid-column: span 10; }
+  .dir-e .e-h1{ grid-column: span 15; }
+  .dir-e .e-lede{ grid-column: span 12; }
+  .dir-e .e-cta1{ grid-column: span 5; }
+  .dir-e .e-cta2{ grid-column: span 6; }
+  .dir-e .e-vh1{ grid-column: span 5; }
+  .dir-e .e-vh3{ grid-column: span 4; }
+  .dir-e .e-vh4{ grid-column: span 5; }
+  .dir-e .e-stat{ grid-column: span 8; }
+  .dir-e .e-shead{ grid-column: span 15; }
+  .dir-e .e-legend{ grid-column: span 16; }
+  .dir-e .e-vs{ display: none; }
+  .dir-e .e-u1{ grid-column: span 8; }
+  .dir-e .e-n1{ grid-column: span 8; }
+  .dir-e .e-vu1{ display: none; }
+  .dir-e .e-vu2{ grid-column: span 3; }
+  .dir-e .e-u2{ grid-column: span 12; }
+  .dir-e .e-n2{ grid-column: span 16; }
+  .dir-e .e-n3{ grid-column: span 9; }
+  .dir-e .e-u3{ grid-column: span 6; }
+  .dir-e .e-vu3{ display: none; }
+  .dir-e .e-close{ grid-column: span 10; }
+  .dir-e .e-contact{ grid-column: span 6; }
+  .dir-e .e-quote{ grid-column: span 7; }
+  .dir-e .e-vq{ grid-column: span 8; }
+  .dir-e .e-foot{ grid-column: span 16; }
+}
+@media (max-width: 620px){
+  .dir-e{ --course: clamp(62px, 15vw, 78px); padding-block-start: 18px; }
+  .dir-e .w{ grid-template-columns: repeat(8, 1fr); }
+  .dir-e .e-brand{ grid-column: span 8; }
+  .dir-e .e-code{ grid-column: span 2; }
+  .dir-e .e-navvoid{ grid-column: span 4; }
+  .dir-e .e-navcta{ grid-column: span 8; }
+  .dir-e .e-mark{ grid-column: span 8; grid-row: span 5; padding: 12px; }
+  .dir-e .e-eyebrow{ grid-column: span 7; }
+  .dir-e .e-h1{ grid-column: span 8; grid-row: span 2; }
+  .dir-e .e-h1t{ max-inline-size: none; }
+  .dir-e .e-lede{ grid-column: span 8; grid-row: span 3; font-size: 16px; }
+  .dir-e .e-cta1{ grid-column: span 4; }
+  .dir-e .e-cta2{ grid-column: span 4; }
+  .dir-e .e-vh1{ display: none; }
+  .dir-e .e-vh2{ display: none; }
+  .dir-e .e-vh3{ display: none; }
+  .dir-e .e-vh4{ display: none; }
+  .dir-e .e-stat{ grid-column: span 4; }
+  .dir-e .e-shead{ grid-column: span 7; }
+  .dir-e .e-legend{ grid-column: span 8; }
+  .dir-e .e-u1{ grid-column: span 8; }
+  .dir-e .e-vu1{ display: none; }
+  .dir-e .e-n1{ grid-column: span 8; }
+  .dir-e .e-vu2{ display: none; }
+  .dir-e .e-u2{ grid-column: span 7; }
+  .dir-e .e-n2{ grid-column: span 8; }
+  .dir-e .e-n3{ grid-column: span 7; }
+  .dir-e .e-u3{ grid-column: span 5; }
+  .dir-e .e-vu3{ display: flex; grid-column: span 3; grid-row: span 2; }
+  .dir-e .e-close{ grid-column: span 8; }
+  .dir-e .e-contact{ grid-column: span 8; }
+  .dir-e .e-quote{ grid-column: span 7; }
+  .dir-e .e-vq{ display: none; }
+  .dir-e .e-foot{ grid-column: span 8; grid-row: span 2; }
+  .dir-e .e-fig{ font-size: 32px; }
+  .dir-e .e-uname{ font-size: 26px; }
+  .dir-e .e-ufoot{ display: block; }
+  .dir-e .e-mod{ display: inline-block; margin-block-start: 6px; }
+}
+</style>
+
+<header class="lab">
+  <div class="lab-id"><span class="lab-dot"></span><b>Rakeez</b> &nbsp;Design directions</div>
+  <nav class="lab-tabs" role="tablist" aria-label="Design directions">
+    <button class="tab" role="tab" aria-selected="true" data-view="overview">Overview</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="a"><i>01</i>Galley Proof</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="b"><i>02</i>Screen Proof</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="d"><i>03</i>Drawing Set</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="e"><i>04</i>Running Bond</button>
+  </nav>
+  <div class="seg" role="group" aria-label="Colour mode">
+    <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+    <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+  </div>
+</header>
+
+<main>
+<section class="view" data-view="overview">
+  <div class="ov">
+    <div class="ov-head">
+      <div class="ov-kicker">Rebuild &mdash; round two</div>
+      <h1>Four ways the new Rakeez site could look.</h1>
+      <p>Same content in all four: your real hero copy, the real 50+ / 50+ / 3+ / 100% numbers, three real services. Only the palette, type and layout language change, so you are comparing design and nothing else. Every direction is designed in light <b>and</b> dark &mdash; switch modes top-right and judge both. Press <b>1</b>&ndash;<b>4</b> to jump between them.</p>
+    </div>
+    <div class="ov-grid">
+
+      <article class="ov-card">
+        <div class="ov-mock dir dir-a ma">
+  <div class="ma-head"><span>Rakeez &mdash; Digital delivery</span><span>&sect; 01</span></div>
+  <div class="ma-nav">
+    <span class="ma-brand">Rakeez</span>
+    <span>Services</span><span>About</span><span class="ma-cta">Get Started</span>
+  </div>
+  <div class="ma-g">
+    <div class="ma-l"><span class="ma-w">Your</span><span class="ma-m">50+</span></div>
+    <div class="ma-l"><span class="ma-w">partner in</span><span class="ma-m">50+</span></div>
+    <div class="ma-l"><span class="ma-w">digital</span><span class="ma-m">3+</span></div>
+    <div class="ma-l ma-last"><span class="ma-w ma-it">excellence</span><span class="ma-m">100%</span></div>
+    <div class="ma-rule" aria-hidden="true"></div>
+  </div>
+</div>
+        <div class="ov-body">
+          <div class="ov-t"><i>01</i><h2>Galley Proof</h2></div>
+          <p class="ov-desc">The same restraint as before, but now the page is built like a printed proof. Four hand-set headline lines each rest on their own baseline rule, and a standing margin rail &mdash; a single vertical hairline running the length of the page &mdash; carries the figures, the folios and the footnote. Amber never fills a button; it only marks, the way a proofreader marks.</p>
+          <p class="ov-sig">The four-line headline sits on four real baseline rules, and the margin column at the end of each rule holds the stat that line has earned &mdash; so the grid is not decoration, it is where the numbers live.</p>
+          <div class="ov-sw"><span style="background:#FBFAF6"></span><span style="background:#141410"></span><span style="background:#6B6960"></span><span style="background:#E28A12"></span></div>
+          <div class="ov-meta"><span>Fraunces WONK 300</span><span>Archivo wdth 68</span><span>Martian Mono</span></div>
+          <button class="ov-open" type="button" data-open="a">Open direction &rarr;</button>
+        </div>
+      </article>
+
+      <article class="ov-card">
+        <div class="ov-mock dir dir-b mb">
+  <div class="mb-head">
+    <span class="mb-mark">Rakeez</span>
+    <span class="mb-meta">1/1 ink &middot; K100</span>
+  </div>
+  <i class="mb-rule mb-t3" aria-hidden="true"></i>
+  <div class="mb-slab">
+    <div class="mb-wedge" aria-hidden="true">
+      <i class="mb-tc mb-t0"></i><i class="mb-tc mb-t1"></i><i class="mb-tc mb-t2"></i><i class="mb-tc mb-t3"></i><i class="mb-tc mb-t4"></i><i class="mb-tc mb-t5"></i><i class="mb-tc mb-t6"></i>
+    </div>
+    <span class="mb-h1">Digital excellence</span>
+  </div>
+  <div class="mb-foot">
+    <span>SVC-01</span><span>SVC-02</span><span>SVC-03</span><span>Sec 02/05</span>
+  </div>
+</div>
+        <div class="ov-body">
+          <div class="ov-t"><i>02</i><h2>Screen Proof</h2></div>
+          <p class="ov-desc">The strict-monochrome option, rebuilt as a single-ink press proof rather than a neubrutalist kit. Structure is carried by halftone dot screens and hairlines instead of thick borders and hard shadows, and the headline is knocked out of a tone wedge so it inverts across its own width. Scale is deliberately extreme &mdash; 140px display numerals against 9.5px mono spec codes, with nothing in between.</p>
+          <p class="ov-sig">The hero is a full-bleed tone wedge — seven hard steps of halftone dot coverage from blank paper to solid ink — with the H1 sitting on it in `mix-blend-mode: difference`, so a single headline reads black on the light end and knocks out white on the dark end, letter by letter, with no second colour and no border anywhere.</p>
+          <div class="ov-sw"><span style="background:#FFFFFF"></span><span style="background:#000000"></span><span style="background:#4A4A4A"></span><span style="background:#767676"></span></div>
+          <div class="ov-meta"><span>Anybody 900 wdth 60</span><span>Archivo</span><span>Martian Mono</span></div>
+          <button class="ov-open" type="button" data-open="b">Open direction &rarr;</button>
+        </div>
+      </article>
+
+      <article class="ov-card">
+        <div class="ov-mock dir dir-d md">
+  <div class="md-nav"><b>Rakeez</b><span>Riyadh</span><span class="md-code">Set RKZ&middot;2026</span></div>
+  <div class="md-idx"><span>A&middot;01 Cover</span><span>A&middot;02</span><span>A&middot;03</span><span>A&middot;04</span></div>
+  <div class="md-body">
+    <div>
+      <div class="md-eye">Sheet A&middot;01 &mdash; cover</div>
+      <div class="md-h">Your partner in digital <em>excellence</em></div>
+      <div class="md-btns"><i></i><i></i></div>
+    </div>
+    <svg class="md-dwg" viewBox="0 0 96 100" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="md-h45" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="md-p" x1="0" y1="0" x2="0" y2="5"></line></pattern>
+        <pattern id="md-hv" width="5" height="5" patternUnits="userSpaceOnUse"><line class="md-p" x1="0" y1="0" x2="0" y2="5"></line></pattern>
+        <pattern id="md-hd" width="4" height="4" patternUnits="userSpaceOnUse"><circle class="md-pd" cx="2" cy="2" r="0.7"></circle></pattern>
+      </defs>
+      <line class="md-cl" x1="44" y1="4" x2="44" y2="76"></line>
+      <rect class="md-f" x="22" y="10" width="44" height="13" fill="url(#md-hd)"></rect>
+      <rect class="md-g" x="22" y="10" width="44" height="13"></rect>
+      <rect class="md-f" x="30" y="23" width="28" height="28" fill="url(#md-hv)"></rect>
+      <rect class="md-g" x="30" y="23" width="28" height="28"></rect>
+      <rect class="md-f" x="19" y="51" width="50" height="17" fill="url(#md-h45)"></rect>
+      <rect class="md-g" x="19" y="51" width="50" height="17"></rect>
+      <rect class="md-f" x="16" y="68.5" width="56" height="5" fill="url(#md-h45)"></rect>
+      <line class="md-g2" x1="6" y1="68" x2="82" y2="68"></line>
+      <path class="md-l" d="M22,16 L16,10 L2,10"></path>
+      <circle class="md-n" cx="22" cy="16" r="1.7"></circle>
+      <circle class="md-n" cx="30" cy="37" r="1.7"></circle>
+      <circle class="md-n" cx="19" cy="60" r="1.7"></circle>
+      <line class="md-e" x1="66" y1="10" x2="86" y2="10"></line>
+      <line class="md-e" x1="58" y1="23" x2="86" y2="23"></line>
+      <line class="md-e" x1="69" y1="51" x2="86" y2="51"></line>
+      <line class="md-e" x1="69" y1="68" x2="86" y2="68"></line>
+      <line class="md-d" x1="80" y1="10" x2="80" y2="68"></line>
+      <line class="md-d" x1="77" y1="12" x2="83" y2="8"></line>
+      <line class="md-d" x1="77" y1="25" x2="83" y2="21"></line>
+      <line class="md-d" x1="77" y1="53" x2="83" y2="49"></line>
+      <line class="md-d" x1="77" y1="70" x2="83" y2="66"></line>
+      <text class="md-t" x="0" y="88">ELEVATION &middot; 1:50</text>
+      <text class="md-t" x="0" y="97">SVC 01&ndash;03 &middot; 2700</text>
+    </svg>
+  </div>
+</div>
+        <div class="ov-body">
+          <div class="ov-t"><i>03</i><h2>Drawing Set</h2></div>
+          <p class="ov-desc">The drafting idea now drives the structure rather than sitting behind it. The page is a numbered set of four sheets, and its centre is a real drawing: your delivery stack built as a pillar in inline SVG, dimensioned, sectioned and keyed &mdash; the three services are the three layers, and the schedule below reads off the same reference codes. Dark mode is a true cyanotype negative, not a dimmed version of the light one.</p>
+          <p class="ov-sig">Sheet A&middot;02 &mdash; a constructed elevation of the Rakeez stack drawn as a load-bearing pillar (cloud is the foundation, software the structure, web the facade), with leader callouts touching the actual layers, two tiers of dimension lines that measure the drawn geometry, a section line cut through the foundation and taken down into a plan, a key, a scale bar and drawing notes.</p>
+          <div class="ov-sw"><span style="background:#EFEBE4"></span><span style="background:#14161A"></span><span style="background:#62686F"></span><span style="background:#C2760A"></span></div>
+          <div class="ov-meta"><span>Archivo wdth 80</span><span>Archivo 400</span><span>IBM Plex Mono</span></div>
+          <button class="ov-open" type="button" data-open="d">Open direction &rarr;</button>
+        </div>
+      </article>
+
+      <article class="ov-card">
+        <div class="ov-mock dir dir-e me">
+  <div class="me-c me-brand">Rakeez</div>
+  <div class="me-c me-code"><span class="me-m">00</span></div>
+  <div class="me-c me-nv"><span class="me-m">Services</span><span class="me-m">Contact</span></div>
+  <div class="me-c me-cta">Get Started</div>
+  <div class="me-c me-mark">
+    <svg class="me-svg" viewBox="0 0 129 129" aria-hidden="true" focusable="false"><path d="M10 10h9v9h-9zM20 10h9v9h-9zM30 10h9v9h-9zM60 10h9v9h-9zM90 10h9v9h-9zM110 10h9v9h-9zM10 20h9v9h-9zM30 20h9v9h-9zM50 20h9v9h-9zM70 20h9v9h-9zM90 20h9v9h-9zM110 20h9v9h-9zM10 30h9v9h-9zM20 30h9v9h-9zM30 30h9v9h-9zM50 30h9v9h-9zM60 30h9v9h-9zM70 30h9v9h-9zM90 30h9v9h-9zM100 30h9v9h-9zM10 40h9v9h-9zM30 40h9v9h-9zM50 40h9v9h-9zM70 40h9v9h-9zM90 40h9v9h-9zM110 40h9v9h-9zM10 50h9v9h-9zM30 50h9v9h-9zM50 50h9v9h-9zM70 50h9v9h-9zM90 50h9v9h-9zM110 50h9v9h-9zM10 70h9v9h-9zM20 70h9v9h-9zM30 70h9v9h-9zM50 70h9v9h-9zM60 70h9v9h-9zM70 70h9v9h-9zM90 70h9v9h-9zM100 70h9v9h-9zM110 70h9v9h-9zM10 80h9v9h-9zM50 80h9v9h-9zM100 80h9v9h-9zM10 90h9v9h-9zM20 90h9v9h-9zM30 90h9v9h-9zM50 90h9v9h-9zM60 90h9v9h-9zM70 90h9v9h-9zM100 90h9v9h-9zM10 100h9v9h-9zM50 100h9v9h-9zM90 100h9v9h-9zM10 110h9v9h-9zM20 110h9v9h-9zM30 110h9v9h-9zM50 110h9v9h-9zM60 110h9v9h-9zM70 110h9v9h-9zM90 110h9v9h-9zM100 110h9v9h-9zM110 110h9v9h-9z" fill="currentColor"></path><rect class="me-key" x="60" y="60" width="9" height="9"></rect></svg>
+  </div>
+  <div class="me-c me-h" aria-hidden="true"></div>
+  <div class="me-c me-eb"><span class="me-m">Riyadh &middot; Est. 2020</span></div>
+  <div class="me-c me-h1">Your partner in digital excellence</div>
+  <div class="me-c me-b1">Get Started</div>
+  <div class="me-c me-b2">View our work &rarr;</div>
+  <div class="me-c me-st">50+</div>
+  <div class="me-c me-st">50+</div>
+  <div class="me-c me-st">3+</div>
+  <div class="me-c me-st">100%</div>
+</div>
+        <div class="ov-body">
+          <div class="ov-t"><i>04</i><h2>Running Bond</h2></div>
+          <p class="ov-desc">One wall, twenty courses, nothing centred and no cards anywhere — every element is a stone in the same lattice, and the only rules on the page are the 1px mortar joints between them. Each service's width in modules is its real engagement size, so the irregular silhouette is data you can read off the page. Amber appears exactly twice: the keystone at the centre of the mark, and the mortar around whichever service you touch.</p>
+          <p class="ov-sig">The hero mark is a 13×13 square-Kufic lattice that is laid rather than revealed — a whole course of stone cuts from mortar to ink at once, bottom to top, 34ms apart with steps(1,end) and no fade — and 120ms after the last course lands, the single void cell at dead centre cuts to amber: the wall is laid around a void, and the void is what holds.</p>
+          <div class="ov-sw"><span style="background:#E3E3E0"></span><span style="background:#C9C9C4"></span><span style="background:#101110"></span><span style="background:#F59E0B"></span></div>
+          <div class="ov-meta"><span>Big Shoulders 300</span><span>Readex Pro 400</span><span>Martian Mono wdth 75</span></div>
+          <button class="ov-open" type="button" data-open="e">Open direction &rarr;</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 GALLEY PROOF ================= -->
+<section class="view" data-view="a" hidden>
+  <div class="spec">
+    <span><b>01</b> &nbsp;Galley Proof</span>
+    <span class="sw"><i class="chip" style="background:#FBFAF6"></i><i class="chip" style="background:#141410"></i><i class="chip" style="background:#6B6960"></i><i class="chip" style="background:#E28A12"></i></span>
+    <span>Fraunces WONK 300 &times; Archivo wdth 68 &times; Martian Mono</span>
+    <span>Galley baselines &middot; standing margin rail &middot; furjat edge</span>
+  </div>
+  <div class="dir dir-a">
+
+  <div class="a-runhead">
+    <div class="w a-runin">
+      <span>Rakeez &mdash; Digital delivery</span>
+      <span>Edition 2026 &middot; Folio 01/03</span>
+    </div>
+  </div>
+
+  <div class="w">
+    <div class="a-nav">
+      <a class="a-mark" href="#">
+        <svg class="a-reg" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 0.5V11.5M0.5 6H11.5" fill="none" stroke="currentColor" stroke-width="1"></path><circle cx="6" cy="6" r="3.2" fill="none" stroke="currentColor" stroke-width="1"></circle></svg>
+        Rakeez
+      </a>
+      <div class="a-links">
+        <a class="a-on" href="#" aria-current="page">Services</a>
+        <a href="#">About</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Pricing</a>
+        <a href="#">Contact</a>
+      </div>
+      <a class="a-navcta" href="#">Get Started</a>
+    </div>
+  </div>
+
+  <div class="a-fb" aria-hidden="true"></div>
+
+  <div class="w a-galley">
+    <div class="a-field" aria-hidden="true"></div>
+
+    <div class="a-dateline">
+      <span class="a-dl"><s aria-hidden="true"></s>Riyadh, Saudi Arabia &mdash; Est. 2020</span>
+      <span class="a-dm">&sect; 01 &nbsp;Masthead</span>
+    </div>
+
+    <h1 class="a-h1">
+      <span class="a-gline">
+        <span class="a-gw">Your</span>
+        <span class="a-gm"><b>50+</b><i>Projects completed</i></span>
+      </span>
+      <span class="a-gline">
+        <span class="a-gw">partner in</span>
+        <span class="a-gm"><b>50+</b><i>Happy clients</i></span>
+      </span>
+      <span class="a-gline">
+        <span class="a-gw">digital</span>
+        <span class="a-gm"><b>3+</b><i>Years of experience</i></span>
+      </span>
+      <span class="a-gline a-glast">
+        <span class="a-gw a-git">excellence</span>
+        <span class="a-gm">
+          <span class="a-proof" aria-hidden="true">
+            <svg class="a-caret" viewBox="0 0 13 8" focusable="false"><path d="M1 7L6.5 1L12 7" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+            <i>set ital.</i>
+          </span>
+          <b>100%</b><i>Client satisfaction</i>
+        </span>
+      </span>
+    </h1>
+
+    <div class="a-mkwrap" aria-hidden="true"><div class="a-mkrule"></div></div>
+  </div>
+
+  <div class="w a-body">
+    <div class="a-main">
+      <p class="a-lede">We transform ideas into powerful digital solutions. Professional website development and custom software services tailored to your business needs.<sup class="a-fn">1</sup></p>
+      <div class="a-cta">
+        <button class="a-b1" type="button">Get Started</button>
+        <a class="a-b2" href="#">View our work &rarr;</a>
+        <span class="a-ref">Ref &middot; RKZ&ndash;2026</span>
+      </div>
+    </div>
+    <aside class="a-side">
+      <p class="a-note"><span class="a-fnm">1</span> Every engagement opens with a two&ndash;week discovery, then build, handover and support &mdash; all held in one document.</p>
+      <p class="a-note a-note2">Measure 58ch &middot; rail 170px &middot; baseline set to the four lines above</p>
+    </aside>
+  </div>
+
+  <div class="a-fb" aria-hidden="true"></div>
+
+  <div class="w">
+    <div class="a-sechead">
+      <span class="a-sec">&sect; 02</span>
+      <span class="a-secname">Services</span>
+      <span class="a-rail">Three of three</span>
+    </div>
+    <ol class="a-index">
+      <li class="a-item">
+        <a class="a-row" href="#">
+          <span class="a-code">SVC&ndash;01</span>
+          <span class="a-rt">Website Development</span>
+          <span class="a-rd">Modern, responsive websites built with cutting-edge technologies to establish your online presence.</span>
+          <span class="a-rail a-rown">01/03 <b class="a-arr" aria-hidden="true">&rarr;</b></span>
+          <span class="a-und" aria-hidden="true"></span>
+        </a>
+      </li>
+      <li class="a-item">
+        <a class="a-row" href="#">
+          <span class="a-code">SVC&ndash;02</span>
+          <span class="a-rt">Software Development</span>
+          <span class="a-rd">Tailored software solutions designed to streamline operations and boost productivity.</span>
+          <span class="a-rail a-rown">02/03 <b class="a-arr" aria-hidden="true">&rarr;</b></span>
+          <span class="a-und" aria-hidden="true"></span>
+        </a>
+      </li>
+      <li class="a-item">
+        <a class="a-row" href="#">
+          <span class="a-code">SVC&ndash;03</span>
+          <span class="a-rt">Cloud Solutions</span>
+          <span class="a-rd">Scalable cloud infrastructure and migration services for modern businesses.</span>
+          <span class="a-rail a-rown">03/03 <b class="a-arr" aria-hidden="true">&rarr;</b></span>
+          <span class="a-und" aria-hidden="true"></span>
+        </a>
+      </li>
+    </ol>
+  </div>
+
+  <div class="a-closewrap">
+    <div class="a-furjat" aria-hidden="true"></div>
+    <div class="a-close">
+      <div class="w a-closein">
+        <div class="a-csec">&sect; 03 &nbsp;Contact</div>
+        <p class="a-cline">Ready to transform your business? <em>Let&rsquo;s discuss your project.</em></p>
+        <div class="a-cfoot">
+          <button class="a-b3" type="button">Request a quote</button>
+          <span class="a-colo">Set in Fraunces &amp; Archivo &middot; edge cut from Najdi <i>furjat</i> &middot; Folio 03/03</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ================= 02 SCREEN PROOF ================= -->
+<section class="view" data-view="b" hidden>
+  <div class="spec">
+    <span><b>02</b> &nbsp;Screen Proof</span>
+    <span class="sw"><i class="chip" style="background:#FFFFFF"></i><i class="chip" style="background:#000000"></i><i class="chip" style="background:#4A4A4A"></i><i class="chip" style="background:#767676"></i></span>
+    <span>Anybody 900 wdth 60 &times; Archivo &times; Martian Mono</span>
+    <span>Full-bleed tone wedge &middot; dot-screen rules &middot; ruled service index</span>
+  </div>
+  <div class="dir dir-b">
+
+  <div class="w">
+    <header class="b-head">
+      <a class="b-mark" href="#">Rakeez</a>
+      <span class="b-ident">1/1 ink &middot; K100</span>
+      <nav class="b-links" aria-label="Primary">
+        <a class="b-nl b-nl--on" href="#">Services</a>
+        <a class="b-nl" href="#">About</a>
+        <a class="b-nl" href="#">Portfolio</a>
+        <a class="b-nl" href="#">Pricing</a>
+        <a class="b-nl" href="#">Contact</a>
+      </nav>
+      <a class="b-cta" href="#">Get Started</a>
+    </header>
+  </div>
+
+  <i class="b-rule b-tone b-t3" aria-hidden="true"></i>
+
+  <div class="w">
+    <div class="b-strip">
+      <span>Riyadh, Saudi Arabia &middot; Est. 2020</span>
+      <span>Sec 01 &mdash; Sheet 01/05</span>
+      <span>Screen 45&deg; &middot; 7 pt &middot; tone wedge, 7 steps</span>
+    </div>
+  </div>
+
+  <div class="b-slab">
+    <div class="b-wedge" aria-hidden="true">
+      <i class="b-tc b-tone b-t0"></i>
+      <i class="b-tc b-tone b-t1"></i>
+      <i class="b-tc b-tone b-t2"></i>
+      <i class="b-tc b-tone b-t3"></i>
+      <i class="b-tc b-tone b-t4"></i>
+      <i class="b-tc b-tone b-t5"></i>
+      <i class="b-tc b-tone b-t6"></i>
+    </div>
+    <h1 class="b-h1">Your partner in digital excellence</h1>
+  </div>
+
+  <div class="w">
+    <div class="b-under">
+      <div>
+        <p class="b-lede">We transform ideas into powerful digital solutions. Professional website development and custom software services tailored to your business needs.</p>
+        <div class="b-acts">
+          <a class="b-cta" href="#">Get Started</a>
+          <a class="b-btn b-btn--ghost" href="#">View our work</a>
+        </div>
+      </div>
+      <dl class="b-spec">
+        <dt class="b-k">Ink</dt><dd class="b-v">Black, one pass</dd>
+        <dt class="b-k">Screen</dt><dd class="b-v">45&deg; / 7 pt</dd>
+        <dt class="b-k">Stock</dt><dd class="b-v">Uncoated white</dd>
+        <dt class="b-k">Set in</dt><dd class="b-v">Anybody &middot; Archivo</dd>
+      </dl>
+    </div>
+  </div>
+
+  <section class="b-fig" aria-label="Figures">
+    <div class="w">
+      <div class="b-figtop">
+        <span>Sec 02 &mdash; Figures</span>
+        <span>Fig. 01 &mdash; values plotted to scale, 0&ndash;100</span>
+      </div>
+      <div class="b-figrow">
+        <div class="b-fc">
+          <span class="b-fk">01</span>
+          <b class="b-fn">50+</b>
+          <span class="b-bar b-bar--50"><i class="b-barfill b-tone b-t5" aria-hidden="true"></i></span>
+          <span class="b-fl">Projects completed</span>
+        </div>
+        <div class="b-fc">
+          <span class="b-fk">02</span>
+          <b class="b-fn">50+</b>
+          <span class="b-bar b-bar--50"><i class="b-barfill b-tone b-t5" aria-hidden="true"></i></span>
+          <span class="b-fl">Happy clients</span>
+        </div>
+        <div class="b-fc">
+          <span class="b-fk">03</span>
+          <b class="b-fn">3+</b>
+          <span class="b-bar b-bar--3"><i class="b-barfill b-tone b-t5" aria-hidden="true"></i></span>
+          <span class="b-fl">Years of experience</span>
+        </div>
+        <div class="b-fc">
+          <span class="b-fk">04</span>
+          <b class="b-fn">100%</b>
+          <span class="b-bar b-bar--100"><i class="b-barfill b-tone b-t5" aria-hidden="true"></i></span>
+          <span class="b-fl">Client satisfaction</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="b-field">
+    <div class="b-frow" aria-hidden="true"><span>Pricing</span><span>Contact</span><span>About</span><span>Services</span><span>Portfolio</span></div>
+    <div class="b-frow" aria-hidden="true"><span>Portfolio</span><span>Pricing</span><span>Contact</span><span>About</span><span>Services</span></div>
+    <h2 class="b-frow"><span aria-hidden="true">Contact</span><span aria-hidden="true">About</span><span class="b-on">Services</span><span aria-hidden="true">Portfolio</span><span aria-hidden="true">Pricing</span></h2>
+    <div class="b-frow" aria-hidden="true"><span>About</span><span>Services</span><span>Portfolio</span><span>Pricing</span><span>Contact</span></div>
+    <div class="b-frow" aria-hidden="true"><span>Services</span><span>Portfolio</span><span>Pricing</span><span>Contact</span><span>About</span></div>
+  </div>
+
+  <div class="w">
+    <div class="b-svc">
+      <a class="b-row" href="#">
+        <span class="b-num">01</span>
+        <span class="b-code"><span>SVC-01</span><span>Web</span></span>
+        <div>
+          <h3 class="b-st">Website Development</h3>
+          <p class="b-sd">Modern, responsive websites built with cutting-edge technologies to establish your online presence.</p>
+        </div>
+        <span class="b-chip" aria-hidden="true"></span>
+      </a>
+      <a class="b-row" href="#">
+        <span class="b-num">02</span>
+        <span class="b-code"><span>SVC-02</span><span>Software</span></span>
+        <div>
+          <h3 class="b-st">Software Development</h3>
+          <p class="b-sd">Tailored software solutions designed to streamline operations and boost productivity.</p>
+        </div>
+        <span class="b-chip" aria-hidden="true"></span>
+      </a>
+      <a class="b-row" href="#">
+        <span class="b-num">03</span>
+        <span class="b-code"><span>SVC-03</span><span>Cloud</span></span>
+        <div>
+          <h3 class="b-st">Cloud Solutions</h3>
+          <p class="b-sd">Scalable cloud infrastructure and migration services for modern businesses.</p>
+        </div>
+        <span class="b-chip" aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
+
+  <i class="b-rule b-tone b-t2" aria-hidden="true"></i>
+
+  <div class="w">
+    <div class="b-close">
+      <div class="b-closehead">
+        <span>Sec 05 &mdash; Contact</span>
+        <span>Sheet 05/05 &middot; end of run</span>
+      </div>
+      <p class="b-closeline">Ready to transform your business? Let&rsquo;s discuss your project.</p>
+      <a class="b-cta" href="#">Request a quote</a>
+      <div class="b-closefoot">
+        <p class="b-colo">Rakeez &middot; Riyadh, Saudi Arabia &middot; printed as one ink, black &middot; halftone screen ruled at 7 pt, angled 45&deg; &middot; set in Anybody and Archivo, apparatus in Martian Mono</p>
+        <svg class="b-reg" viewBox="0 0 64 64" width="54" height="54" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="19.5" fill="none" stroke="currentColor" stroke-width="1"></circle>
+          <circle cx="32" cy="32" r="9" fill="none" stroke="currentColor" stroke-width="1"></circle>
+          <path d="M32 2.5 L32 23 M32 41 L32 61.5 M2.5 32 L23 32 M41 32 L61.5 32" fill="none" stroke="currentColor" stroke-width="1"></path>
+          <path d="M32 32 L32 23 A9 9 0 0 1 41 32 Z" fill="currentColor"></path>
+          <path d="M32 32 L32 41 A9 9 0 0 1 23 32 Z" fill="currentColor"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ================= 03 DRAWING SET ================= -->
+<section class="view" data-view="d" hidden>
+  <div class="spec">
+    <span><b>03</b> &nbsp;Drawing Set</span>
+    <span class="sw"><i class="chip" style="background:#EFEBE4"></i><i class="chip" style="background:#14161A"></i><i class="chip" style="background:#62686F"></i><i class="chip" style="background:#C2760A"></i></span>
+    <span>Archivo wdth 80 &times; Archivo 400 &times; IBM Plex Mono</span>
+    <span>Four sheets &middot; constructed SVG drawing &middot; dimension lines &middot; title block</span>
+  </div>
+  <div class="dir dir-d">
+  <div class="w">
+
+    <header class="d-nav">
+      <a class="d-mark" href="#">
+        <svg class="d-glyph" width="15" height="18" viewBox="0 0 15 18" aria-hidden="true" focusable="false">
+          <rect x="0.5" y="2.5" width="14" height="3.4" fill="none"></rect>
+          <rect x="3.5" y="5.9" width="8" height="6.2" fill="none"></rect>
+          <rect x="0.5" y="12.1" width="14" height="3.4" fill="none"></rect>
+        </svg>Rakeez</a>
+      <nav class="d-links" aria-label="Primary">
+        <a href="#">Services</a><a href="#">About</a><a href="#">Portfolio</a><a href="#">Pricing</a><a href="#">Contact</a>
+      </nav>
+      <button class="d-btn" type="button">Get Started</button>
+    </header>
+
+    <div class="d-index">
+      <span class="d-set">Set RKZ&middot;2026 &middot; four sheets</span>
+      <ol class="d-sheets">
+        <li><a href="#" aria-current="page"><b>A&middot;01</b> Cover</a></li>
+        <li><a href="#"><b>A&middot;02</b> Arrangement</a></li>
+        <li><a href="#"><b>A&middot;03</b> Schedule</a></li>
+        <li><a href="#"><b>A&middot;04</b> Title block</a></li>
+      </ol>
+      <span class="d-revtag">Rev C</span>
+    </div>
+
+    <!-- ============ SHEET A-01 : COVER ============ -->
+    <section class="d-sheet">
+      <div class="d-shead">
+        <span class="d-code">A&middot;01</span>
+        <h2 class="d-stitle">Cover</h2>
+        <span class="d-line" aria-hidden="true"><i></i></span>
+        <span class="d-meta">Datum &plusmn;0.00</span>
+        <span class="d-meta">Scale 1:50</span>
+      </div>
+      <div class="d-hero">
+        <div class="d-vdim" aria-hidden="true">
+          <i class="d-tick"></i>
+          <span class="d-vfig">1620</span>
+          <i class="d-tick"></i>
+        </div>
+        <div>
+          <p class="d-eyebrow"><i aria-hidden="true"></i>Riyadh, Saudi Arabia - Est. 2020</p>
+          <h1 class="d-h1">Your partner in digital <em class="d-u">excellence</em></h1>
+          <p class="d-lede">We transform ideas into powerful digital solutions. Professional website development and custom software services tailored to your business needs.</p>
+          <div class="d-btns">
+            <button class="d-btn" type="button">Get Started</button>
+            <button class="d-btn d-btn--ghost" type="button">View our work</button>
+          </div>
+        </div>
+        <aside class="d-revblk">
+          <div class="d-rbh"><span>Revisions</span><span>This sheet</span></div>
+          <div class="d-rbr d-rbr--now"><b>C</b><span>2026&middot;08</span><span>Issued &mdash; current</span></div>
+          <div class="d-rbr"><b>B</b><span>2026&middot;03</span><span>Scope revised</span></div>
+          <div class="d-rbr"><b>A</b><span>2025&middot;11</span><span>Issued for review</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ SHEET A-02 : GENERAL ARRANGEMENT ============ -->
+    <section class="d-sheet">
+      <div class="d-shead">
+        <span class="d-code">A&middot;02</span>
+        <h2 class="d-stitle">General arrangement &mdash; delivery stack</h2>
+        <span class="d-line" aria-hidden="true"><i></i></span>
+        <span class="d-meta">Elevation &amp; plan</span>
+        <span class="d-meta">Datum +2700</span>
+      </div>
+      <div class="d-ga">
+        <i class="d-reg d-reg--a" aria-hidden="true"></i>
+        <i class="d-reg d-reg--b" aria-hidden="true"></i>
+        <i class="d-reg d-reg--c" aria-hidden="true"></i>
+        <i class="d-reg d-reg--d" aria-hidden="true"></i>
+
+        <div class="d-dwgwrap">
+          <svg class="d-dwg" viewBox="0 0 660 596" role="img" aria-labelledby="d-dwgt d-dwgd">
+            <title id="d-dwgt">Elevation and foundation plan of the Rakeez delivery stack</title>
+            <desc id="d-dwgd">A three-layer structure drawn as a pillar: cloud infrastructure is the foundation, software development the load-bearing structure, and website development the facade that people see. Dimension lines measure each layer; a section line cuts the foundation and is shown in plan below.</desc>
+            <defs>
+              <pattern id="d-h45" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line class="d-pl" x1="0" y1="0" x2="0" y2="9"></line>
+              </pattern>
+              <pattern id="d-hv" width="8" height="8" patternUnits="userSpaceOnUse">
+                <line class="d-pl" x1="0" y1="0" x2="0" y2="8"></line>
+              </pattern>
+              <pattern id="d-hd" width="7" height="7" patternUnits="userSpaceOnUse">
+                <circle class="d-pd" cx="3.5" cy="3.5" r="0.9"></circle>
+              </pattern>
+            </defs>
+
+            <text class="d-svgcap" x="24" y="30">ELEVATION &mdash; RAKEEZ DELIVERY STACK</text>
+            <text class="d-svgcap" x="636" y="30" text-anchor="end">DWG RKZ&middot;GA&middot;01</text>
+
+            <line class="d-cl" x1="340" y1="62" x2="340" y2="422"></line>
+
+            <rect class="d-fill" x="215" y="110" width="250" height="60" fill="url(#d-hd)"></rect>
+            <rect class="d-geo" x="215" y="110" width="250" height="60"></rect>
+            <rect class="d-fill" x="245" y="170" width="190" height="130" fill="url(#d-hv)"></rect>
+            <rect class="d-geo" x="245" y="170" width="190" height="130"></rect>
+            <rect class="d-fill" x="210" y="300" width="260" height="80" fill="url(#d-h45)"></rect>
+            <rect class="d-geo" x="210" y="300" width="260" height="80"></rect>
+
+            <rect class="d-fill" x="150" y="381" width="380" height="11" fill="url(#d-h45)"></rect>
+            <line class="d-geo2" x1="96" y1="380" x2="604" y2="380"></line>
+            <text class="d-svgcap" x="96" y="373">DATUM &plusmn;0.00</text>
+
+            <path class="d-lead" d="M215,140 L187,112 L28,112"></path>
+            <circle class="d-node" cx="215" cy="140" r="2.9"></circle>
+            <text class="d-svgcode" x="28" y="94">SVC&middot;01</text>
+            <text class="d-svgname" x="28" y="107">Website development</text>
+            <text class="d-svgsub" x="28" y="124">LAYER 03 &middot; PRESENTATION</text>
+
+            <path class="d-lead" d="M245,235 L217,207 L28,207"></path>
+            <circle class="d-node" cx="245" cy="235" r="2.9"></circle>
+            <text class="d-svgcode" x="28" y="189">SVC&middot;02</text>
+            <text class="d-svgname" x="28" y="202">Software development</text>
+            <text class="d-svgsub" x="28" y="219">LAYER 02 &middot; LOGIC</text>
+
+            <path class="d-lead" d="M210,340 L182,312 L28,312"></path>
+            <circle class="d-node" cx="210" cy="340" r="2.9"></circle>
+            <text class="d-svgcode" x="28" y="294">SVC&middot;03</text>
+            <text class="d-svgname" x="28" y="307">Cloud solutions</text>
+            <text class="d-svgsub" x="28" y="324">LAYER 01 &middot; INFRASTRUCTURE</text>
+
+            <circle class="d-geo" cx="140" cy="356" r="12"></circle>
+            <text class="d-svgbub" x="140" y="360" text-anchor="middle">A</text>
+            <line class="d-geo" x1="152" y1="356" x2="178" y2="356"></line>
+            <path class="d-solid" d="M158,362 L172,362 L165,374 Z"></path>
+            <line class="d-cut" x1="178" y1="356" x2="462" y2="356"></line>
+            <line class="d-geo" x1="462" y1="356" x2="488" y2="356"></line>
+            <path class="d-solid" d="M468,362 L482,362 L475,374 Z"></path>
+            <circle class="d-geo" cx="500" cy="356" r="12"></circle>
+            <text class="d-svgbub" x="500" y="360" text-anchor="middle">A</text>
+
+            <line class="d-ext" x1="470" y1="110" x2="612" y2="110"></line>
+            <line class="d-ext" x1="440" y1="170" x2="553" y2="170"></line>
+            <line class="d-ext" x1="475" y1="300" x2="553" y2="300"></line>
+            <line class="d-ext" x1="475" y1="380" x2="612" y2="380"></line>
+
+            <line class="d-dim d-anim" x1="545" y1="110" x2="545" y2="380"></line>
+            <line class="d-tk" x1="539" y1="115" x2="551" y2="105"></line>
+            <line class="d-tk" x1="539" y1="175" x2="551" y2="165"></line>
+            <line class="d-tk" x1="539" y1="305" x2="551" y2="295"></line>
+            <line class="d-tk" x1="539" y1="385" x2="551" y2="375"></line>
+            <text class="d-svgnum" x="557" y="144">0600</text>
+            <text class="d-svgnum" x="557" y="239">1300</text>
+            <text class="d-svgnum" x="557" y="344">0800</text>
+
+            <line class="d-dim d-anim" x1="604" y1="110" x2="604" y2="380"></line>
+            <line class="d-tk" x1="598" y1="115" x2="610" y2="105"></line>
+            <line class="d-tk" x1="598" y1="385" x2="610" y2="375"></line>
+            <rect class="d-mask" x="608" y="236" width="30" height="14"></rect>
+            <text class="d-svgnum" x="612" y="248">2700</text>
+
+            <line class="d-ext" x1="210" y1="384" x2="210" y2="414"></line>
+            <line class="d-ext" x1="470" y1="384" x2="470" y2="414"></line>
+            <line class="d-dim d-anim" x1="210" y1="406" x2="470" y2="406"></line>
+            <line class="d-tk" x1="204" y1="411" x2="216" y2="401"></line>
+            <line class="d-tk" x1="464" y1="411" x2="476" y2="401"></line>
+            <rect class="d-mask" x="316" y="390" width="48" height="14"></rect>
+            <text class="d-svgnum" x="340" y="401" text-anchor="middle">2600</text>
+
+            <line class="d-ext" x1="24" y1="436" x2="636" y2="436"></line>
+
+            <text class="d-svgcap" x="24" y="458">SECTION A&ndash;A &mdash; PLAN AT FOUNDATION</text>
+            <line class="d-cl" x1="48" y1="522" x2="176" y2="522"></line>
+            <line class="d-cl" x1="112" y1="462" x2="112" y2="580"></line>
+            <rect class="d-fill" x="64" y="474" width="96" height="96" fill="url(#d-h45)"></rect>
+            <rect class="d-geo" x="64" y="474" width="96" height="96"></rect>
+            <rect class="d-mask" x="77" y="487" width="70" height="70"></rect>
+            <rect class="d-fill" x="77" y="487" width="70" height="70" fill="url(#d-hv)"></rect>
+            <rect class="d-geo" x="77" y="487" width="70" height="70"></rect>
+            <text class="d-svgnote" x="24" y="592">FOOTPRINT 2600 &times; 2600</text>
+
+            <text class="d-svgcap" x="250" y="458">KEY</text>
+            <rect class="d-fill" x="250" y="472" width="32" height="15" fill="url(#d-hd)"></rect>
+            <rect class="d-geo" x="250" y="472" width="32" height="15"></rect>
+            <text class="d-svgleg" x="294" y="484">SVC&middot;01 PRESENTATION</text>
+            <rect class="d-fill" x="250" y="498" width="32" height="15" fill="url(#d-hv)"></rect>
+            <rect class="d-geo" x="250" y="498" width="32" height="15"></rect>
+            <text class="d-svgleg" x="294" y="510">SVC&middot;02 LOGIC</text>
+            <rect class="d-fill" x="250" y="524" width="32" height="15" fill="url(#d-h45)"></rect>
+            <rect class="d-geo" x="250" y="524" width="32" height="15"></rect>
+            <text class="d-svgleg" x="294" y="536">SVC&middot;03 INFRASTRUCTURE</text>
+
+            <text class="d-svgcap" x="250" y="562">SCALE BAR &mdash; METRES</text>
+            <rect class="d-accf" x="250" y="570" width="44" height="8"></rect>
+            <rect class="d-solid" x="338" y="570" width="44" height="8"></rect>
+            <rect class="d-solid" x="426" y="570" width="44" height="8"></rect>
+            <rect class="d-geo" x="250" y="570" width="220" height="8"></rect>
+            <text class="d-svgnote" x="250" y="590" text-anchor="middle">0</text>
+            <text class="d-svgnote" x="294" y="590" text-anchor="middle">10</text>
+            <text class="d-svgnote" x="338" y="590" text-anchor="middle">20</text>
+            <text class="d-svgnote" x="382" y="590" text-anchor="middle">30</text>
+            <text class="d-svgnote" x="426" y="590" text-anchor="middle">40</text>
+            <text class="d-svgnote" x="470" y="590" text-anchor="middle">50</text>
+
+            <text class="d-svgcap" x="512" y="458">NOTES</text>
+            <text class="d-svgnote" x="512" y="478">1 &mdash; DIMENSIONS IN MM.</text>
+            <text class="d-svgnote" x="512" y="498">2 &mdash; THREE LAYERS ARE</text>
+            <text class="d-svgnote" x="524" y="510">ISSUED AS ONE SYSTEM.</text>
+            <text class="d-svgnote" x="512" y="530">3 &mdash; FOUNDATION DENOTES</text>
+            <text class="d-svgnote" x="524" y="542">CLOUD INFRASTRUCTURE.</text>
+            <text class="d-svgnote" x="512" y="562">4 &mdash; RAKEEZ MEANS PILLARS.</text>
+          </svg>
+        </div>
+
+        <div class="d-sched">
+          <div class="d-schh">Schedule of quantities</div>
+          <div class="d-schrow"><span>Projects completed</span><i aria-hidden="true"></i><b>50+</b></div>
+          <div class="d-schrow"><span>Happy clients</span><i aria-hidden="true"></i><b>50+</b></div>
+          <div class="d-schrow"><span>Years of experience</span><i aria-hidden="true"></i><b>3+</b></div>
+          <div class="d-schrow"><span>Client satisfaction</span><i aria-hidden="true"></i><b>100%</b></div>
+          <p class="d-schnote">Quantities recorded at issue of Rev C. Figures verified against delivery records held in Riyadh.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SHEET A-03 : SCHEDULE OF SERVICES ============ -->
+    <section class="d-sheet">
+      <div class="d-shead">
+        <span class="d-code">A&middot;03</span>
+        <h2 class="d-stitle">Schedule of services</h2>
+        <span class="d-line" aria-hidden="true"><i></i></span>
+        <span class="d-meta">Keyed to A&middot;02</span>
+        <span class="d-meta">3 items</span>
+      </div>
+      <div class="d-tab">
+        <div class="d-thead">
+          <span>Ref</span><span>Key</span><span>Service</span><span>Scope</span><span>Layer</span>
+        </div>
+        <a class="d-row" href="#">
+          <span class="d-ref">SVC&middot;01</span>
+          <span class="d-key d-key--a" aria-hidden="true"></span>
+          <h3>Website Development</h3>
+          <p>Modern, responsive websites built with cutting-edge technologies to establish your online presence.</p>
+          <span class="d-tier">03 Presentation</span>
+        </a>
+        <a class="d-row" href="#">
+          <span class="d-ref">SVC&middot;02</span>
+          <span class="d-key d-key--b" aria-hidden="true"></span>
+          <h3>Software Development</h3>
+          <p>Tailored software solutions designed to streamline operations and boost productivity.</p>
+          <span class="d-tier">02 Logic</span>
+        </a>
+        <a class="d-row" href="#">
+          <span class="d-ref">SVC&middot;03</span>
+          <span class="d-key d-key--c" aria-hidden="true"></span>
+          <h3>Cloud Solutions</h3>
+          <p>Scalable cloud infrastructure and migration services for modern businesses.</p>
+          <span class="d-tier">01 Infrastructure</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ SHEET A-04 : TITLE BLOCK ============ -->
+    <section class="d-sheet">
+      <div class="d-shead">
+        <span class="d-code">A&middot;04</span>
+        <h2 class="d-stitle">Title block &amp; issue</h2>
+        <span class="d-line" aria-hidden="true"><i></i></span>
+        <span class="d-meta">End of set</span>
+      </div>
+      <div class="d-tb">
+        <div class="d-tbc d-tbc--stmt">
+          <h2>Ready to transform your business? Let&rsquo;s discuss your project.</h2>
+          <div class="d-btns"><button class="d-btn" type="button">Request a quote</button></div>
+        </div>
+        <div class="d-tbc d-w5">
+          <span class="d-tbl">Drawing title</span>
+          <span class="d-tbv">Rakeez &mdash; digital delivery, elevation &amp; plan</span>
+        </div>
+        <div class="d-tbc d-w2">
+          <span class="d-tbl">Scale</span>
+          <div class="d-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="d-barx" aria-hidden="true"><span>0</span><span>50 M</span></div>
+        </div>
+        <div class="d-tbc d-w2">
+          <span class="d-tbl">Date</span>
+          <span class="d-tbv">2026&middot;08</span>
+        </div>
+        <div class="d-tbc d-w1">
+          <span class="d-tbl">Rev</span>
+          <span class="d-tbv">C</span>
+        </div>
+        <div class="d-tbc d-w7">
+          <span class="d-tbl">Client &middot; legal entity</span>
+          <span class="d-tbv">Rakeez Solutions Consulting Co. &middot; Riyadh 13248 &middot; CR 7051048473</span>
+        </div>
+        <div class="d-tbc d-w3">
+          <span class="d-tbl">Drawn &middot; checked</span>
+          <span class="d-tbv">RKZ Studio &middot; RKZ Eng.</span>
+        </div>
+        <div class="d-tbc d-w2">
+          <span class="d-tbl">Sheet</span>
+          <span class="d-tbv">A&middot;04 of 04</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+</section>
+
+<!-- ================= 04 RUNNING BOND ================= -->
+<section class="view" data-view="e" hidden>
+  <div class="spec">
+    <span><b>04</b> &nbsp;Running Bond</span>
+    <span class="sw"><i class="chip" style="background:#E3E3E0"></i><i class="chip" style="background:#C9C9C4"></i><i class="chip" style="background:#101110"></i><i class="chip" style="background:#F59E0B"></i></span>
+    <span>Big Shoulders 300 × Readex Pro 400 × Martian Mono wdth 75</span>
+    <span>24-column lattice · 1px mortar joints · running bond · no cards</span>
+  </div>
+  <div class="dir dir-e">
+  <div class="w">
+
+    <!-- COURSE 00 — nav. One course of the wall, not a bar. -->
+    <a class="e-cell e-brand" href="#">Rakeez</a>
+    <div class="e-cell e-code"><span class="e-m e-m9" dir="ltr">RK-00</span></div>
+    <a class="e-cell e-nav" href="#"><span class="e-m">Services</span></a>
+    <a class="e-cell e-nav" href="#"><span class="e-m">About</span></a>
+    <a class="e-cell e-nav" href="#"><span class="e-m">Portfolio</span></a>
+    <a class="e-cell e-nav" href="#"><span class="e-m">Pricing</span></a>
+    <a class="e-cell e-nav" href="#"><span class="e-m">Contact</span></a>
+    <div class="e-cell e-navvoid"></div>
+    <button class="e-cell e-navcta" type="button">Get Started</button>
+
+    <!-- COURSES 01–07 — the mark. Square Kufic, 13 × 13, laid course by course. -->
+    <div class="e-cell e-mark">
+      <div class="e-markbox">
+        <div class="e-kufic" role="img" aria-label="Rakeez, set as a thirteen by thirteen square Kufic lattice">
+          <i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i>
+          <i class="e-x"></i><i class="e-x e-on" style="--r:1"></i><i class="e-x e-on" style="--r:1"></i><i class="e-x e-on" style="--r:1"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x e-on" style="--r:1"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x e-on" style="--r:1"></i><i class="e-x"></i><i class="e-x e-on" style="--r:1"></i><i class="e-x"></i>
+          <i class="e-x"></i><i class="e-x e-on" style="--r:2"></i><i class="e-x"></i><i class="e-x e-on" style="--r:2"></i><i class="e-x"></i><i class="e-x e-on" style="--r:2"></i><i class="e-x"></i><i class="e-x e-on" style="--r:2"></i><i class="e-x"></i><i class="e-x e-on" style="--r:2"></i><i class="e-x"></i><i class="e-x e-on" style="--r:2"></i><i class="e-x"></i>
+          <i class="e-x"></i><i class="e-x e-on" style="--r:3"></i><i class="e-x e-on" style="--r:3"></i><i class="e-x e-on" style="--r:3"></i><i class="e-x"></i><i class="e-x e-on" style="--r:3"></i><i class="e-x e-on" style="--r:3"></i><i class="e-x e-on" style="--r:3"></i><i class="e-x"></i><i class="e-x e-on" style="--r:3"></i><i class="e-x e-on" style="--r:3"></i><i class="e-x"></i><i class="e-x"></i>
+          <i class="e-x"></i><i class="e-x e-on" style="--r:4"></i><i class="e-x"></i><i class="e-x e-on" style="--r:4"></i><i class="e-x"></i><i class="e-x e-on" style="--r:4"></i><i class="e-x"></i><i class="e-x e-on" style="--r:4"></i><i class="e-x"></i><i class="e-x e-on" style="--r:4"></i><i class="e-x"></i><i class="e-x e-on" style="--r:4"></i><i class="e-x"></i>
+          <i class="e-x"></i><i class="e-x e-on" style="--r:5"></i><i class="e-x"></i><i class="e-x e-on" style="--r:5"></i><i class="e-x"></i><i class="e-x e-on" style="--r:5"></i><i class="e-x"></i><i class="e-x e-on" style="--r:5"></i><i class="e-x"></i><i class="e-x e-on" style="--r:5"></i><i class="e-x"></i><i class="e-x e-on" style="--r:5"></i><i class="e-x"></i>
+          <i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x e-k"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i>
+          <i class="e-x"></i><i class="e-x e-on" style="--r:7"></i><i class="e-x e-on" style="--r:7"></i><i class="e-x e-on" style="--r:7"></i><i class="e-x"></i><i class="e-x e-on" style="--r:7"></i><i class="e-x e-on" style="--r:7"></i><i class="e-x e-on" style="--r:7"></i><i class="e-x"></i><i class="e-x e-on" style="--r:7"></i><i class="e-x e-on" style="--r:7"></i><i class="e-x e-on" style="--r:7"></i><i class="e-x"></i>
+          <i class="e-x"></i><i class="e-x e-on" style="--r:8"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x e-on" style="--r:8"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x e-on" style="--r:8"></i><i class="e-x"></i><i class="e-x"></i>
+          <i class="e-x"></i><i class="e-x e-on" style="--r:9"></i><i class="e-x e-on" style="--r:9"></i><i class="e-x e-on" style="--r:9"></i><i class="e-x"></i><i class="e-x e-on" style="--r:9"></i><i class="e-x e-on" style="--r:9"></i><i class="e-x e-on" style="--r:9"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x e-on" style="--r:9"></i><i class="e-x"></i><i class="e-x"></i>
+          <i class="e-x"></i><i class="e-x e-on" style="--r:10"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x e-on" style="--r:10"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x e-on" style="--r:10"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i>
+          <i class="e-x"></i><i class="e-x e-on" style="--r:11"></i><i class="e-x e-on" style="--r:11"></i><i class="e-x e-on" style="--r:11"></i><i class="e-x"></i><i class="e-x e-on" style="--r:11"></i><i class="e-x e-on" style="--r:11"></i><i class="e-x e-on" style="--r:11"></i><i class="e-x"></i><i class="e-x e-on" style="--r:11"></i><i class="e-x e-on" style="--r:11"></i><i class="e-x e-on" style="--r:11"></i><i class="e-x"></i>
+          <i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i><i class="e-x"></i>
+        </div>
+      </div>
+      <span class="e-m e-m9" dir="ltr">Khatt kufi murabba&rsquo; &middot; 13 &times; 13 &middot; 169 cells &middot; 63 ink &middot; 1 keystone</span>
+    </div>
+
+    <i class="e-cell e-half" aria-hidden="true"></i>
+    <div class="e-cell e-eyebrow"><span class="e-m">Riyadh, Saudi Arabia &mdash; Est. 2020</span></div>
+    <div class="e-cell e-v e-vh1"><span class="e-m e-m9" dir="ltr">C-01</span></div>
+
+    <h1 class="e-cell e-h1"><span class="e-h1t">Your partner in digital excellence</span></h1>
+    <div class="e-cell e-v e-vh2" aria-hidden="true"></div>
+
+    <p class="e-cell e-lede"><span class="e-ledet">We transform ideas into powerful digital solutions. Professional website development and custom software services tailored to your business needs.</span></p>
+    <div class="e-cell e-v e-vh3"><span class="e-m e-m9" dir="ltr">C-05</span></div>
+
+    <button class="e-cell e-cta1" type="button">Get Started</button>
+    <a class="e-cell e-cta2" href="#">View our work <span class="e-arrow" aria-hidden="true">&rarr;</span></a>
+    <div class="e-cell e-v e-vh4"><span class="e-m e-m9" dir="ltr">C-07 &middot; Void</span></div>
+
+    <!-- COURSE 08 — the header course. Reverse polarity, permanent, not a wipe. -->
+    <div class="e-cell e-stat"><span class="e-fig">50+</span><span class="e-slab">Projects completed</span></div>
+    <div class="e-cell e-stat"><span class="e-fig">50+</span><span class="e-slab">Happy clients</span></div>
+    <div class="e-cell e-stat"><span class="e-fig">3+</span><span class="e-slab">Years of experience</span></div>
+    <div class="e-cell e-stat"><span class="e-fig">100%</span><span class="e-slab">Client satisfaction</span></div>
+
+    <!-- COURSE 09 — services head -->
+    <i class="e-cell e-half" aria-hidden="true"></i>
+    <div class="e-cell e-shead">
+      <span class="e-m e-m9" dir="ltr">RK-01 &rarr; RK-03</span>
+      <span class="e-sh">Services</span>
+    </div>
+    <div class="e-cell e-legend"><span class="e-m e-m9" dir="ltr">Unit width encodes engagement size &middot; 1 module = 2 columns = 2 weeks of delivery</span></div>
+    <div class="e-cell e-v e-vs"><span class="e-m e-m9" dir="ltr">C-09</span></div>
+
+    <!-- COURSES 10–11 — RK-01, 4 modules -->
+    <a class="e-cell e-u e-u1" href="#">
+      <span class="e-m e-m9" dir="ltr">RK-01</span>
+      <span class="e-ufoot">
+        <span class="e-uname">Website Development</span>
+        <span class="e-m e-m9 e-mod" dir="ltr">4 mod</span>
+      </span>
+    </a>
+    <div class="e-cell e-note e-n1">
+      <p class="e-ntext">Modern, responsive websites built with cutting-edge technologies to establish your online presence.</p>
+      <span class="e-m e-m9" dir="ltr">Courses 10&ndash;11 &middot; 8 weeks &middot; Discovery / Build / Handover</span>
+    </div>
+    <div class="e-cell e-v e-vu1"><span class="e-m e-m9" dir="ltr">C-10</span></div>
+
+    <!-- COURSES 12–13 — offset one column: no two unit edges may stack -->
+    <i class="e-cell e-half e-half2" aria-hidden="true"></i>
+    <div class="e-cell e-v e-vu2"><span class="e-m e-m9" dir="ltr">C-12</span></div>
+    <a class="e-cell e-u e-u2" href="#">
+      <span class="e-m e-m9" dir="ltr">RK-02</span>
+      <span class="e-ufoot">
+        <span class="e-uname">Software Development</span>
+        <span class="e-m e-m9 e-mod" dir="ltr">6 mod</span>
+      </span>
+    </a>
+    <div class="e-cell e-note e-n2">
+      <p class="e-ntext">Tailored software solutions designed to streamline operations and boost productivity.</p>
+      <span class="e-m e-m9" dir="ltr">Courses 12&ndash;13 &middot; 12 weeks &middot; Architecture / Build / Support</span>
+    </div>
+
+    <!-- COURSES 14–15 — offset again, unit laid at the far end of the run -->
+    <i class="e-cell e-half e-half2" aria-hidden="true"></i>
+    <div class="e-cell e-note e-n3">
+      <p class="e-ntext">Scalable cloud infrastructure and migration services for modern businesses.</p>
+      <span class="e-m e-m9" dir="ltr">Courses 14&ndash;15 &middot; 6 weeks &middot; Assess / Migrate / Operate</span>
+    </div>
+    <a class="e-cell e-u e-u3" href="#">
+      <span class="e-m e-m9" dir="ltr">RK-03</span>
+      <span class="e-ufoot">
+        <span class="e-uname">Cloud Solutions</span>
+        <span class="e-m e-m9 e-mod" dir="ltr">3 mod</span>
+      </span>
+    </a>
+    <div class="e-cell e-v e-vu3"><span class="e-m e-m9" dir="ltr">C-14</span></div>
+
+    <!-- COURSES 16–17 — closing -->
+    <div class="e-cell e-close"><span class="e-closet">Ready to transform your business? Let&rsquo;s discuss your project.</span></div>
+    <div class="e-cell e-contact">
+      <span class="e-m e-m9" dir="ltr">Riyadh &middot; GMT+3</span>
+      <p class="e-ctext">One reply, one working day &mdash; in Arabic or English.</p>
+    </div>
+
+    <!-- COURSE 18 — the request, offset by half a module -->
+    <i class="e-cell e-half" aria-hidden="true"></i>
+    <button class="e-cell e-quote" type="button">Request a quote</button>
+    <div class="e-cell e-v e-vq"><span class="e-m e-m9" dir="ltr">C-18 &middot; Void &middot; 17 col &middot; Structural, do not fill</span></div>
+
+    <!-- COURSE 19 — footing readout -->
+    <div class="e-cell e-foot">
+      <span class="e-m e-m9"><span dir="ltr">Rakeez</span> &middot; <span dir="ltr">Course 19</span> &middot; <span dir="ltr">20 courses</span> &middot; <span dir="ltr">480 cells</span> &middot; <span dir="ltr">13 modules</span> &middot; <span dir="ltr">Riyadh GMT+3</span> &middot; <span dir="ltr">v2.4</span></span>
+    </div>
+
+  </div>
+  <div class="e-base" aria-hidden="true"></div>
+</div>
+</section>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var views = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.view'), function (v) {
+    views[v.getAttribute('data-view')] = v;
+  });
+
+  function show(name) {
+    if (!views[name]) return;
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', String(t.getAttribute('data-view') === name));
+    });
+    Object.keys(views).forEach(function (k) { views[k].hidden = (k !== name); });
+    window.scrollTo(0, 0);
+    try { localStorage.setItem('rk-view', name); } catch (e) {}
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-open')); });
+  });
+
+  var segs = Array.prototype.slice.call(document.querySelectorAll('[data-theme-set]'));
+  function mark(mode) {
+    segs.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === mode));
+    });
+  }
+  function applyTheme(mode) {
+    if (mode === 'auto') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', mode);
+    mark(mode);
+    try { localStorage.setItem('rk-theme', mode); } catch (e) {}
+  }
+  segs.forEach(function (b) {
+    b.addEventListener('click', function () { applyTheme(b.getAttribute('data-theme-set')); });
+  });
+
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('rk-theme'); } catch (e) {}
+  if (savedTheme) applyTheme(savedTheme);
+  else mark(root.getAttribute('data-theme') || 'auto');
+
+  var savedView = null;
+  try { savedView = localStorage.getItem('rk-view'); } catch (e) {}
+  if (savedView) show(savedView);
+
+  var order = ['overview'].concat(["a","b","d","e"]);
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    var n = parseInt(e.key, 10);
+    if (!isNaN(n) && order[n]) show(order[n]);
+  });
+})();
+</script>

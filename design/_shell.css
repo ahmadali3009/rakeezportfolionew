@@ -1,0 +1,128 @@
+/* ============================================================
+   LAB CHROME — deliberately plain instrument styling so it never
+   competes with or biases any of the four directions.
+   Nothing here may be direction-specific.
+   ============================================================ */
+:root{
+  color-scheme: light dark;
+  --lab-bg:    light-dark(#FBFBF9, #0A0A0A);
+  --lab-panel: light-dark(#FFFFFF, #131312);
+  --lab-fg:    light-dark(#151513, #F2F2EF);
+  --lab-muted: light-dark(#78766E, #97958C);
+  --lab-line:  light-dark(#E3E2DC, #272725);
+  --lab-accent:#F59E0B;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+:root[data-theme="light"]{ color-scheme: light; }
+:root[data-theme="dark"]{  color-scheme: dark; }
+
+*{ box-sizing: border-box; }
+body{
+  margin:0;
+  background: var(--lab-bg);
+  color: var(--lab-fg);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+}
+a{ color: inherit; }
+:focus-visible{ outline: 2px solid var(--lab-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+
+.lab{
+  position: sticky; inset-block-start:0; z-index: 60;
+  display:flex; align-items:center; gap:18px;
+  padding-inline: 16px; height:54px;
+  background: color-mix(in oklab, var(--lab-panel) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-block-end:1px solid var(--lab-line);
+  overflow-x:auto; scrollbar-width:none;
+}
+.lab::-webkit-scrollbar{ display:none; }
+.lab-id{
+  display:flex; align-items:center; gap:8px;
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color: var(--lab-muted); white-space:nowrap;
+}
+.lab-id b{ color: var(--lab-fg); font-weight:500; letter-spacing:.14em; }
+.lab-dot{ width:7px; height:7px; background: var(--lab-accent); border-radius:50%; flex:none; }
+.lab-tabs{ display:flex; gap:2px; margin-inline-start:auto; }
+.tab{
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color: var(--lab-muted); background:none; border:1px solid transparent;
+  padding:7px 11px; cursor:pointer; white-space:nowrap; border-radius:3px;
+  transition: color .15s, background .15s, border-color .15s;
+}
+.tab:hover{ color: var(--lab-fg); }
+.tab[aria-selected="true"]{
+  color: var(--lab-fg); border-color: var(--lab-line);
+  background: color-mix(in oklab, var(--lab-accent) 12%, transparent);
+}
+.tab i{ font-style:normal; color: var(--lab-accent); margin-inline-end:6px; }
+.seg{ display:flex; border:1px solid var(--lab-line); border-radius:3px; overflow:hidden; flex:none; }
+.seg button{
+  font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  background:none; border:0; color:var(--lab-muted); padding:7px 9px; cursor:pointer;
+}
+.seg button[aria-pressed="true"]{ background: var(--lab-fg); color: var(--lab-bg); }
+
+.view[hidden]{ display:none; }
+
+/* spec strip above each direction preview */
+.spec{
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px;
+  padding:12px 20px; background: var(--lab-panel);
+  border-block-end:1px solid var(--lab-line);
+  font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--lab-muted);
+}
+.spec b{ color:var(--lab-fg); font-weight:500; }
+.spec .sw{ display:flex; gap:5px; align-items:center; }
+.spec .chip{ width:15px; height:15px; border-radius:3px; border:1px solid var(--lab-line); }
+
+/* ============================================================
+   OVERVIEW GALLERY
+   ============================================================ */
+.ov{ width:min(1240px,92vw); margin-inline:auto; padding-block:56px 80px; }
+.ov-head{ max-width:66ch; margin-block-end:44px; }
+.ov-kicker{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--lab-accent); }
+.ov-head h1{
+  font-family:"Archivo", system-ui, sans-serif; font-weight:800;
+  font-size:clamp(28px,4vw,46px); line-height:1.04; letter-spacing:-.025em;
+  margin-block:14px; text-wrap:balance;
+}
+.ov-head p{ font-size:13.5px; line-height:1.75; color:var(--lab-muted); margin:0; max-width:66ch; }
+.ov-head p b{ color:var(--lab-fg); font-weight:500; }
+.ov-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:20px; }
+.ov-card{
+  border:1px solid var(--lab-line); border-radius:6px; overflow:hidden;
+  background:var(--lab-panel); display:flex; flex-direction:column;
+  transition: border-color .18s, transform .18s;
+}
+.ov-card:hover{ border-color: color-mix(in oklab, var(--lab-accent) 55%, var(--lab-line)); transform: translateY(-2px); }
+.ov-mock{ height:172px; overflow:hidden; position:relative; }
+.ov-mock.dir{ padding:14px 14px 0; }
+.ov-body{ padding:16px 16px 18px; border-block-start:1px solid var(--lab-line); display:flex; flex-direction:column; gap:11px; flex:1; }
+.ov-t{ display:flex; align-items:baseline; gap:9px; }
+.ov-t i{ font-style:normal; color:var(--lab-accent); font-size:11px; }
+.ov-t h2{ margin:0; font-size:15px; font-family:"Archivo",sans-serif; font-weight:700; letter-spacing:-.01em; }
+.ov-desc{ margin:0; font-size:12px; line-height:1.7; color:var(--lab-muted); }
+.ov-sig{ margin:0; font-size:11.5px; line-height:1.65; color:var(--lab-fg); border-inline-start:2px solid var(--lab-accent); padding-inline-start:9px; }
+.ov-meta{ display:flex; flex-wrap:wrap; gap:6px; font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--lab-muted); }
+.ov-meta span{ border:1px solid var(--lab-line); border-radius:3px; padding:3px 6px; }
+.ov-sw{ display:flex; gap:5px; }
+.ov-sw span{ width:22px; height:22px; border-radius:4px; border:1px solid var(--lab-line); }
+.ov-open{
+  margin-block-start:auto; align-self:flex-start;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  background:none; border:0; padding:0; cursor:pointer; color:var(--lab-fg);
+  border-block-end:1px solid var(--lab-accent); padding-block-end:2px;
+}
+
+/* ============================================================
+   SHARED PREVIEW SCAFFOLD — the only globals a direction may use
+   ============================================================ */
+.dir{ background: var(--bg); color: var(--fg); }
+.w{ width:min(1180px,90vw); margin-inline:auto; }
+.dir a{ text-decoration:none; color:inherit; }
+.dir h1,.dir h2,.dir h3{ text-wrap:balance; }
